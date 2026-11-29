@@ -77,9 +77,9 @@ export default function HomePage() {
     <>
       <AppNavbar />
 
-      <main className="min-h-screen bg-[#020511] flex flex-col">
+      <main className="min-h-screen bg-[#1a0f0a] flex flex-col">
         {/* ===================== HERO SECTION ===================== */}
-        <section className="relative w-full h-[calc(100vh+60px)] min-h-[720px] max-h-[1080px] overflow-hidden bg-[#020611] select-none pt-20 contain-paint flex flex-col justify-between">
+        <section className="relative w-full h-[calc(100vh+60px)] min-h-[720px] max-h-[1080px] overflow-hidden bg-[#1a0f0a] select-none pt-20 contain-paint flex flex-col justify-between">
           {/* Full-bleed Space & Earth Horizon Background */}
           <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
             <img
@@ -88,7 +88,7 @@ export default function HomePage() {
               className="w-full h-full object-cover object-bottom select-none pointer-events-none"
             />
             {/* Top Vignette for Navbar Readability */}
-            <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#020611]/85 via-[#020611]/35 to-transparent pointer-events-none" />
+            <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#1a0f0a]/90 via-[#1a0f0a]/40 to-transparent pointer-events-none" />
             {/* Soft Bottom Transition towards White Sheet */}
             <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-white/95 via-white/30 to-transparent pointer-events-none" />
           </div>
@@ -96,11 +96,11 @@ export default function HomePage() {
           {/* Centered Typewriter Headline */}
           <div className="relative z-20 w-full flex-1 flex flex-col items-center justify-center text-center px-6 sm:px-10 lg:px-14 xl:px-16 pointer-events-none -translate-y-8 sm:-translate-y-12">
             <div className="w-full max-w-5xl mx-auto flex flex-col items-center justify-center min-h-[110px] sm:min-h-[125px] md:min-h-[140px] text-center pointer-events-auto">
-              <h1 className="font-sans text-2xl sm:text-3xl md:text-5xl lg:text-[50px] xl:text-[54px] font-medium tracking-tight text-white leading-[1.24] w-full text-center break-words [text-shadow:0_4px_24px_rgba(4,20,45,0.85)]">
+              <h1 className="font-sans text-2xl sm:text-3xl md:text-5xl lg:text-[50px] xl:text-[54px] font-medium tracking-tight text-white leading-[1.24] w-full text-center break-words [text-shadow:0_4px_24px_rgba(26,15,10,0.9)]">
                 <span translate="no" className="notranslate whitespace-pre-line">
                   {displayText}
                   <span
-                    className="inline-block w-[3px] h-[0.9em] ml-1.5 bg-cyan-400 align-middle animate-pulse"
+                    className="inline-block w-[3px] h-[0.9em] ml-1.5 bg-amber-400 align-middle animate-pulse"
                     aria-hidden="true"
                   />
                 </span>
@@ -277,7 +277,7 @@ export default function HomePage() {
                   </div>
                   <div className="flex-1 min-w-0 space-y-3 sm:space-y-4">
                     <div>
-                      <h3 className="font-sans text-2xl sm:text-3xl lg:text-[30px] font-bold text-[#1F1713] tracking-tight leading-tight">
+                      <h3 className="font-sans text-xl sm:text-2xl lg:text-[23px] xl:text-[26px] font-bold text-[#1F1713] tracking-tight leading-tight whitespace-nowrap">
                         Peta Tematik &amp; Spasial
                       </h3>
                       <p className="font-sans text-xs sm:text-sm md:text-[14px] text-[#5C4A3E] mt-1 leading-snug">
@@ -385,7 +385,7 @@ export default function HomePage() {
                   </div>
                   <div className="flex-1 min-w-0 space-y-3 sm:space-y-4">
                     <div>
-                      <h3 className="font-sans text-2xl sm:text-3xl lg:text-[30px] font-bold text-[#1F1713] tracking-tight leading-tight">
+                      <h3 className="font-sans text-xl sm:text-2xl lg:text-[23px] xl:text-[26px] font-bold text-[#1F1713] tracking-tight leading-tight whitespace-nowrap">
                         Ruang Belajar 6 Sfera
                       </h3>
                       <p className="font-sans text-xs sm:text-sm md:text-[14px] text-[#5C4A3E] mt-1 leading-snug">
