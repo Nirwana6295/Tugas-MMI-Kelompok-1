@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FCFBF9" />
+      <stop offset="100%" stop-color="#F5F0E8" />
+    </linearGradient>
+    <linearGradient id="magmaGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#B91C1C" />
+      <stop offset="50%" stop-color="#EA580C" />
+      <stop offset="100%" stop-color="#FBBF24" />
+    </linearGradient>
+    <filter id="shadow2" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1F1713" flood-opacity="0.08" />
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="1200" height="675" fill="url(#bgGrad2)" />
+  <rect x="24" y="24" width="1152" height="627" rx="20" fill="#FFFFFF" stroke="#EAE3D8" stroke-width="1.5" filter="url(#shadow2)" />
+
+  <!-- Title & Header Bar -->
+  <rect x="24" y="24" width="1152" height="68" rx="20" fill="#FAF8F5" />
+  <line x1="24" y1="92" x2="1176" y2="92" stroke="#EAE3D8" stroke-width="1.5" />
+  
+  <rect x="48" y="44" width="8" height="28" rx="4" fill="#B84A28" />
+  <text x="68" y="58" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#1F1713">
+    DINAMIKA TENAGA ENDOGEN DAN TENAGA EKSOGEN PEMBENTUK BENTANG LAHAN
+  </text>
+  <text x="68" y="77" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="500" fill="#5C4A3E">
+    Materi Inti 1.2 Dinamika Litosfer • Tektonisme (Patahan &amp; Lipatan), Vulkanisme, serta Pelapukan-Erosi-Sedimentasi
+  </text>
+
+  <rect x="990" y="44" width="158" height="28" rx="14" fill="#FEF3C7" stroke="#FDE68A" stroke-width="1" />
+  <text x="1069" y="62" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#B45309" text-anchor="middle">
+    Geomorfologi Terapan
+  </text>
+
+  <!-- LEFT COLUMN: TENAGA ENDOGEN (DARI DALAM BUMI) -->
+  <g transform="translate(48, 114)">
+    <rect width="536" height="500" rx="14" fill="#FAF8F5" stroke="#EAE3D8" stroke-width="1" />
+    <rect x="18" y="16" width="150" height="26" rx="6" fill="#FEE2E2" />
+    <text x="93" y="33" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#991B1B" text-anchor="middle">
+      1. TENAGA ENDOGEN
+    </text>
+    <text x="178" y="33" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#5C4A3E">
+      (Membangun Relief Muka Bumi)
+    </text>
+
+    <!-- Visual 1: Patahan Horst & Graben -->
+    <g transform="translate(18, 54)">
+      <rect width="500" height="200" rx="10" fill="#FFFFFF" stroke="#EAE3D8" stroke-width="1" />
+      <text x="16" y="24" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#1F1713">
+        A. Tektonisme: Struktur Sesar Patahan (Horst &amp; Graben)
+      </text>
+
+      <!-- Horst 1 (Left Raised Block) -->
+      <polygon points="20,110 130,110 150,170 20,170" fill="#A8A29E" stroke="#57534E" stroke-width="1.5" />
+      <polygon points="20,70 130,70 130,110 20,110" fill="#78716C" stroke="#57534E" stroke-width="1.5" />
+      <text x="75" y="94" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">HORST</text>
+      <text x="75" y="145" font-family="system-ui, sans-serif" font-size="9" fill="#FFFFFF" text-anchor="middle">Blok Terangkat</text>
+
+      <!-- Graben (Middle Sunken Block) -->
+      <polygon points="170,140 330,140 340,170 150,170" fill="#D6D3D1" stroke="#57534E" stroke-width="1.5" />
+      <polygon points="170,110 330,110 330,140 170,140" fill="#A8A29E" stroke="#57534E" stroke-width="1.5" />
+      <text x="250" y="130" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#1F1713" text-anchor="middle">GRABEN / SLENK</text>
+      <text x="250" y="155" font-family="system-ui, sans-serif" font-size="9" fill="#57534E" text-anchor="middle">Lembah Amblesan (Rift Valley)</text>
+
+      <!-- Horst 2 (Right Raised Block) -->
+      <polygon points="350,110 480,110 480,170 340,170" fill="#A8A29E" stroke="#57534E" stroke-width="1.5" />
+      <polygon points="350,70 480,70 480,110 350,110" fill="#78716C" stroke="#57534E" stroke-width="1.5" />
+      <text x="415" y="94" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">HORST</text>
+      <text x="415" y="145" font-family="system-ui, sans-serif" font-size="9" fill="#FFFFFF" text-anchor="middle">Blok Terangkat</text>
+
+      <!-- Fault lines & displacement arrows -->
+      <line x1="130" y1="65" x2="160" y2="175" stroke="#DC2626" stroke-width="2" stroke-dasharray="4" />
+      <line x1="350" y1="65" x2="335" y2="175" stroke="#DC2626" stroke-width="2" stroke-dasharray="4" />
+      <text x="110" y="55" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#DC2626">Bidang Sesar</text>
+      <text x="360" y="55" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#DC2626">Gaya Ekstensi</text>
+    </g>
+
+    <!-- Visual 2: Vulkanisme & Lipatan -->
+    <g transform="translate(18, 268)">
+      <rect width="500" height="216" rx="10" fill="#FFFFFF" stroke="#EAE3D8" stroke-width="1" />
+      <text x="16" y="24" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#1F1713">
+        B. Vulkanisme: Dapur Magma &amp; Intrusi-Ekstrusi
+      </text>
+
+      <!-- Volcano silhouette -->
+      <polygon points="80,170 200,60 220,60 340,170" fill="#78716C" stroke="#57534E" stroke-width="1.5" />
+      <polygon points="180,170 200,60 220,60 240,170" fill="#57534E" />
+
+      <!-- Magma Chamber & Conduit -->
+      <ellipse cx="210" cy="185" rx="55" ry="24" fill="url(#magmaGrad)" />
+      <polygon points="204,185 206,60 214,60 216,185" fill="url(#magmaGrad)" />
+      <!-- Eruption plume -->
+      <path d="M 205 60 Q 190 30 210 15 Q 230 30 215 60 Z" fill="#EF4444" opacity="0.8" />
+      
+      <text x="210" y="190" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">Dapur Magma</text>
+      <text x="225" y="42" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#B91C1C">Erupsi Vulkanik</text>
+
+      <!-- Explanation side text -->
+      <g transform="translate(355, 45)">
+        <text x="0" y="15" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#991B1B">• Intrusi Magma:</text>
+        <text x="0" y="32" font-family="system-ui, sans-serif" font-size="10" fill="#5C4A3E">Batolit, lakolit, sill, diatrema</text>
+        <text x="0" y="55" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#991B1B">• Ekstrusi Magma:</text>
+        <text x="0" y="72" font-family="system-ui, sans-serif" font-size="10" fill="#5C4A3E">Lava, lahar, eflata, awan panas</text>
+        <text x="0" y="98" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#991B1B">• Seisme (Gempa):</text>
+        <text x="0" y="115" font-family="system-ui, sans-serif" font-size="10" fill="#5C4A3E">Getaran hiposentrum tektonik</text>
+        <text x="0" y="130" font-family="system-ui, sans-serif" font-size="10" fill="#5C4A3E">&amp; pelepasan energi sesar aktif</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- RIGHT COLUMN: TENAGA EKSOGEN (DARI LUAR BUMI) -->
+  <g transform="translate(616, 114)">
+    <rect width="536" height="500" rx="14" fill="#FAF8F5" stroke="#EAE3D8" stroke-width="1" />
+    <rect x="18" y="16" width="150" height="26" rx="6" fill="#DCFCE7" />
+    <text x="93" y="33" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#166534" text-anchor="middle">
+      2. TENAGA EKSOGEN
+    </text>
+    <text x="178" y="33" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#5C4A3E">
+      (Merombak &amp; Meratakan Relief)
+    </text>
+
+    <!-- 4 Process Grid Cards -->
+    <!-- Card 1: Pelapukan -->
+    <g transform="translate(18, 54)">
+      <rect width="242" height="200" rx="10" fill="#FFFFFF" stroke="#EAE3D8" stroke-width="1" />
+      <rect x="12" y="12" width="218" height="24" rx="6" fill="#FEF3C7" />
+      <text x="121" y="28" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#92400E" text-anchor="middle">A. PELAPUKAN (WEATHERING)</text>
+      <text x="14" y="55" font-family="system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#1F1713">Desintegrasi Batuan Induk</text>
+      <text x="14" y="74" font-family="system-ui, sans-serif" font-size="10" fill="#5C4A3E">• Fisik/Mekanis: Fluktuasi suhu</text>
+      <text x="14" y="92" font-family="system-ui, sans-serif" font-size="10" fill="#5C4A3E">  ekstrem siang-malam, insolasi.</text>
+      <text x="14" y="112" font-family="system-ui, sans-serif" font-size="10" fill="#5C4A3E">• Kimiawi: Oksidasi, hidrolisis,</text>
+      <text x="14" y="130" font-family="system-ui, sans-serif" font-size="10" fill="#5C4A3E">  karbonasi karst kapur.</text>
+      <text x="14" y="150" font-family="system-ui, sans-serif" font-size="10" fill="#5C4A3E">• Biologis: Penetrasi akar pohon,</text>
+      <text x="14" y="168" font-family="system-ui, sans-serif" font-size="10" fill="#5C4A3E">  aktivitas lumut &amp; mikroorganisme.</text>
+    </g>
+
+    <!-- Card 2: Erosi -->
+    <g transform="translate(276, 54)">
+      <rect width="242" height="200" rx="10" fill="#FFFFFF" stroke="#EAE3D8" stroke-width="1" />
+      <rect x="12" y="12" width="218" height="24" rx="6" fill="#E0F2FE" />
+      <text x="121" y="28" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#0369A1" text-anchor="middle">B. EROSI (PENGKISIKAN)</text>
+      <text x="14" y="55" font-family="system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#1F1713">Pengikisan Partikel Tanah</text>
+      <text x="14" y="74" font-family="system-ui, sans-serif" font-size="10" fill="#5C4A3E">• Ablasi: Erosi air mengalir (lembar,</text>
+      <text x="14" y="92" font-family="system-ui, sans-serif" font-size="10" fill="#5C4A3E">  alur rill, dan parit gully).</text>
+      <text x="14" y="112" font-family="system-ui, sans-serif" font-size="10" fill="#5C4A3E">• Abrasi: Hantaman gelombang laut</text>
+      <text x="14" y="130" font-family="system-ui, sans-serif" font-size="10" fill="#5C4A3E">  pada tebing tebing karang pantai.</text>
+      <text x="14" y="150" font-family="system-ui, sans-serif" font-size="10" fill="#5C4A3E">• Deflasi / Korasi: Angin gurun.</text>
+      <text x="14" y="168" font-family="system-ui, sans-serif" font-size="10" fill="#5C4A3E">• Eksarasi: Gesekan es/gletser.</text>
+    </g>
+
+    <!-- Card 3: Mass Wasting -->
+    <g transform="translate(18, 268)">
+      <rect width="242" height="216" rx="10" fill="#FFFFFF" stroke="#EAE3D8" stroke-width="1" />
+      <rect x="12" y="12" width="218" height="24" rx="6" fill="#FEE2E2" />
+      <text x="121" y="28" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#991B1B" text-anchor="middle">C. MASS WASTING (LONGSOR)</text>
+      <text x="14" y="55" font-family="system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#1F1713">Perpindahan Massa Batuan</text>
+      <text x="14" y="74" font-family="system-ui, sans-serif" font-size="10" fill="#5C4A3E">• Gravitasi &amp; Penjenuhan Air:</text>
+      <text x="14" y="92" font-family="system-ui, sans-serif" font-size="10" fill="#5C4A3E">  Terjadi di lereng terjal tanpa vegetasi.</text>
+      <text x="14" y="114" font-family="system-ui, sans-serif" font-size="10" fill="#5C4A3E">• Rayapan Tanah (Soil Creep):</text>
+      <text x="14" y="132" font-family="system-ui, sans-serif" font-size="10" fill="#5C4A3E">  Pergerakan sangat lambat terlihat</text>
+      <text x="14" y="148" font-family="system-ui, sans-serif" font-size="10" fill="#5C4A3E">  dari tiang listrik / pohon miring.</text>
+      <text x="14" y="170" font-family="system-ui, sans-serif" font-size="10" fill="#5C4A3E">• Tanah Longsor (Landslide):</text>
+      <text x="14" y="188" font-family="system-ui, sans-serif" font-size="10" fill="#5C4A3E">  Gerakan cepat massa tanah basah.</text>
+    </g>
+
+    <!-- Card 4: Sedimentasi -->
+    <g transform="translate(276, 268)">
+      <rect width="242" height="216" rx="10" fill="#FFFFFF" stroke="#EAE3D8" stroke-width="1" />
+      <rect x="12" y="12" width="218" height="24" rx="6" fill="#DCFCE7" />
+      <text x="121" y="28" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#166534" text-anchor="middle">D. SEDIMENTASI (PENGENDAPAN)</text>
+      <text x="14" y="55" font-family="system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#1F1713">Penumpukan Material Angkut</text>
+      <text x="14" y="74" font-family="system-ui, sans-serif" font-size="10" fill="#5C4A3E">• Fluvial: Dataran banjir (floodplain)</text>
+      <text x="14" y="92" font-family="system-ui, sans-serif" font-size="10" fill="#5C4A3E">  dan meander DAS Bengawan Madiun.</text>
+      <text x="14" y="114" font-family="system-ui, sans-serif" font-size="10" fill="#5C4A3E">• Delta: Endapan muara sungai.</text>
+      <text x="14" y="134" font-family="system-ui, sans-serif" font-size="10" fill="#5C4A3E">• Marine: Tombolo, spit, pesisir.</text>
+      <text x="14" y="154" font-family="system-ui, sans-serif" font-size="10" fill="#5C4A3E">• Aeolis: Gumuk pasir (sand dunes)</text>
+      <text x="14" y="172" font-family="system-ui, sans-serif" font-size="10" fill="#5C4A3E">  pesisir Parangtritis Yogyakarta.</text>
+      <text x="14" y="194" font-family="system-ui, sans-serif" font-size="10" fill="#5C4A3E">• Limnis: Endapan danau &amp; rawa.</text>
+    </g>
+  </g>
+
+  <!-- Footer accreditation -->
+  <text x="48" y="632" font-family="system-ui, sans-serif" font-size="11" fill="#8C7A6B">
+    Sumber: Geomorfologi Dasar &amp; Atlas Bentang Lahan Badan Informasi Geospasial (BIG)
+  </text>
+</svg>

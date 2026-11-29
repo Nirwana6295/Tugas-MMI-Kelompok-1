@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="100%" height="100%">
+  <defs>
+    <linearGradient id="aBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FCFBF9" /><stop offset="100%" stop-color="#F5F0E8" />
+    </linearGradient>
+    <linearGradient id="skyGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#BAE6FD" />
+      <stop offset="25%" stop-color="#38BDF8" />
+      <stop offset="50%" stop-color="#1D4ED8" />
+      <stop offset="75%" stop-color="#1E1B4B" />
+      <stop offset="100%" stop-color="#020617" />
+    </linearGradient>
+    <filter id="aSh" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1F1713" flood-opacity="0.08" />
+    </filter>
+  </defs>
+  <rect width="1200" height="675" fill="url(#aBg)" />
+  <rect x="24" y="24" width="1152" height="627" rx="20" fill="#FFFFFF" stroke="#EAE3D8" stroke-width="1.5" filter="url(#aSh)" />
+  <rect x="24" y="24" width="1152" height="68" rx="20" fill="#FAF8F5" />
+  <line x1="24" y1="92" x2="1176" y2="92" stroke="#EAE3D8" stroke-width="1.5" />
+  <rect x="48" y="44" width="8" height="28" rx="4" fill="#0284C7" />
+  <text x="68" y="58" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#1F1713">STRUKTUR VERTIKAL DAN GRADASI SUHU LIMA LAPISAN ATMOSFER</text>
+  <text x="68" y="77" font-family="system-ui, sans-serif" font-size="12" font-weight="500" fill="#5C4A3E">Materi Dinamika Atmosfer • Troposfer, Stratosfer, Mesosfer, Termosfer, dan Eksosfer</text>
+
+  <!-- Left: Atmosphere Column -->
+  <g transform="translate(68, 114)">
+    <rect width="360" height="496" rx="14" fill="url(#skyGrad)" stroke="#38BDF8" stroke-width="1.5" />
+    <!-- Layers from top to bottom -->
+    <rect x="16" y="16" width="328" height="80" rx="8" fill="#FFFFFF" opacity="0.15" />
+    <text x="180" y="45" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#F8FAFC" text-anchor="middle">5. EKSOSFER (&gt; 500 km)</text>
+    <text x="180" y="65" font-family="system-ui, sans-serif" font-size="11" fill="#E2E8F0" text-anchor="middle">Batas Luar • Satelit Geostasioner Mengorbit</text>
+
+    <rect x="16" y="106" width="328" height="90" rx="8" fill="#FFFFFF" opacity="0.18" />
+    <text x="180" y="138" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#F8FAFC" text-anchor="middle">4. TERMOSFER / IONOSFER (85 - 500 km)</text>
+    <text x="180" y="158" font-family="system-ui, sans-serif" font-size="11" fill="#E2E8F0" text-anchor="middle">Suhu Naik s.d 1.500°C • Aurora &amp; Pantulan Radio</text>
+
+    <rect x="16" y="206" width="328" height="80" rx="8" fill="#FFFFFF" opacity="0.22" />
+    <text x="180" y="238" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#F8FAFC" text-anchor="middle">3. MESOSFER (50 - 85 km)</text>
+    <text x="180" y="258" font-family="system-ui, sans-serif" font-size="11" fill="#E2E8F0" text-anchor="middle">Suhu Turun s.d -90°C • Pembakar Meteorit</text>
+
+    <rect x="16" y="296" width="328" height="90" rx="8" fill="#FFFFFF" opacity="0.28" />
+    <text x="180" y="328" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#F8FAFC" text-anchor="middle">2. STRATOSFER (12 - 50 km)</text>
+    <text x="180" y="348" font-family="system-ui, sans-serif" font-size="11" fill="#E2E8F0" text-anchor="middle">Lapisan Ozon (O3) Penyerap Radiasi UV • Jalur Jet</text>
+
+    <rect x="16" y="396" width="328" height="84" rx="8" fill="#FFFFFF" opacity="0.35" />
+    <text x="180" y="428" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">1. TROPOSFER (0 - 12 km)</text>
+    <text x="180" y="448" font-family="system-ui, sans-serif" font-size="11" fill="#1E293B" text-anchor="middle">Fenomena Cuaca: Awan, Hujan, Angin, Petir</text>
+  </g>
+
+  <!-- Right: Technical Facts -->
+  <g transform="translate(460, 114)">
+    <rect width="668" height="496" rx="14" fill="#FAF8F5" stroke="#EAE3D8" stroke-width="1.5" />
+    <text x="24" y="34" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#1F1713">Fungsi Strategis dan Dinamika Cuaca-Iklim</text>
+    <g transform="translate(24, 52)">
+      <rect width="620" height="96" rx="8" fill="#FFFFFF" stroke="#EAE3D8" />
+      <text x="16" y="24" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#0369A1">Troposfer: Tempat Berlangsungnya Dinamika Cuaca</text>
+      <text x="16" y="44" font-family="system-ui, sans-serif" font-size="11" fill="#5C4A3E">Mengandung 80% massa udara bumi dan seluruh uap air. Mengikuti Hukum Lapse Rate:</text>
+      <text x="16" y="62" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#0369A1">Setiap kenaikan 100 meter, suhu udara rata-rata turun sekitar 0,6°C.</text>
+      <text x="16" y="80" font-family="system-ui, sans-serif" font-size="11" fill="#5C4A3E">Batas atasnya disebut Tropopause yang menahan puncak awan kumulonimbus.</text>
+    </g>
+    <g transform="translate(24, 160)">
+      <rect width="620" height="96" rx="8" fill="#FFFFFF" stroke="#EAE3D8" />
+      <text x="16" y="24" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#1D4ED8">Stratosfer: Lapisan Pelindung Ozonosfer</text>
+      <text x="16" y="44" font-family="system-ui, sans-serif" font-size="11" fill="#5C4A3E">Konsentrasi gas Ozon (O3) berada di ketinggian 20–35 km, menyerap sinar ultraviolet B berbahaya.</text>
+      <text x="16" y="62" font-family="system-ui, sans-serif" font-size="11" fill="#5C4A3E">Bebas dari turbulensi dan uap air sehingga menjadi rute ideal penerbangan pesawat jet komersial.</text>
+      <text x="16" y="80" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#1D4ED8">Mengalami inversi suhu (suhu naik seiring bertambahnya ketinggian).</text>
+    </g>
+    <g transform="translate(24, 268)">
+      <rect width="620" height="96" rx="8" fill="#FFFFFF" stroke="#EAE3D8" />
+      <text x="16" y="24" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#4338CA">Mesosfer: Perisai Benda Angkasa</text>
+      <text x="16" y="44" font-family="system-ui, sans-serif" font-size="11" fill="#5C4A3E">Kepadatan gas cukup untuk menimbulkan gesekan aerodinamis ekstrem yang membakar meteorit jatuh.</text>
+      <text x="16" y="62" font-family="system-ui, sans-serif" font-size="11" fill="#5C4A3E">Lapisan terdingin di atmosfer dengan suhu mesopause mencapai -90°C hingga -100°C.</text>
+      <text x="16" y="80" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#4338CA">Menjadi transisi proteksi dari antariksa hampa.</text>
+    </g>
+    <g transform="translate(24, 376)">
+      <rect width="620" height="96" rx="8" fill="#FFFFFF" stroke="#EAE3D8" />
+      <text x="16" y="24" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#581C87">Termosfer (Ionosfer) &amp; Eksosfer: Komunikasi Global</text>
+      <text x="16" y="44" font-family="system-ui, sans-serif" font-size="11" fill="#5C4A3E">Ionisasi partikel gas oleh radiasi sinar-X matahari menciptakan lapisan konduktif pemantul gelombang radio (AM).</text>
+      <text x="16" y="62" font-family="system-ui, sans-serif" font-size="11" fill="#5C4A3E">Tempat terbentuknya fenomena cahaya kutub (Aurora Borealis &amp; Australis).</text>
+      <text x="16" y="80" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#581C87">Eksosfer membatasi atmosfer dengan ruang hampa antariksa (orbit satelit GPS &amp; komunikasi).</text>
+    </g>
+  </g>
+</svg>

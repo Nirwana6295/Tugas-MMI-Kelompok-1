@@ -83,16 +83,14 @@ export default function HomePage() {
           {/* Full-bleed Space & Earth Horizon Background */}
           <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
             <img
-              alt="Bumi Geosfer Indonesia"
-              src="/images/hero-geosfer-earth.jpg"
-              className="w-full h-full object-cover object-[center_42%] select-none pointer-events-none"
+              alt="Ilustrasi 2D Dinamika Geosfer SMA"
+              src="/images/hero-geosfer-2d-illustrasi.jpg"
+              className="w-full h-full object-cover object-bottom select-none pointer-events-none"
             />
             {/* Top Vignette for Navbar Readability */}
             <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#020611]/85 via-[#020611]/35 to-transparent pointer-events-none" />
-            {/* Subtle Horizon Atmospheric Cyan Glow */}
-            <div className="absolute inset-x-0 bottom-[15%] h-[35%] bg-radial-[ellipse_at_center] from-cyan-400/15 via-transparent to-transparent pointer-events-none" />
             {/* Soft Bottom Transition towards White Sheet */}
-            <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-white/95 via-white/30 to-transparent pointer-events-none" />
+            <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-white/95 via-white/30 to-transparent pointer-events-none" />
           </div>
 
           {/* Centered Typewriter Headline */}
