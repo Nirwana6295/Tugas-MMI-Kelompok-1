@@ -37,19 +37,14 @@ export function AppNavbar({ onSectionClick, activeSection }: AppNavbarProps) {
           {/* Brand Logo */}
           <Link
             href="/"
-            className="group inline-flex items-center gap-2 font-sans text-base sm:text-lg tracking-wide transition-opacity hover:opacity-90"
+            className="group inline-flex flex-col font-sans tracking-wide transition-opacity hover:opacity-90"
           >
-            <div className="w-8 h-8 rounded-full bg-[#1F1713] text-white flex items-center justify-center font-bold text-xs shadow-sm">
-              GX
-            </div>
-            <div className="flex flex-col">
-              <span className="font-bold text-[#1F1713] text-sm sm:text-base leading-tight">
-                MMI Geografi <span className="font-normal text-[#5C4A3E]">Kelas X</span>
-              </span>
-              <span className="text-[10px] text-[#A89D93] font-medium leading-none">
-                {appConfig.targetSchool.name}
-              </span>
-            </div>
+            <span className="font-bold text-[#1F1713] text-base sm:text-lg leading-tight">
+              MMI Geografi <span className="font-normal text-[#5C4A3E]">Kelas X</span>
+            </span>
+            <span className="text-[11px] text-[#8C7A6B] font-medium leading-none mt-0.5">
+              {appConfig.targetSchool.name}
+            </span>
           </Link>
 
           {/* Right Action & Navigation */}

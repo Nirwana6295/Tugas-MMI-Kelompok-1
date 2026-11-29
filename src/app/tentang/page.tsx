@@ -52,8 +52,8 @@ export default function TentangPage() {
                   alt="MMI Geografi Dinamika Geosfer SMA Negeri 1 Mejayan"
                   width={1438}
                   height={1094}
-                  className="w-full max-w-lg lg:max-w-none h-auto object-contain select-none transition-transform duration-500 ease-out hover:scale-105 cursor-pointer"
-                  src="/images/image-about-us.webp"
+                  className="w-full max-w-lg lg:max-w-none h-auto rounded-3xl object-contain select-none transition-transform duration-500 ease-out hover:scale-105 cursor-pointer shadow-lg"
+                  src="/images/about-geosfer-mmi.jpg"
                 />
               </div>
             </div>

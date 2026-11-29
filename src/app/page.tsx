@@ -256,7 +256,7 @@ export default function HomePage() {
                   width={2752}
                   height={1536}
                   className="w-full h-auto object-contain object-top select-none pointer-events-none"
-                  src="/images/hero-earth-nusantara.webp"
+                  src="/images/hero-geosfer-earth.jpg"
                 />
               </div>
             </div>
@@ -275,23 +275,6 @@ export default function HomePage() {
                     />
                   </span>
                 </h1>
-              </div>
-
-              {/* Exploration CTA Button */}
-              <div className="mt-5 sm:mt-7 flex justify-center">
-                <Link
-                  className="inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-2.5 sm:py-3 rounded-full bg-white text-[#1F1713] font-sans font-medium text-xs sm:text-sm tracking-wide transition-transform duration-200 hover:scale-105 active:scale-95 shadow-[0_8px_24px_rgba(4,20,45,0.2)] cursor-pointer"
-                  href="/ruang-belajar"
-                >
-                  <img
-                    alt="Search"
-                    width={16}
-                    height={16}
-                    className="w-4 h-4 opacity-90 shrink-0"
-                    src="/search.svg"
-                  />
-                  <span>Mulai Belajar 6 Sfera</span>
-                </Link>
               </div>
             </div>
           </div>
@@ -333,8 +316,8 @@ export default function HomePage() {
                       alt="MMI Geografi Dinamika Geosfer SMA Negeri 1 Mejayan"
                       width={1438}
                       height={1094}
-                      className="w-full max-w-lg lg:max-w-none h-auto object-contain select-none transition-transform duration-500 ease-out hover:scale-105 cursor-pointer"
-                      src="/images/image-about-us.webp"
+                      className="w-full max-w-lg lg:max-w-none h-auto rounded-3xl object-contain select-none transition-transform duration-500 ease-out hover:scale-105 cursor-pointer shadow-lg"
+                      src="/images/about-geosfer-mmi.jpg"
                     />
                   </div>
                 </div>
@@ -355,11 +338,11 @@ export default function HomePage() {
                   right: 0,
                   bottom: 0,
                 }}
-                src="/images/stats-culture-bg-illustrated.webp"
+                src="/images/stats-geosfer-bg.jpg"
               />
-              <div className="absolute inset-0 bg-gradient-to-r from-black/55 via-black/35 to-black/55" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/60 pointer-events-none" />
-              <div className="absolute inset-0 bg-radial-[circle_at_center] from-transparent via-black/15 to-black/45 pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/40 to-black/60" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/65 pointer-events-none" />
+              <div className="absolute inset-0 bg-radial-[circle_at_center] from-transparent via-black/20 to-black/50 pointer-events-none" />
 
               <div className="relative z-10 w-full px-4 sm:px-6 lg:px-12">
                 <div className="w-full max-w-7xl mx-auto py-24 sm:py-28 lg:py-32">
@@ -396,7 +379,7 @@ export default function HomePage() {
                           width={48}
                           height={48}
                           className="w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14 opacity-95 shrink-0 object-contain drop-shadow-[0_3px_8px_rgba(0,0,0,0.85)]"
-                          src="/wayang.svg"
+                          src="/multimedia-geosfer.svg"
                         />
                         <span className="font-sans text-4xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)]">
                           {stats.submateri}+
@@ -459,8 +442,8 @@ export default function HomePage() {
                   <div className="relative w-32 sm:w-44 md:w-48 lg:w-44 xl:w-52 h-44 sm:h-60 md:h-64 lg:h-60 xl:h-72 aspect-[3/4] shrink-0 rounded-3xl flex items-center justify-center select-none overflow-hidden">
                     <img
                       alt="Fitur Peta Tematik MMI Geografi"
-                      className="w-full h-full object-contain transition-transform duration-500 ease-out group-hover:scale-105"
-                      src="/images/feature-umum-portrait-clean.webp"
+                      className="w-full h-full object-cover rounded-2xl transition-transform duration-500 ease-out group-hover:scale-105"
+                      src="/images/feature-peta-tematik.jpg"
                     />
                   </div>
                   <div className="flex-1 min-w-0 space-y-3 sm:space-y-4">
@@ -477,8 +460,8 @@ export default function HomePage() {
                         <span
                           className="w-4 h-4 sm:w-4.5 sm:h-4.5 bg-[#5C4A3E] inline-block shrink-0 transition-colors"
                           style={{
-                            maskImage: "url(/parthenon.svg)",
-                            WebkitMaskImage: "url(/parthenon.svg)",
+                            maskImage: "url(/map.svg)",
+                            WebkitMaskImage: "url(/map.svg)",
                             maskRepeat: "no-repeat",
                             WebkitMaskRepeat: "no-repeat",
                             maskPosition: "center",
@@ -528,8 +511,8 @@ export default function HomePage() {
                         <span
                           className="w-4 h-4 sm:w-4.5 sm:h-4.5 bg-[#5C4A3E] inline-block shrink-0 transition-colors"
                           style={{
-                            maskImage: "url(/t-shirt.svg)",
-                            WebkitMaskImage: "url(/t-shirt.svg)",
+                            maskImage: "url(/badge.svg)",
+                            WebkitMaskImage: "url(/badge.svg)",
                             maskRepeat: "no-repeat",
                             WebkitMaskRepeat: "no-repeat",
                             maskPosition: "center",
@@ -567,8 +550,8 @@ export default function HomePage() {
                   <div className="relative w-32 sm:w-44 md:w-48 lg:w-44 xl:w-52 h-44 sm:h-60 md:h-64 lg:h-60 xl:h-72 aspect-[3/4] shrink-0 rounded-3xl flex items-center justify-center select-none overflow-hidden">
                     <img
                       alt="Fitur Ruang Belajar 6 Sfera"
-                      className="w-full h-full object-contain transition-transform duration-500 ease-out group-hover:scale-105"
-                      src="/images/feature-pembelajaran-portrait-rounded.webp"
+                      className="w-full h-full object-cover rounded-2xl transition-transform duration-500 ease-out group-hover:scale-105"
+                      src="/images/feature-ruang-belajar-geosfer.jpg"
                     />
                   </div>
                   <div className="flex-1 min-w-0 space-y-3 sm:space-y-4">
@@ -686,7 +669,7 @@ export default function HomePage() {
                       right: 0,
                       bottom: 0,
                     }}
-                    src="/images/cta-gabung-budaya-left.webp"
+                    src="/images/cta-geosfer-collab.jpg"
                   />
                   <div className="absolute inset-0 bg-gradient-to-r from-[#140F0C]/25 via-[#140F0C]/75 via-45% to-[#140F0C]" />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#140F0C]/40 via-transparent to-[#140F0C]/40" />

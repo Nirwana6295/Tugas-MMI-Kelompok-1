@@ -38,7 +38,7 @@ export const thematicMaps: ThematicMapItem[] = [
     title: "Peta Sirkulasi Angin Muson Barat dan Muson Timur",
     category: "Peta Klimatologi & Cuaca",
     sphere: "Atmosfer",
-    imageUrl: "/images/hero-earth-nusantara.webp",
+    imageUrl: "/images/hero-geosfer-earth.jpg",
     description:
       "Menunjukkan pola pergerakan massa udara musiman akibat perbedaan tekanan udara antara Benua Asia dan Benua Australia yang mengatur siklus musim kemarau dan penghujan di Indonesia.",
     source: "Badan Meteorologi, Klimatologi, dan Geofisika (BMKG)",
@@ -50,7 +50,7 @@ export const thematicMaps: ThematicMapItem[] = [
     title: "Peta Batas Wilayah Ruang Laut & ZEE Indonesia (UNCLOS 1982)",
     category: "Peta Oseanografi & Batas Negara",
     sphere: "Hidrosfer",
-    imageUrl: "/images/image-about-us.webp",
+    imageUrl: "/images/about-geosfer-mmi.jpg",
     description:
       "Visualisasi komprehensif perairan kepulauan (archipelagic waters), laut teritorial 12 mil laut, zona tambahan 24 mil, landas kontinen, dan Zona Ekonomi Eksklusif (ZEE) 200 mil laut Republik Indonesia.",
     source: "Badan Informasi Geospasial (BIG) & Pushidrosal TNI AL",
@@ -62,7 +62,7 @@ export const thematicMaps: ThematicMapItem[] = [
     title: "Peta Biogeografi Garis Wallace & Weber Nusantara",
     category: "Peta Biogeografi Hayati",
     sphere: "Biosfer",
-    imageUrl: "/images/feature-umum-portrait-clean.webp",
+    imageUrl: "/images/feature-peta-tematik.jpg",
     description:
       "Garis khayal pembagi tiga kawasan fauna di Indonesia: Zona Asiatis (Dangkalan Sunda), Zona Peralihan (Kepulauan Wallacea), dan Zona Australis (Dangkalan Sahul).",
     source: "Kementerian Lingkungan Hidup dan Kehutanan (KLHK)",
@@ -91,7 +91,7 @@ export const thematicMaps: ThematicMapItem[] = [
     title: "Peta Geospasial Lingkungan SMA Negeri 1 Mejayan, Kab. Madiun",
     category: "Peta Fasilitas Pendidikan & Studi Kasus",
     sphere: "Antroposfer",
-    imageUrl: "/images/feature-pembelajaran-portrait-rounded.webp",
+    imageUrl: "/images/feature-ruang-belajar-geosfer.jpg",
     description:
       "Lokasi observasi mikrokosmos spasial SMA Negeri 1 Mejayan di Jalan Panglima Sudirman No. 82 Caruban, menganalisis interaksi ruang sekolah dengan sistem drainase perkotaan dan koridor vegetasi pelindung.",
     source: "Google Maps Platform & Data Spasial SMAN 1 Mejayan",

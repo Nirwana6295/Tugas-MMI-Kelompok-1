@@ -93,7 +93,7 @@ export const c4QuizBank: QuizQuestion[] = [
     order: 1,
     cognitive_level: "C4",
     stimulus_type: "diagram",
-    stimulus_url: "/images/feature-pembelajaran-portrait-rounded.webp",
+    stimulus_url: "/images/feature-ruang-belajar-geosfer.jpg",
     stimulus_text:
       "Data profil tanah pada lereng atas menunjukkan Horizon A telah tererosi parah sehingga tersisa setebal 3 cm, sementara pada lereng bawah yang menerapkan terasering bangku, Horizon A mencapai ketebalan 28 cm dengan kandungan bahan organik 4,8%.",
     question_text:
@@ -128,7 +128,7 @@ export const c4QuizBank: QuizQuestion[] = [
     order: 1,
     cognitive_level: "C4",
     stimulus_type: "map",
-    stimulus_url: "/images/hero-earth-nusantara.webp",
+    stimulus_url: "/images/hero-geosfer-earth.jpg",
     stimulus_text:
       "Pada bulan Desember hingga Februari, posisi semu matahari berada di Belahan Bumi Selatan (BBS). Hal ini menyebabkan terbentuknya pusat tekanan udara minimum di Australia dan tekanan maksimum di Asia.",
     question_text:
@@ -198,7 +198,7 @@ export const c4QuizBank: QuizQuestion[] = [
     order: 1,
     cognitive_level: "C4",
     stimulus_type: "map",
-    stimulus_url: "/images/feature-umum-portrait-clean.webp",
+    stimulus_url: "/images/feature-peta-tematik.jpg",
     stimulus_text:
       "Peta biogeografi Alfred Russel Wallace dan Max Weber menunjukkan batas pemisah fauna di kepulauan Indonesia. Pulau Sulawesi yang berada di antara kedua garis memiliki keunikan satwa anoa dan babirusa yang tidak ditemukan di Jawa maupun Papua.",
     question_text:

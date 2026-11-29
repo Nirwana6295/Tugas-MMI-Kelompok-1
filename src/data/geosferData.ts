@@ -134,7 +134,7 @@ export const geosferChapters: GeosferChapter[] = [
         media: [
           {
             type: "image",
-            url: "/images/feature-umum-portrait-clean.webp",
+            url: "/images/feature-peta-tematik.jpg",
             caption: "Siklus Pedogenesis dan Faktor Pembentukan Tanah Tropis",
             licenseSource: "Balai Penelitian Tanah Departemen Pertanian RI",
           },
@@ -157,7 +157,7 @@ export const geosferChapters: GeosferChapter[] = [
         media: [
           {
             type: "diagram",
-            url: "/images/feature-pembelajaran-portrait-rounded.webp",
+            url: "/images/feature-ruang-belajar-geosfer.jpg",
             caption: "Diagram Profil Penampang Vertikal Horizon Tanah Tropika Basah",
             licenseSource: "Buku Pedoman Klasifikasi Tanah Nasional",
           },
@@ -177,7 +177,7 @@ export const geosferChapters: GeosferChapter[] = [
         media: [
           {
             type: "image",
-            url: "/images/stats-culture-bg-illustrated.webp",
+            url: "/images/stats-geosfer-bg.jpg",
             caption: "Penerapan Teras Bangku dan Rorak untuk Mitigasi Erosi Lereng Curam",
             licenseSource: "Kementerian LHK — Balai Pengelolaan DAS Solo",
           },
@@ -216,7 +216,7 @@ export const geosferChapters: GeosferChapter[] = [
         media: [
           {
             type: "diagram",
-            url: "/images/image-about-us.webp",
+            url: "/images/about-geosfer-mmi.jpg",
             caption: "Diagram Struktur Vertikal Suhu dan Ketinggian 5 Lapisan Atmosfer Bumi",
             licenseSource: "Badan Meteorologi, Klimatologi, dan Geofisika (BMKG)",
           },
@@ -236,7 +236,7 @@ export const geosferChapters: GeosferChapter[] = [
         media: [
           {
             type: "map",
-            url: "/images/hero-earth-nusantara.webp",
+            url: "/images/hero-geosfer-earth.jpg",
             caption: "Peta Arah Sirkulasi Angin Muson Barat dan Muson Timur Wilayah Kepulauan Indonesia",
             licenseSource: "Pusat Riset Iklim dan Atmosfer BRIN / BMKG",
           },
@@ -255,7 +255,7 @@ export const geosferChapters: GeosferChapter[] = [
         media: [
           {
             type: "image",
-            url: "/images/cta-gabung-budaya-left.webp",
+            url: "/images/cta-geosfer-collab.jpg",
             caption: "Grafik Tren Anomali Suhu Permukaan Global dan Pola Kejadian El Nino",
             licenseSource: "IPCC (Intergovernmental Panel on Climate Change) Report",
           },
@@ -290,7 +290,7 @@ export const geosferChapters: GeosferChapter[] = [
         media: [
           {
             type: "diagram",
-            url: "/images/feature-umum-portrait-clean.webp",
+            url: "/images/feature-peta-tematik.jpg",
             caption: "Diagram Komprehensif Tahapan Siklus Hidrologi Global",
             licenseSource: "Direktorat Sumber Daya Air Kementerian PUPR",
           },
@@ -328,7 +328,7 @@ export const geosferChapters: GeosferChapter[] = [
         media: [
           {
             type: "map",
-            url: "/images/hero-earth-nusantara.webp",
+            url: "/images/hero-geosfer-earth.jpg",
             caption: "Peta Batas Wilayah Ruang Laut dan ZEE Republik Indonesia",
             licenseSource: "Badan Informasi Geospasial (BIG) & Pushidrosal TNI AL",
           },
@@ -365,7 +365,7 @@ export const geosferChapters: GeosferChapter[] = [
         media: [
           {
             type: "diagram",
-            url: "/images/feature-pembelajaran-portrait-rounded.webp",
+            url: "/images/feature-ruang-belajar-geosfer.jpg",
             caption: "Diagram Hubungan Zona Ketinggian Fisiografis Junghuhn Terhadap Jenis Vegetasi",
             licenseSource: "Laboratorium Biogeografi Fakultas Geografi UGM",
           },
@@ -385,7 +385,7 @@ export const geosferChapters: GeosferChapter[] = [
         media: [
           {
             type: "map",
-            url: "/images/feature-umum-portrait-clean.webp",
+            url: "/images/feature-peta-tematik.jpg",
             caption: "Peta Garis Pemisah Wallace dan Weber untuk Persebaran Fauna Nusantara",
             licenseSource: "Kementerian Lingkungan Hidup dan Kehutanan (KLHK)",
           },
@@ -404,7 +404,7 @@ export const geosferChapters: GeosferChapter[] = [
         media: [
           {
             type: "image",
-            url: "/images/stats-culture-bg-illustrated.webp",
+            url: "/images/stats-geosfer-bg.jpg",
             caption: "Kawasan Suaka Konservasi Satwa Endemik Hutan Tropika",
             licenseSource: "Yayasan Konservasi Alam Nusantara & BKSDA Jawa Timur",
           },
@@ -477,7 +477,7 @@ export const geosferChapters: GeosferChapter[] = [
         media: [
           {
             type: "image",
-            url: "/images/image-about-us.webp",
+            url: "/images/about-geosfer-mmi.jpg",
             caption: "Model Pengelolaan Lingkungan Berkelanjutan Berbasis Partisipasi Komunitas Sekolah",
             licenseSource: "Pusat Penelitian Lingkungan Hidup UNESA",
           },
