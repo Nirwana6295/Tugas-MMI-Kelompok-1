@@ -80,14 +80,6 @@ export function AppFooter() {
               <li>
                 <Link
                   className="hover:text-white transition-colors block py-0.5"
-                  href="/jelajah-budaya"
-                >
-                  Peta Tematik &amp; Geospasial
-                </Link>
-              </li>
-              <li>
-                <Link
-                  className="hover:text-white transition-colors block py-0.5"
                   href="/ruang-belajar"
                 >
                   Kuis Evaluasi Kognitif C4

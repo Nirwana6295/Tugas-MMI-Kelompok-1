@@ -7,7 +7,6 @@ import { AppFooter } from "@/components/layout/AppFooter";
 import {
   BookOpen,
   Award,
-  Compass,
   Play,
   Volume2,
   VolumeX,
@@ -26,10 +25,9 @@ import {
 } from "lucide-react";
 import { geosferChapters, GeosferChapter, SubMaterial } from "@/data/geosferData";
 import { c4QuizBank, QuizQuestion } from "@/data/quizData";
-import { SpatialExplorer } from "@/components/map/SpatialExplorer";
 
 export default function RuangBelajarPage() {
-  const [activeTab, setActiveTab] = useState<"materi" | "spatial" | "kuis">("materi");
+  const [activeTab, setActiveTab] = useState<"materi" | "kuis">("materi");
   const [selectedChapterIndex, setSelectedChapterIndex] = useState(0);
   const [selectedSubIndex, setSelectedSubIndex] = useState(0);
 
@@ -168,17 +166,6 @@ export default function RuangBelajarPage() {
                   <span>Menu Materi (6 Sfera)</span>
                 </button>
                 <button
-                  onClick={() => setActiveTab("spatial")}
-                  className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold transition-all ${
-                    activeTab === "spatial"
-                      ? "bg-[#1F1713] text-white shadow-sm"
-                      : "text-[#5C4A3E] hover:text-[#1F1713]"
-                  }`}
-                >
-                  <Compass className="w-3.5 h-3.5" />
-                  <span>Peta Spasial GIS</span>
-                </button>
-                <button
                   onClick={() => setActiveTab("kuis")}
                   className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold transition-all ${
                     activeTab === "kuis"
@@ -244,10 +231,7 @@ export default function RuangBelajarPage() {
             <div className="rounded-3xl border border-[#EAE3D8] bg-[#FAF8F5] p-6 sm:p-8 space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                  <span className="px-3 py-1 rounded-full text-xs font-semibold bg-white border border-[#EAE3D8] text-[#B84A28]">
-                    Bab {selectedChapterIndex + 1} • {currentChapter.sphereName}
-                  </span>
-                  <h2 className="font-sans text-2xl sm:text-3xl font-bold text-[#1F1713] mt-2">
+                  <h2 className="font-sans text-2xl sm:text-3xl font-bold text-[#1F1713]">
                     {currentChapter.title}
                   </h2>
                   <p className="text-xs sm:text-sm text-[#5C4A3E] mt-1 font-medium">
@@ -333,30 +317,6 @@ export default function RuangBelajarPage() {
                       <p key={pIdx}>{para}</p>
                     ))}
                   </div>
-
-                  {/* Contextual Diagram / Image */}
-                  {currentSub.media && currentSub.media.length > 0 && (
-                    <div className="space-y-2 pt-2">
-                      {currentSub.media.map((med, mIdx) => (
-                        <div
-                          key={mIdx}
-                          className="rounded-2xl border border-[#EAE3D8] overflow-hidden bg-[#FAF8F5] shadow-sm"
-                        >
-                          <div className="w-full aspect-[16/9] max-h-[460px] bg-[#FAF8F5] flex items-center justify-center overflow-hidden">
-                            <img
-                              src={med.url}
-                              alt={med.caption}
-                              className="w-full h-full object-contain"
-                            />
-                          </div>
-                          <div className="p-3 bg-white border-t border-[#EAE3D8] text-[11px] text-[#5C4A3E] space-y-0.5">
-                            <p className="font-semibold text-[#1F1713]">{med.caption}</p>
-                            <p className="text-[#A89D93]">Sumber Lisensi: {med.licenseSource}</p>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  )}
 
                   {/* Completion Action */}
                   <div className="pt-4 border-t border-[#EAE3D8] flex items-center justify-between">
@@ -482,19 +442,7 @@ export default function RuangBelajarPage() {
           </section>
         )}
 
-        {/* ================= TAB 2: PETA SPASIAL GIS ================= */}
-        {activeTab === "spatial" && (
-          <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-10 space-y-6">
-            <div className="p-4 rounded-2xl bg-[#FAF8F5] border border-[#EAE3D8] text-xs text-[#5C4A3E]">
-              <strong>Integrasi Peta Spasial GIS:</strong> Eksplorasi 3 tingkatan geospasial (Level 1: Peta Lempeng Tektonik Global, Level 2: Meso DAS Bengawan Madiun, dan Level 3: Mikro SMAN 1 Mejayan).
-            </div>
-            <div className="rounded-3xl border border-[#EAE3D8] overflow-hidden bg-slate-950 p-2 sm:p-4 shadow-lg">
-              <SpatialExplorer />
-            </div>
-          </section>
-        )}
-
-        {/* ================= TAB 3: KUIS EVALUASI C4 (FR-06, FR-07, FR-08) ================= */}
+        {/* ================= TAB 2: KUIS EVALUASI C4 (FR-06, FR-07, FR-08) ================= */}
         {activeTab === "kuis" && (
           <section className="w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-12 py-10 space-y-6">
             {/* Header Kuis */}

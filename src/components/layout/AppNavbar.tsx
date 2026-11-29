@@ -25,7 +25,6 @@ export function AppNavbar({ onSectionClick, activeSection }: AppNavbarProps) {
   const navLinks = [
     { label: "Beranda", href: "/" },
     { label: "Materi 6 Sfera", href: "/ruang-belajar" },
-    { label: "Peta Tematik & Spasial", href: "/jelajah-budaya" },
     { label: "Profil & Mitra", href: "/tentang" },
     { label: "Kontak", href: "/kontak" },
   ];
