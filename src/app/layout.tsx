@@ -1,34 +1,21 @@
 import type { Metadata } from "next";
-import { Poppins, Noto_Sans } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { AppProviders } from "@/components/providers/AppProviders";
 
-const poppins = Poppins({
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-sans",
   weight: ["300", "400", "500", "600", "700", "800"],
-  subsets: ["latin"],
-  variable: "--font-poppins",
-  display: "swap",
-});
-
-const notoSans = Noto_Sans({
-  weight: ["400", "500", "600", "700"],
-  subsets: ["latin"],
-  variable: "--font-noto-sans",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "GeoSpatialX MMI — Pembelajaran Geografi Kelas X SMA",
-  description:
-    "Multimedia Interaktif (MMI) Geografi Kelas X SMA: Integrasi Peta Interaktif Bertingkat Google Maps, Materi Kontekstual Dinamika Geosfer, dan Asesmen Sumatif Kognitif C4. Studi Kasus SMAN 1 Mejayan, Kab. Madiun.",
-  keywords: [
-    "Geografi Kelas X",
-    "Multimedia Interaktif",
-    "SMAN 1 Mejayan",
-    "Google Maps Geospasial",
-    "Dinamika Geosfer",
-    "Asesmen C4",
-  ],
+  title: "Sanggar Sinau Budaya",
+  description: "Platform pusat pembelajaran & eksplorasi kekayaan budaya Nusantara terpadu.",
+  icons: {
+    icon: "/favicon.ico",
+  },
 };
 
 export default function RootLayout({
@@ -37,8 +24,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id" className={`${poppins.variable} ${notoSans.variable} dark`}>
-      <body className="antialiased min-h-screen bg-[#011024] text-slate-100 selection:bg-[#00D2EE] selection:text-[#011024]">
+    <html lang="id" className={`${plusJakartaSans.variable} h-full antialiased`}>
+      <body className="min-h-full bg-[#020611] text-white flex flex-col font-sans overflow-x-clip">
         <AppProviders>{children}</AppProviders>
       </body>
     </html>

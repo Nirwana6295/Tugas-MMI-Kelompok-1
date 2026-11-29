@@ -1,185 +1,170 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  Compass,
-  BookOpen,
-  MapPin,
-  Award,
-  LogIn,
-  User,
-  LayoutDashboard,
-  ShieldCheck,
-  ChevronDown,
-  GraduationCap,
-  Sparkles,
-  Server,
-  Sun,
-  Clock,
-  ArrowUpRight,
-} from "lucide-react";
-import { Badge } from "@/components/ui/Badge";
+import { Menu, X, Check } from "lucide-react";
 
 interface AppNavbarProps {
-  userRole?: "STUDENT" | "TEACHER" | "VALIDATOR" | "ADMIN" | null;
-  userName?: string | null;
+  onSectionClick?: (sectionId: string) => void;
+  activeSection?: string;
 }
 
-export function AppNavbar({ userRole = null, userName = null }: AppNavbarProps) {
+const languages = [
+  { code: "id", name: "Indonesia (ID)", flag: "🇮🇩" },
+  { code: "en", name: "English (EN)", flag: "🇬🇧" },
+  { code: "fr", name: "Français (FR)", flag: "🇫🇷" },
+  { code: "de", name: "Deutsch (DE)", flag: "🇩🇪" },
+  { code: "es", name: "Español (ES)", flag: "🇪🇸" },
+];
+
+export function AppNavbar({ onSectionClick, activeSection }: AppNavbarProps) {
   const pathname = usePathname();
-  const [roleMenuOpen, setRoleMenuOpen] = useState(false);
-  const [currentTime, setCurrentTime] = useState("08:15 WIB");
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [langMenuOpen, setLangMenuOpen] = useState(false);
+  const [currentLang, setCurrentLang] = useState("id");
 
-  useEffect(() => {
-    const updateTime = () => {
-      const now = new Date();
-      const hours = String(now.getHours()).padStart(2, "0");
-      const minutes = String(now.getMinutes()).padStart(2, "0");
-      setCurrentTime(`${hours}:${minutes} WIB`);
-    };
-    updateTime();
-    const interval = setInterval(updateTime, 60000);
-    return () => clearInterval(interval);
-  }, []);
-
-  const navItems = [
-    { label: "Peta Konsep", href: "/dashboard" },
-    { label: "Materi Geosfer", href: "/chapters/litosfer" },
-    { label: "Spatial Explorer", href: "/map-explorer" },
-    { label: "Asesmen C4", href: "/chapters/litosfer/quiz/instructions" },
+  const navLinks = [
+    { label: "Tentang", href: "/tentang" },
+    { label: "Jelajah Budaya", href: "/jelajah-budaya" },
+    { label: "Ruang Belajar", href: "/ruang-belajar" },
+    { label: "Kontak", href: "/kontak" },
   ];
 
   return (
-    <header className="sticky top-4 z-50 w-full px-4 sm:px-6 pointer-events-none mb-4">
-      <div className="max-w-7xl mx-auto flex items-center justify-between">
-        {/* Left: Minimalist Brand Pill */}
-        <Link
-          href="/"
-          className="pointer-events-auto flex items-center gap-2.5 px-3.5 py-1.5 rounded-full glass-pill text-xs font-semibold text-white hover:border-white/30 transition-all shadow-lg group"
-        >
-          <div className="w-5 h-5 rounded-full bg-gradient-to-tr from-sky-400 to-[#00D2EE] flex items-center justify-center text-[#011024]">
-            <Compass className="w-3.5 h-3.5 group-hover:rotate-45 transition-transform" />
-          </div>
-          <span className="font-editorial text-sm tracking-wide text-white">
-            GeoSpatial<span className="text-[#00D2EE] italic font-bold">X</span>
-          </span>
-        </Link>
-
-        {/* Center: Floating Island Navigation Pill (like reference images) */}
-        <nav className="pointer-events-auto hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full glass-pill">
+    <>
+      <header className="fixed top-0 left-0 right-0 z-50 w-full bg-white border-b border-[#EAE3D8] shadow-sm px-4 sm:px-6 lg:px-12 transition-[top] duration-200 before:content-[''] before:absolute before:bottom-full before:left-0 before:right-0 before:h-20 before:bg-white">
+        <div className="w-full max-w-7xl mx-auto h-16 sm:h-20 flex items-center justify-between">
+          {/* Logo */}
           <Link
             href="/"
-            className="w-7 h-7 rounded-full bg-white/10 flex items-center justify-center text-slate-300 hover:text-white hover:bg-white/20 transition-all mr-1"
-            title="Beranda"
+            className="group inline-flex items-center gap-1.5 font-sans text-base sm:text-lg tracking-wide transition-opacity hover:opacity-90"
           >
-            <Sun className="w-3.5 h-3.5 text-amber-300" />
+            <span className="font-normal text-[#5C4A3E]">Sanggar</span>
+            <span className="font-bold text-[#1F1713]">Sinau Budaya</span>
           </Link>
 
-          {navItems.map((item) => {
-            const isActive = pathname?.startsWith(item.href);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`px-3 py-1 rounded-full text-xs font-medium transition-all ${
-                  isActive
-                    ? "bg-white/20 text-white font-semibold shadow-sm"
-                    : "text-slate-300 hover:text-white hover:bg-white/10"
-                }`}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
+          {/* Right Action & Nav */}
+          <div className="flex items-center gap-2 sm:gap-3 md:gap-4">
+            {/* Desktop Navigation */}
+            <nav className="hidden md:flex items-center gap-1 sm:gap-1.5 lg:gap-2">
+              {navLinks.map((item) => {
+                const isActive = pathname === item.href;
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={`px-4 sm:px-5 py-2 rounded-full font-sans text-xs sm:text-sm tracking-wide transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer whitespace-nowrap inline-flex items-center justify-center ${
+                      isActive
+                        ? "bg-[#1F1713] text-white hover:bg-[#1F1713] hover:text-white"
+                        : "text-[#5C4A3E] font-medium hover:text-[#1F1713] hover:bg-[#FAF8F5]"
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
+            </nav>
 
-          {/* Quick CTA Pill inside Island */}
-          <div className="ml-1.5 relative">
+            {/* Language Selector */}
+            <div className="relative notranslate inline-block">
+              <button
+                type="button"
+                onClick={() => setLangMenuOpen(!langMenuOpen)}
+                className="group w-9 h-9 sm:w-10 sm:h-10 rounded-full border flex items-center justify-center transition-all duration-200 cursor-pointer shadow-sm select-none hover:scale-105 active:scale-95 bg-[#FAF8F5] hover:bg-[#F2ECE1] border-[#EAE3D8]"
+                aria-expanded={langMenuOpen}
+                aria-label="Pilih Bahasa"
+                title="Pilih Bahasa"
+              >
+                <img
+                  alt="Pilih Bahasa"
+                  width="20"
+                  height="20"
+                  className="w-5 h-5 object-contain transition-transform duration-200 opacity-80 group-hover:opacity-100"
+                  src="/language.svg"
+                />
+              </button>
+
+              {/* Language Dropdown */}
+              {langMenuOpen && (
+                <>
+                  <div
+                    className="fixed inset-0 z-40"
+                    onClick={() => setLangMenuOpen(false)}
+                  />
+                  <div className="absolute right-0 mt-2 w-48 py-2 bg-white rounded-2xl shadow-xl border border-[#EAE3D8] z-50 animate-in fade-in zoom-in-95 duration-150">
+                    <div className="px-3 py-1.5 text-[11px] font-semibold text-[#5C4A3E] border-b border-[#EAE3D8]/50 uppercase tracking-wider">
+                      Pilih Bahasa
+                    </div>
+                    {languages.map((lang) => (
+                      <button
+                        key={lang.code}
+                        onClick={() => {
+                          setCurrentLang(lang.code);
+                          setLangMenuOpen(false);
+                        }}
+                        className={`w-full px-3.5 py-2 text-left text-xs font-medium flex items-center justify-between transition-colors ${
+                          currentLang === lang.code
+                            ? "bg-[#FAF8F5] text-[#1F1713] font-bold"
+                            : "text-[#5C4A3E] hover:bg-[#FAF8F5] hover:text-[#1F1713]"
+                        }`}
+                      >
+                        <span className="flex items-center gap-2">
+                          <span>{lang.flag}</span>
+                          <span>{lang.name}</span>
+                        </span>
+                        {currentLang === lang.code && (
+                          <Check className="w-3.5 h-3.5 text-[#B84A28]" />
+                        )}
+                      </button>
+                    ))}
+                  </div>
+                </>
+              )}
+            </div>
+
+            {/* Mobile Hamburger Button */}
             <button
-              onClick={() => setRoleMenuOpen(!roleMenuOpen)}
-              className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#000814]/85 text-xs text-white border border-white/20 hover:border-[#00D2EE]/60 hover:text-[#00D2EE] transition-all shadow-sm"
+              type="button"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-label="Buka menu navigasi"
+              aria-expanded={mobileMenuOpen}
+              className="md:hidden p-2 rounded-full text-[#1F1713] transition-transform duration-200 hover:scale-105 active:scale-95 cursor-pointer flex items-center justify-center bg-[#FAF8F5] border border-[#EAE3D8]"
             >
-              <span className="text-[11px] font-semibold">
-                {userRole ? `Peran: ${userRole}` : "Pilih Peran"}
-              </span>
-              <ChevronDown className={`w-3 h-3 transition-transform ${roleMenuOpen ? "rotate-180" : ""}`} />
+              {mobileMenuOpen ? (
+                <X className="w-5 h-5 text-[#1F1713]" />
+              ) : (
+                <Menu className="w-5 h-5 text-[#1F1713]" />
+              )}
             </button>
-
-            {/* Dropdown Menu */}
-            {roleMenuOpen && (
-              <div
-                className="absolute right-0 mt-2 w-56 rounded-2xl bg-[#04162B]/95 border border-white/20 shadow-2xl p-2 z-50 text-xs space-y-1 backdrop-blur-2xl animate-fadeIn"
-                onClick={() => setRoleMenuOpen(false)}
-              >
-                <div className="px-3 py-1.5 text-[10px] uppercase font-bold text-slate-400 tracking-wider border-b border-white/10">
-                  Akses 4 Peran Sistem
-                </div>
-                <Link
-                  href="/dashboard"
-                  className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition-colors"
-                >
-                  <GraduationCap className="w-4 h-4 text-cyan-400" />
-                  <div>
-                    <div className="font-semibold text-white">Siswa (Student)</div>
-                    <div className="text-[10px] text-slate-400">Peta Konsep & Belajar</div>
-                  </div>
-                </Link>
-                <Link
-                  href="/studio/teacher"
-                  className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition-colors"
-                >
-                  <LayoutDashboard className="w-4 h-4 text-blue-400" />
-                  <div>
-                    <div className="font-semibold text-white">Guru (Teacher)</div>
-                    <div className="text-[10px] text-slate-400">Analitik & Bank Soal C4</div>
-                  </div>
-                </Link>
-                <Link
-                  href="/studio/validator"
-                  className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition-colors"
-                >
-                  <ShieldCheck className="w-4 h-4 text-yellow-400" />
-                  <div>
-                    <div className="font-semibold text-white">Validator (Ahli)</div>
-                    <div className="text-[10px] text-slate-400">Verifikasi Soal & Lisensi</div>
-                  </div>
-                </Link>
-                <Link
-                  href="/admin/system"
-                  className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition-colors"
-                >
-                  <Server className="w-4 h-4 text-purple-400" />
-                  <div>
-                    <div className="font-semibold text-white">Admin (System)</div>
-                    <div className="text-[10px] text-slate-400">Infrastruktur & Kuota Map</div>
-                  </div>
-                </Link>
-              </div>
-            )}
           </div>
-        </nav>
-
-        {/* Right: Timestamp & School Badge (Matches the top-right indicator in Image 1) */}
-        <div className="pointer-events-auto flex items-center gap-2">
-          <div className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full glass-pill text-[11px] text-slate-300 font-mono">
-            <Clock className="w-3 h-3 text-[#00D2EE]" />
-            <span>{currentTime}</span>
-            <span className="text-slate-500">•</span>
-            <span className="text-slate-200">SMAN 1 Mejayan</span>
-          </div>
-
-          {!userRole && (
-            <Link
-              href="/login"
-              className="flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-white text-[#011024] font-semibold text-xs hover:bg-slate-200 transition-all shadow-md"
-            >
-              <span>Masuk</span>
-              <ArrowUpRight className="w-3 h-3" />
-            </Link>
-          )}
         </div>
-      </div>
-    </header>
+
+        {/* Mobile Navigation Drawer */}
+        {mobileMenuOpen && (
+          <div className="md:hidden border-t border-[#EAE3D8] bg-white py-4 px-4 space-y-2 animate-in slide-in-from-top-2 duration-200">
+            {navLinks.map((item) => {
+              const isActive = pathname === item.href;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`block px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                    isActive
+                      ? "bg-[#1F1713] text-white"
+                      : "text-[#5C4A3E] hover:bg-[#FAF8F5] hover:text-[#1F1713]"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </div>
+        )}
+      </header>
+      {/* Spacer to compensate fixed header */}
+      <div className="h-16 sm:h-20" aria-hidden="true" />
+    </>
   );
 }

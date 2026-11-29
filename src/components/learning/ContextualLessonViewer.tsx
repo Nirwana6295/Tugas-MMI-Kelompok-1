@@ -25,6 +25,7 @@ import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { useLearningStore } from "@/store/useLearningStore";
+import { InteractiveLessonContent } from "@/components/learning/InteractiveLessonContent";
 
 interface SubMaterialData {
   id: string;
@@ -106,7 +107,7 @@ export function ContextualLessonViewer({ chapter, subMaterial }: ContextualLesso
   };
 
   return (
-    <div className="max-w-5xl mx-auto space-y-6 pb-16">
+    <div className="max-w-5xl mx-auto space-y-8 pb-20 pt-8 sm:pt-10">
       {/* Top Breadcrumb & Progress Stepper */}
       <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-2xl bg-[#091B30]/80 border border-cyan-500/20 text-xs">
         <div className="flex items-center gap-2 text-slate-400">
@@ -282,35 +283,39 @@ export function ContextualLessonViewer({ chapter, subMaterial }: ContextualLesso
         </div>
       </div>
 
-      {/* Main Lesson Theory (Markdown Content) */}
-      <Card className="glass-panel p-6 sm:p-8 space-y-4 text-slate-200 leading-relaxed text-sm">
-        <div className="prose prose-invert max-w-none">
-          <div className="whitespace-pre-line leading-relaxed font-body text-slate-200">
-            {subMaterial.contentMarkdown}
-          </div>
+      {/* Main Lesson Theory (Interactive Learning Content & Visuals) */}
+      <InteractiveLessonContent
+        subMaterialId={subMaterial.id}
+        subMaterialSlug={subMaterial.slug}
+        chapterSlug={chapter.slug}
+        themeColor={chapter.themeColor}
+        contentMarkdown={subMaterial.contentMarkdown}
+      />
+
+      {/* Action: Mark SubMaterial Complete Card */}
+      <div className="p-6 sm:p-7 rounded-3xl bg-[#04162B] border border-cyan-500/20 flex flex-wrap items-center justify-between gap-4 shadow-xl">
+        <div className="max-w-xl">
+          <p className="font-bold text-white text-base flex items-center gap-2">
+            <CheckCircle2 className="w-5 h-5 text-emerald-400" />
+            Ketuntasan Aktivitas Pembelajaran
+          </p>
+          <p className="text-xs text-slate-300 mt-1 leading-relaxed">
+            Tandai submateri ini telah Anda pelajari dengan seksama agar persentase penguasaan kompetensi tercatat di sistem dan Kuis Sumatif C4 terbuka.
+          </p>
         </div>
 
-        {/* Action: Mark SubMaterial Complete */}
-        <div className="pt-6 border-t border-cyan-500/20 flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <p className="font-bold text-white text-sm">Ketuntasan Aktivitas Belajar</p>
-            <p className="text-xs text-slate-400">
-              Tandai submateri ini telah selesai agar progres bab tercatat dan kuis sumatif terbuka.
-            </p>
-          </div>
-
-          <Button
-            size="md"
-            variant={isCompletedLocally ? "secondary" : "primary"}
-            glow={!isCompletedLocally}
-            onClick={handleMarkComplete}
-            disabled={isSubmittingProgress}
-          >
-            <CheckCircle2 className="w-4 h-4 mr-1 text-emerald-400" />
-            <span>{isCompletedLocally ? "Sudah Tuntas (Tandai Ulang)" : "Tandai Submateri Selesai"}</span>
-          </Button>
-        </div>
-      </Card>
+        <Button
+          size="md"
+          variant={isCompletedLocally ? "secondary" : "primary"}
+          glow={!isCompletedLocally}
+          onClick={handleMarkComplete}
+          disabled={isSubmittingProgress}
+          className="shadow-glow"
+        >
+          <CheckCircle2 className="w-4 h-4 mr-1.5 text-emerald-400" />
+          <span>{isCompletedLocally ? "Sudah Tuntas (Tandai Ulang)" : "Tandai Submateri Selesai"}</span>
+        </Button>
+      </div>
 
       {/* Bottom Navigation Buttons (Kembali, Lanjut, Buka Kuis Sumatif) */}
       <div className="pt-4 flex flex-wrap items-center justify-between gap-4">

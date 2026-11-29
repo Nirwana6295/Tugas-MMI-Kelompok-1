@@ -1,350 +1,762 @@
-import React from "react";
-import Link from "next/link";
-import {
-  Compass,
-  BookOpen,
-  MapPin,
-  Award,
-  ArrowRight,
-  ArrowUpRight,
-  Sparkles,
-  Globe,
-  Layers,
-  ShieldCheck,
-  Check,
-  MessageSquare,
-  Sun,
-  Activity,
-} from "lucide-react";
-import { AppNavbar } from "@/components/layout/AppNavbar";
+"use client";
 
-export default function LandingPage() {
-  const geosphereSpheres = [
-    {
-      num: "01",
-      name: "Litosfer",
-      tagline: "Struktur kerak bumi, aktivitas tektonik lempeng & mitigasi bencana gempa",
-      accent: "#D9480F",
-      href: "/learn/litosfer/lit-01",
-    },
-    {
-      num: "02",
-      name: "Pedosfer",
-      tagline: "Profil horizon tanah, dinamika erosi & konservasi terasering lereng",
-      accent: "#D97706",
-      href: "/learn/pedosfer/ped-01",
-    },
-    {
-      num: "03",
-      name: "Atmosfer",
-      tagline: "Lapisan udara, awan konvektif, dinamika monsun & variabilitas iklim",
-      accent: "#38BDF8",
-      href: "/learn/atmosfer/atm-01",
-    },
-    {
-      num: "04",
-      name: "Hidrosfer",
-      tagline: "Siklus air, Sub-DAS Bengawan Madiun & tata kelola perairan maritim",
-      accent: "#0284C7",
-      href: "/learn/hidrosfer/hid-01",
-    },
-    {
-      num: "05",
-      name: "Biosfer",
-      tagline: "Biogeografi Wallace-Weber, persebaran flora-fauna & konservasi alam",
-      accent: "#10B981",
-      href: "/learn/biosfer/bio-01",
-    },
-    {
-      num: "06",
-      name: "Antroposfer",
-      tagline: "Struktur demografi penduduk, daya dukung lahan & interaksi spasial desa-kota",
-      accent: "#8B5CF6",
-      href: "/learn/antroposfer/ant-01",
-    },
-  ];
+import React, { useState, useEffect } from "react";
+import Link from "next/link";
+import { AppNavbar } from "@/components/layout/AppNavbar";
+import { AppFooter } from "@/components/layout/AppFooter";
+
+const typewriterPhrases = [
+  "Merawat Akar Tradisi, Menghidupkan\nKarya Nyata Generasi Bangsa",
+  "Menghubungkan Masa Lalu dan Kini\nLewat Edukasi Budaya Nusantara",
+  "Ruang Kreatif Belajar Budaya\ndan Merawat Identitas Indonesia",
+  "Satu Wadah untuk Mengenal, Mencintai,\ndan Melestarikan Warisan Nusantara",
+];
+
+export default function HomePage() {
+  const [phraseIndex, setPhraseIndex] = useState(0);
+  const [displayText, setDisplayText] = useState("");
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [typingSpeed, setTypingSpeed] = useState(70);
+
+  // Animated stats
+  const [stats, setStats] = useState({
+    provinsi: 0,
+    warisan: 0,
+    karya: 0,
+  });
+
+  // Typewriter effect logic
+  useEffect(() => {
+    const currentPhrase = typewriterPhrases[phraseIndex];
+
+    const timer = setTimeout(() => {
+      if (!isDeleting) {
+        // Typing forward
+        setDisplayText(currentPhrase.substring(0, displayText.length + 1));
+        if (displayText.length + 1 === currentPhrase.length) {
+          // Pause before deleting
+          setTypingSpeed(2200);
+          setIsDeleting(true);
+        } else {
+          setTypingSpeed(60);
+        }
+      } else {
+        // Deleting backward
+        setDisplayText(currentPhrase.substring(0, displayText.length - 1));
+        if (displayText.length === 0) {
+          setIsDeleting(false);
+          setPhraseIndex((prev) => (prev + 1) % typewriterPhrases.length);
+          setTypingSpeed(400);
+        } else {
+          setTypingSpeed(30);
+        }
+      }
+    }, typingSpeed);
+
+    return () => clearTimeout(timer);
+  }, [displayText, isDeleting, phraseIndex, typingSpeed]);
+
+  // Animate stats counter on mount
+  useEffect(() => {
+    let step = 0;
+    const interval = setInterval(() => {
+      step++;
+      const progress = Math.min(step / 35, 1);
+      setStats({
+        provinsi: Math.floor(progress * 38),
+        warisan: Math.floor(progress * 1695),
+        karya: Math.floor(progress * 2500),
+      });
+      if (progress >= 1) clearInterval(interval);
+    }, 40);
+
+    return () => clearInterval(interval);
+  }, []);
 
   return (
-    <div className="min-h-screen bg-[#000814] text-slate-100 flex flex-col p-2 sm:p-4 lg:p-6 font-sans">
-      {/* Floating Island Pill Navbar */}
-      <AppNavbar userRole={null} />
+    <>
+      <AppNavbar />
 
-      {/* Hero Outer Canvas Frame (Matches the window frame in the user's reference images) */}
-      <main className="max-w-[1400px] w-full mx-auto space-y-6">
-        <section className="window-canvas relative min-h-[680px] sm:min-h-[740px] flex flex-col justify-between p-6 sm:p-10 lg:p-12 overflow-hidden bg-gradient-to-b from-[#024486] via-[#022852] to-[#011024]">
-          {/* Scenic Sky, Cloud & Landscape Graphic Horizon */}
-          <div className="absolute inset-0 pointer-events-none">
-            {/* Sun Glow */}
-            <div className="absolute top-12 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-sky-400/25 rounded-full blur-[120px]" />
-            {/* Atmospheric Sky Contrail */}
-            <svg
-              className="absolute inset-0 w-full h-full opacity-40"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <line
-                x1="10%"
-                y1="85%"
-                x2="85%"
-                y2="15%"
-                stroke="rgba(255, 255, 255, 0.45)"
-                strokeWidth="2.5"
-                strokeDasharray="12 4"
+      <main className="min-h-screen bg-[#020511] flex flex-col">
+        {/* ===================== HERO SECTION ===================== */}
+        <section className="relative w-full h-[calc(100vh+180px)] min-h-[780px] overflow-hidden bg-[#061834] select-none pt-16 sm:pt-20 contain-paint">
+          {/* Sky Gradient */}
+          <div className="absolute inset-0 bg-gradient-to-b from-[#061834] via-[#0C2D54] via-40% via-[#154B80] via-68% to-[#4AA8DB] pointer-events-none" />
+
+          {/* Twinkling Stars */}
+          <div className="absolute inset-0 pointer-events-none z-1" aria-hidden="true">
+            <span
+              className="absolute rounded-full bg-white"
+              style={{
+                top: "6%",
+                left: "12%",
+                width: "2px",
+                height: "2px",
+                opacity: 0.7,
+                boxShadow: "0 0 4px 1px rgba(255, 255, 255, 0.65)",
+              }}
+            />
+            <span
+              className="absolute rounded-full bg-white"
+              style={{
+                top: "14%",
+                left: "24%",
+                width: "2.5px",
+                height: "2.5px",
+                opacity: 0.8,
+                boxShadow: "0 0 6px 1px rgba(255, 255, 255, 0.85)",
+              }}
+            />
+            <span
+              className="absolute rounded-full bg-white"
+              style={{
+                top: "7%",
+                left: "44%",
+                width: "1.5px",
+                height: "1.5px",
+                opacity: 0.6,
+                boxShadow: "0 0 4px 1px rgba(255, 255, 255, 0.65)",
+              }}
+            />
+            <span
+              className="absolute rounded-full bg-white"
+              style={{
+                top: "15%",
+                left: "64%",
+                width: "2px",
+                height: "2px",
+                opacity: 0.7,
+                boxShadow: "0 0 4px 1px rgba(255, 255, 255, 0.65)",
+              }}
+            />
+            <span
+              className="absolute rounded-full bg-white"
+              style={{
+                top: "6%",
+                left: "82%",
+                width: "2.5px",
+                height: "2.5px",
+                opacity: 0.8,
+                boxShadow: "0 0 6px 1px rgba(255, 255, 255, 0.85)",
+              }}
+            />
+            <span
+              className="absolute rounded-full bg-white"
+              style={{
+                top: "16%",
+                left: "93%",
+                width: "2px",
+                height: "2px",
+                opacity: 0.7,
+                boxShadow: "0 0 4px 1px rgba(255, 255, 255, 0.65)",
+              }}
+            />
+            <span
+              className="absolute rounded-full bg-white"
+              style={{
+                top: "26%",
+                left: "7%",
+                width: "2px",
+                height: "2px",
+                opacity: 0.55,
+                boxShadow: "0 0 4px 1px rgba(255, 255, 255, 0.65)",
+              }}
+            />
+            <span
+              className="absolute rounded-full bg-white"
+              style={{
+                top: "34%",
+                left: "18%",
+                width: "1.5px",
+                height: "1.5px",
+                opacity: 0.5,
+                boxShadow: "0 0 4px 1px rgba(255, 255, 255, 0.65)",
+              }}
+            />
+            <span
+              className="absolute rounded-full bg-white"
+              style={{
+                top: "25%",
+                left: "86%",
+                width: "2px",
+                height: "2px",
+                opacity: 0.6,
+                boxShadow: "0 0 4px 1px rgba(255, 255, 255, 0.65)",
+              }}
+            />
+            <span
+              className="absolute rounded-full bg-white"
+              style={{
+                top: "35%",
+                left: "95%",
+                width: "1.5px",
+                height: "1.5px",
+                opacity: 0.5,
+                boxShadow: "0 0 4px 1px rgba(255, 255, 255, 0.65)",
+              }}
+            />
+          </div>
+
+          {/* Lower Horizon Cyan Glow */}
+          <div
+            className="absolute bottom-[16%] left-1/2 -translate-x-1/2 w-[180vw] h-[65vh] rounded-t-[100%] pointer-events-none z-2"
+            style={{
+              background:
+                "radial-gradient(ellipse 65% 55% at 50% 100%, rgba(114, 210, 248, 0.3) 0%, rgba(63, 170, 224, 0.14) 45%, transparent 75%)",
+            }}
+            aria-hidden="true"
+          />
+
+          {/* Golden Sun & Rays */}
+          <div className="absolute inset-0 z-5 pointer-events-none overflow-hidden" aria-hidden="true">
+            <div className="absolute left-[62%] sm:left-[64%] md:left-[66%] lg:left-[68%] -translate-x-1/2 bottom-[39%] sm:bottom-[40%] md:bottom-[41%] lg:bottom-[42%] flex items-center justify-center">
+              {/* Outer Golden Aura */}
+              <div
+                className="absolute w-[700px] h-[700px] sm:w-[950px] sm:h-[950px] md:w-[1200px] md:h-[1200px] rounded-full pointer-events-none"
+                style={{
+                  background:
+                    "radial-gradient(circle at 50% 50%, rgba(254, 240, 138, 0.35) 0%, rgba(251, 191, 36, 0.18) 32%, rgba(56, 189, 248, 0.05) 55%, transparent 70%)",
+                }}
               />
-              <circle cx="85%" cy="15%" r="4" fill="white" />
-            </svg>
-            {/* Subtle Landscape Silhouette in Background */}
-            <div className="absolute bottom-0 inset-x-0 h-64 bg-gradient-to-t from-[#011024] via-[#011024]/80 to-transparent" />
-          </div>
 
-          {/* Top Status Toast (Matches Top-Right Slack Card in Image 3) */}
-          <div className="relative z-10 flex justify-end">
-            <div className="glass-card-fresh rounded-2xl p-3.5 max-w-sm flex items-start gap-3 shadow-2xl border border-white/20">
-              <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-sky-400 to-[#00D2EE] flex items-center justify-center text-[#011024] shrink-0 font-bold shadow-md">
-                <Sun className="w-4 h-4" />
-              </div>
-              <div className="text-xs space-y-0.5">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-semibold text-white">Observasi Geospasial</span>
-                  <span className="text-[10px] text-cyan-300 font-mono">Live</span>
-                </div>
-                <p className="text-[11px] text-slate-300 leading-snug">
-                  Studi Kasus SMAN 1 Mejayan, Kab. Madiun • Koordinat: -7.5476° S, 111.6536° E
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {/* Hero Editorial Headline (Center-Upper, High-Contrast Serif like Image 1 & 3) */}
-          <div className="relative z-10 max-w-4xl pt-6 sm:pt-12 space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs text-cyan-200 backdrop-blur-md">
-              <Sparkles className="w-3.5 h-3.5 text-[#00D2EE]" />
-              <span>Multimedia Interaktif Geografi Kelas X SMA</span>
-            </div>
-
-            <h1 className="font-editorial text-4xl sm:text-6xl lg:text-7xl font-normal tracking-tight text-white leading-[1.08]">
-              Menjelajah Dinamika Bumi, <br />
-              <span className="italic font-light text-cyan-200">
-                dari fenomena global hingga ruang belajar kita.
-              </span>
-            </h1>
-
-            <p className="text-sm sm:text-base text-slate-200 max-w-2xl font-light leading-relaxed">
-              Sebuah platform pembelajaran geospasial modern yang memadukan eksplorasi Google Maps 3 Level, kurikulum 6 sfera geosfer kontekstual, dan asesmen sumatif kognitif C4 HOTS.
-            </p>
-          </div>
-
-          {/* Bottom Floating Frosted Glass Card & Actions (like Image 1) */}
-          <div className="relative z-10 pt-8 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
-            {/* Frosted Acrylic Card */}
-            <div className="glass-card-fresh rounded-3xl p-6 sm:p-7 max-w-md space-y-3.5 border border-white/20 shadow-2xl">
-              <span className="text-[10px] uppercase font-bold tracking-wider text-cyan-300">
-                Aplikasi WebGIS & Edukasi
-              </span>
-              <h3 className="font-editorial text-xl sm:text-2xl text-white font-normal leading-snug">
-                Pembelajaran Berbasis Bukti Nyata & Analisis Tingkat Tinggi
-              </h3>
-              <p className="text-xs text-slate-300 leading-relaxed font-light">
-                Didukung data resmi Badan Informasi Geospasial (BIG), BMKG, InaRISK BNPB, serta citra penginderaan jauh resolusi tinggi.
-              </p>
-              <div className="flex items-center gap-3 pt-1">
-                <Link
-                  href="/login"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#00D2EE] text-[#011024] font-bold text-xs hover:bg-cyan-300 transition-all shadow-glow"
-                >
-                  <span>Mulai Belajar</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-                <Link
-                  href="/map-explorer"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/10 text-white font-medium text-xs hover:bg-white/20 border border-white/20 transition-all"
-                >
-                  <MapPin className="w-3.5 h-3.5 text-cyan-400" />
-                  <span>Spatial Explorer</span>
-                </Link>
-              </div>
-            </div>
-
-            {/* Bottom-right testimonial / note (like Image 3) */}
-            <div className="flex items-center gap-2.5 text-xs text-slate-300 px-4 py-2.5 rounded-full glass-pill max-w-xs sm:self-end">
-              <MessageSquare className="w-4 h-4 text-cyan-300 shrink-0" />
-              <span className="text-[11px] leading-tight">
-                Dirancang khusus untuk komputer laboratorium & perangkat bergerak siswa SMA.
-              </span>
-            </div>
-          </div>
-        </section>
-
-        {/* Section 2: Clean Editorial Layout (Matches Image 2 Style) */}
-        <section className="window-canvas bg-[#04162B]/85 border border-white/15 p-8 sm:p-14 lg:p-16 space-y-10">
-          <div className="max-w-3xl space-y-4">
-            <h2 className="font-editorial text-3xl sm:text-5xl font-normal text-white leading-tight">
-              Seluruh fenomena geosfer saling bertaut, namun seringkali dipelajari secara{" "}
-              <span className="editorial-tag text-cyan-300">terpisah</span>.
-            </h2>
-            <p className="font-editorial text-2xl sm:text-3xl font-light italic text-slate-300">
-              Mereka membutuhkan integrasi keruangan dan pemahaman holistik.
-            </p>
-          </div>
-
-          {/* Two-Column Editorial & Diagram Layout (like Figure 1 in Image 2) */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-4">
-            {/* Left Column: Conceptual Prose */}
-            <div className="lg:col-span-5 space-y-4 text-xs sm:text-sm text-slate-300 font-light leading-relaxed">
-              <div className="w-8 h-[2px] bg-cyan-400 mb-3" />
-              <h4 className="font-bold text-white text-base">Sistem Geografis Terpadu</h4>
-              <p>
-                Bencana gerakan tanah di lereng Gunung Wilis bukan semata peristiwa batuan (Litosfer), melainkan interaksi antara jenis tanah lapuk (Pedosfer), presipitasi hujan ekstrem (Atmosfer), jaringan aliran air (Hidrosfer), ketiadaan akar penahan kanopi (Biosfer), serta konversi lahan oleh aktivitas manusia (Antroposfer).
-              </p>
-              <p>
-                Melalui antarmuka GeoSpatialX, siswa tidak hanya menghafal definisi, tetapi menganalisis langsung penyebab dan dampaknya menggunakan perangkat geospasial nyata.
-              </p>
-            </div>
-
-            {/* Right Column: Minimalist Figure Diagram (like Figure 1 in Image 2) */}
-            <div className="lg:col-span-7 p-6 sm:p-8 rounded-3xl bg-[#011024]/90 border border-white/15 shadow-xl space-y-4">
-              <div className="h-64 sm:h-72 w-full rounded-2xl border border-white/10 flex flex-col items-center justify-center p-6 relative overflow-hidden subtle-grid-bg">
-                {/* SVG Schematic Connections */}
-                <svg
-                  className="absolute inset-0 w-full h-full pointer-events-none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <line x1="20%" y1="30%" x2="50%" y2="50%" stroke="rgba(0, 210, 238, 0.4)" strokeWidth="1.5" strokeDasharray="4 4" />
-                  <line x1="80%" y1="30%" x2="50%" y2="50%" stroke="rgba(0, 210, 238, 0.4)" strokeWidth="1.5" strokeDasharray="4 4" />
-                  <line x1="20%" y1="70%" x2="50%" y2="50%" stroke="rgba(0, 210, 238, 0.4)" strokeWidth="1.5" strokeDasharray="4 4" />
-                  <line x1="80%" y1="70%" x2="50%" y2="50%" stroke="rgba(0, 210, 238, 0.4)" strokeWidth="1.5" strokeDasharray="4 4" />
-                  <line x1="50%" y1="15%" x2="50%" y2="50%" stroke="rgba(0, 210, 238, 0.4)" strokeWidth="1.5" strokeDasharray="4 4" />
-                  <line x1="50%" y1="85%" x2="50%" y2="50%" stroke="rgba(0, 210, 238, 0.4)" strokeWidth="1.5" strokeDasharray="4 4" />
-                </svg>
-
-                {/* Central Coordinator Node */}
-                <div className="relative z-10 w-24 h-24 rounded-full border-2 border-dashed border-[#00D2EE] bg-[#00D2EE]/10 flex flex-col items-center justify-center text-center p-2 backdrop-blur-md shadow-glow">
-                  <Compass className="w-5 h-5 text-[#00D2EE] mb-1 animate-spin-slow" />
-                  <span className="text-[10px] font-bold text-white font-heading leading-tight">
-                    Spatial Explorer
-                  </span>
-                </div>
-
-                {/* Satellite Module Nodes */}
-                <div className="absolute top-4 left-6 px-3 py-1 rounded-lg bg-[#04162B] border border-[#D9480F]/40 text-[10px] text-orange-300 font-semibold shadow-md">
-                  Litosfer
-                </div>
-                <div className="absolute top-4 right-6 px-3 py-1 rounded-lg bg-[#04162B] border border-[#38BDF8]/40 text-[10px] text-sky-300 font-semibold shadow-md">
-                  Atmosfer
-                </div>
-                <div className="absolute bottom-4 left-6 px-3 py-1 rounded-lg bg-[#04162B] border border-[#D97706]/40 text-[10px] text-amber-300 font-semibold shadow-md">
-                  Pedosfer
-                </div>
-                <div className="absolute bottom-4 right-6 px-3 py-1 rounded-lg bg-[#04162B] border border-[#0284C7]/40 text-[10px] text-blue-300 font-semibold shadow-md">
-                  Hidrosfer
-                </div>
-                <div className="absolute top-2 inset-x-0 mx-auto w-fit px-3 py-1 rounded-lg bg-[#04162B] border border-[#10B981]/40 text-[10px] text-emerald-300 font-semibold shadow-md">
-                  Biosfer
-                </div>
-                <div className="absolute bottom-2 inset-x-0 mx-auto w-fit px-3 py-1 rounded-lg bg-[#04162B] border border-[#8B5CF6]/40 text-[10px] text-purple-300 font-semibold shadow-md">
-                  Antroposfer
-                </div>
-              </div>
-
-              {/* Figure Caption */}
-              <p className="text-[11px] text-slate-400 text-center font-mono italic">
-                Fig. 1 — Keterkaitan 6 Sfera Dinamika Geosfer Terpusat pada Analisis Spasial Multiskala
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* Section 3: 6 Geosphere Modules Showcase */}
-        <section className="space-y-6 pt-4">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 px-2">
-            <div>
-              <span className="text-xs uppercase font-bold tracking-widest text-[#00D2EE]">
-                Kurikulum Geografi Kelas X SMA
-              </span>
-              <h2 className="font-editorial text-3xl sm:text-4xl text-white font-normal mt-1">
-                Jelajahi 6 Sfera Dinamika Geosfer
-              </h2>
-            </div>
-            <Link
-              href="/dashboard"
-              className="text-xs text-cyan-300 hover:text-white flex items-center gap-1 font-semibold group"
-            >
-              <span>Buka Peta Konsep Lengkap</span>
-              <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {geosphereSpheres.map((sfera) => (
-              <Link
-                key={sfera.num}
-                href={sfera.href}
-                className="glass-card-fresh rounded-3xl p-6 space-y-3.5 border border-white/10 hover:border-white/30 transition-all group relative overflow-hidden"
-              >
+              {/* Conic Rays Burst */}
+              <div className="absolute w-[700px] h-[700px] sm:w-[950px] sm:h-[950px] md:w-[1200px] md:h-[1200px] pointer-events-none flex items-center justify-center">
                 <div
-                  className="absolute top-0 right-0 w-24 h-24 rounded-full blur-[40px] pointer-events-none opacity-20 group-hover:opacity-40 transition-opacity"
-                  style={{ backgroundColor: sfera.accent }}
+                  className="w-full h-full opacity-35 mix-blend-screen pointer-events-none"
+                  style={{
+                    background:
+                      "repeating-conic-gradient(from -18deg at 50% 50%, transparent 0deg, rgba(255, 245, 210, 0.22) 5deg, rgba(255, 238, 185, 0.32) 11deg, rgba(255, 245, 210, 0.18) 17deg, transparent 24deg, transparent 38deg)",
+                    maskImage:
+                      "radial-gradient(circle at center, black 0%, rgba(0,0,0,0.5) 32%, transparent 66%)",
+                    WebkitMaskImage:
+                      "radial-gradient(circle at center, black 0%, rgba(0,0,0,0.5) 32%, transparent 66%)",
+                  }}
                 />
+              </div>
 
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono font-bold text-slate-400">{sfera.num}</span>
-                  <div
-                    className="w-2.5 h-2.5 rounded-full"
-                    style={{ backgroundColor: sfera.accent }}
+              {/* Angled Light Beam */}
+              <div className="absolute w-[400px] sm:w-[600px] md:w-[800px] h-[4px] bg-gradient-to-r from-transparent via-amber-100/40 via-white/30 to-transparent opacity-45 -rotate-12" />
+
+              {/* Glowing Sun Core */}
+              <div className="w-[110px] h-[110px] sm:w-[140px] sm:h-[140px] md:w-[160px] md:h-[160px] rounded-full bg-gradient-to-br from-white via-amber-100/85 via-amber-300/30 to-transparent opacity-90 shadow-[0_0_36px_rgba(255,230,150,0.5)]" />
+            </div>
+
+            {/* Subtle Amber Horizon Tint */}
+            <div
+              className="absolute bottom-[10%] left-1/2 -translate-x-1/2 w-[160vw] h-[45vh] rounded-t-[100%] pointer-events-none"
+              style={{
+                background:
+                  "radial-gradient(ellipse 60% 45% at 50% 100%, rgba(251, 191, 36, 0.14) 0%, rgba(56, 189, 248, 0.1) 40%, transparent 72%)",
+              }}
+            />
+          </div>
+
+          {/* Earth Illustration Horizon */}
+          <div
+            className="absolute inset-x-0 bottom-0 z-10 w-full overflow-hidden flex justify-center items-end pointer-events-none"
+            aria-hidden="true"
+          >
+            <div className="relative w-[136vw] sm:w-[126vw] md:w-[118vw] lg:w-[114vw] xl:w-[110vw] min-w-[1550px] max-w-[2600px] 2xl:max-w-none flex justify-center items-end translate-y-[3%] sm:translate-y-[2%] md:translate-y-[1%] lg:translate-y-[0%] xl:-translate-y-[1%]">
+              <div
+                className="w-full flex justify-center items-end will-change-transform"
+                style={{ transformOrigin: "50% 65%" }}
+              >
+                <img
+                  alt="Bumi Nusantara Indonesia dengan miniatur ikon budaya Nusantara"
+                  width={2752}
+                  height={1536}
+                  className="w-full h-auto object-contain object-top select-none pointer-events-none"
+                  src="/images/hero-earth-nusantara.webp"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Centered Typewriter & CTA */}
+          <div className="relative z-20 w-full h-screen flex flex-col items-center justify-center text-center px-6 sm:px-10 lg:px-14 xl:px-16 pointer-events-none -translate-y-[18vh] sm:-translate-y-[21vh] md:-translate-y-[25vh] lg:-translate-y-[27vh] xl:-translate-y-[28vh] will-change-transform">
+            <div className="w-full max-w-screen-2xl mx-auto flex flex-col items-center justify-center pointer-events-auto">
+              <div className="w-full max-w-5xl mx-auto flex flex-col items-center justify-center min-h-[130px] sm:min-h-[105px] md:min-h-[130px] lg:min-h-[140px] xl:min-h-[150px] text-center">
+                <h1 className="font-sans text-2xl sm:text-3xl md:text-5xl lg:text-[52px] xl:text-[56px] font-normal sm:font-medium tracking-tight text-white leading-[1.24] w-full text-center break-words [text-shadow:0_4px_24px_rgba(4,20,45,0.7)]">
+                  <span translate="no" className="notranslate whitespace-pre-line">
+                    {displayText}
+                    <span
+                      className="inline-block w-[3px] h-[0.9em] ml-1.5 bg-cyan-400 align-middle animate-pulse"
+                      aria-hidden="true"
+                    />
+                  </span>
+                </h1>
+              </div>
+
+              {/* Exploration CTA Button */}
+              <div className="mt-5 sm:mt-7 flex justify-center">
+                <Link
+                  className="inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-2.5 sm:py-3 rounded-full bg-white text-[#1F1713] font-sans font-medium text-xs sm:text-sm tracking-wide transition-transform duration-200 hover:scale-105 active:scale-95 shadow-[0_8px_24px_rgba(4,20,45,0.2)] cursor-pointer"
+                  href="/jelajah-budaya"
+                >
+                  <img
+                    alt="Search"
+                    width={16}
+                    height={16}
+                    className="w-4 h-4 opacity-90 shrink-0"
+                    src="/search.svg"
                   />
-                </div>
-
-                <h3 className="font-editorial text-2xl text-white font-normal group-hover:text-cyan-200 transition-colors">
-                  Dinamika {sfera.name}
-                </h3>
-
-                <p className="text-xs text-slate-300 font-light leading-relaxed">
-                  {sfera.tagline}
-                </p>
-
-                <div className="pt-2 flex items-center gap-1 text-xs font-semibold text-cyan-300 group-hover:translate-x-1 transition-transform">
-                  <span>Pelajari Materi</span>
-                  <ArrowRight className="w-3 h-3" />
-                </div>
-              </Link>
-            ))}
+                  <span>Eksplorasi Sekarang</span>
+                </Link>
+              </div>
+            </div>
           </div>
         </section>
 
-        {/* Section 4: Pedagogical Workflow Footer */}
-        <footer className="window-canvas bg-[#021126] border border-white/15 p-8 sm:p-12 text-center space-y-6">
-          <div className="w-12 h-12 rounded-2xl bg-white/10 mx-auto flex items-center justify-center text-[#00D2EE] shadow-md">
-            <Compass className="w-6 h-6" />
-          </div>
+        {/* ===================== OVERLAPPING WHITE CONTENT SHEET ===================== */}
+        <div className="relative z-20 -mt-[180px] bg-white rounded-t-[36px] sm:rounded-t-[48px] md:rounded-t-[60px] lg:rounded-t-[72px] overflow-hidden">
+          {/* ===================== SECTION 1: ABOUT US ===================== */}
+          <section id="about-us" className="relative w-full bg-white text-[#1F1713] pt-16 sm:pt-20 pb-0 select-none">
+            <div className="w-full px-4 sm:px-6 lg:px-12">
+              <div className="w-full max-w-7xl mx-auto pb-16 sm:pb-20">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+                  {/* Left Narrative */}
+                  <div className="lg:col-span-6 space-y-6">
+                    <h2 className="font-sans text-3xl sm:text-4xl md:text-5xl tracking-tight leading-tight text-[#1F1713]">
+                      <span className="block font-normal text-[#5C4A3E]">Sanggar</span>
+                      <span className="block font-bold text-[#1F1713]">Sinau Budaya</span>
+                    </h2>
+                    <div className="space-y-4 text-sm sm:text-base md:text-[17px] text-[#5C4A3E] leading-relaxed font-sans text-justify">
+                      <p>
+                        <strong className="text-[#1F1713] font-semibold">Sanggar Sinau Budaya</strong> adalah
+                        platform digital yang membantu kita mengenal dan menjaga kebudayaan Indonesia dari
+                        Sabang sampai Merauke. Lewat riset yang terpercaya dan teknologi modern, platform ini
+                        mengemas tradisi lokal jadi lebih seru dan relevan untuk anak muda bahkan semua kalangan.
+                      </p>
+                      <p>
+                        Di sini, belajar budaya tidak cuma duduk manis mendengarkan teori di kelas. Para siswa
+                        diajak untuk langsung turun tangan membuat karya nyata. Didampingi guru serta bekerja
+                        sama langsung dengan para seniman dan sanggar daerah, Sanggar Sinau Budaya menjadi wadah
+                        bagi generasi muda untuk menjaga warisan budaya bangsa agar tetap hidup dan tidak tergerus
+                        zaman.
+                      </p>
+                    </div>
+                  </div>
 
-          <div className="space-y-2 max-w-xl mx-auto">
-            <h3 className="font-editorial text-2xl sm:text-3xl text-white font-normal">
-              Siap Memulai Petualangan Belajar Geografi?
-            </h3>
-            <p className="text-xs sm:text-sm text-slate-300 font-light leading-relaxed">
-              Mulai dari memahami konsep inti, mengeksplorasi citra satelit dan peta digital interaktif, hingga menguji kemampuan analisis pada evaluasi kognitif C4.
-            </p>
-          </div>
+                  {/* Right 3D Illustration */}
+                  <div className="lg:col-span-6 flex justify-center items-center">
+                    <img
+                      alt="Sanggar Sinau Budaya - Edukasi dan Pelestarian Kebudayaan Nusantara"
+                      width={1438}
+                      height={1094}
+                      className="w-full max-w-lg lg:max-w-none h-auto object-contain select-none transition-transform duration-500 ease-out hover:scale-105 cursor-pointer"
+                      src="/images/image-about-us.webp"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
 
-          <div className="pt-2 flex justify-center gap-3">
-            <Link
-              href="/login"
-              className="px-6 py-2.5 rounded-full bg-white text-[#011024] font-bold text-xs hover:bg-slate-200 transition-all shadow-lg"
-            >
-              Masuk ke Kelas Belajar
-            </Link>
-            <Link
-              href="/dashboard"
-              className="px-6 py-2.5 rounded-full bg-white/10 text-white font-semibold text-xs hover:bg-white/20 border border-white/20 transition-all"
-            >
-              Peta Konsep 6 Bab
-            </Link>
-          </div>
+            {/* ===================== STATS BANNER ===================== */}
+            <div id="stats-section" className="relative w-full overflow-hidden bg-[#1a120b] group shadow-inner">
+              <img
+                alt="Ilustrasi Studio Warisan Budaya Nusantara - Batik, Wayang, Gamelan, dan Peta Adat"
+                className="object-cover object-center pointer-events-none transition-transform duration-1000 ease-out group-hover:scale-102"
+                style={{
+                  position: "absolute",
+                  height: "100%",
+                  width: "100%",
+                  left: 0,
+                  top: 0,
+                  right: 0,
+                  bottom: 0,
+                }}
+                src="/images/stats-culture-bg-illustrated.webp"
+              />
+              <div className="absolute inset-0 bg-gradient-to-r from-black/55 via-black/35 to-black/55" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/60 pointer-events-none" />
+              <div className="absolute inset-0 bg-radial-[circle_at_center] from-transparent via-black/15 to-black/45 pointer-events-none" />
 
-          <div className="pt-6 border-t border-white/10 text-[11px] text-slate-500 font-mono">
-            © 2026 GeoSpatialX MMI • SMAN 1 Mejayan, Kabupaten Madiun • Kurikulum Merdeka Geografi Kelas X
-          </div>
-        </footer>
+              <div className="relative z-10 w-full px-4 sm:px-6 lg:px-12">
+                <div className="w-full max-w-7xl mx-auto py-24 sm:py-28 lg:py-32">
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-14">
+                    {/* Stat 1 */}
+                    <div className="flex flex-col items-center text-center space-y-3 group/item">
+                      <div className="flex items-center justify-center gap-3.5 sm:gap-4 transition-transform duration-300 group-hover/item:scale-105">
+                        <img
+                          alt="Ikon Peta Wilayah"
+                          width={48}
+                          height={48}
+                          className="w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14 opacity-95 shrink-0 object-contain drop-shadow-[0_3px_8px_rgba(0,0,0,0.85)]"
+                          src="/map.svg"
+                        />
+                        <span className="font-sans text-4xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)]">
+                          {stats.provinsi}
+                        </span>
+                      </div>
+                      <div className="space-y-1">
+                        <p className="text-sm sm:text-base font-semibold text-white tracking-wide drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
+                          Provinsi Terdokumentasi
+                        </p>
+                        <span className="text-xs sm:text-sm text-white/85 block drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
+                          Dari Sabang sampai Merauke
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Stat 2 */}
+                    <div className="flex flex-col items-center text-center space-y-3 group/item">
+                      <div className="flex items-center justify-center gap-3.5 sm:gap-4 transition-transform duration-300 group-hover/item:scale-105">
+                        <img
+                          alt="Ikon Wayang Warisan Budaya"
+                          width={48}
+                          height={48}
+                          className="w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14 opacity-95 shrink-0 object-contain drop-shadow-[0_3px_8px_rgba(0,0,0,0.85)]"
+                          src="/wayang.svg"
+                        />
+                        <span className="font-sans text-4xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)]">
+                          {stats.warisan.toLocaleString("id-ID")}+
+                        </span>
+                      </div>
+                      <div className="space-y-1">
+                        <p className="text-sm sm:text-base font-semibold text-white tracking-wide drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
+                          Warisan Budaya Terverifikasi
+                        </p>
+                        <span className="text-xs sm:text-sm text-white/85 block drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
+                          Arsitektur, tarian, wastra &amp; sastra
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Stat 3 */}
+                    <div className="flex flex-col items-center text-center space-y-3 group/item">
+                      <div className="flex items-center justify-center gap-3.5 sm:gap-4 transition-transform duration-300 group-hover/item:scale-105">
+                        <img
+                          alt="Ikon Karya Berkas Siswa"
+                          width={48}
+                          height={48}
+                          className="w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14 opacity-95 shrink-0 object-contain drop-shadow-[0_3px_8px_rgba(0,0,0,0.85)]"
+                          src="/file.svg"
+                        />
+                        <span className="font-sans text-4xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)]">
+                          {stats.karya.toLocaleString("id-ID")}+
+                        </span>
+                      </div>
+                      <div className="space-y-1">
+                        <p className="text-sm sm:text-base font-semibold text-white tracking-wide drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
+                          Karya Siswa Terkumpul
+                        </p>
+                        <span className="text-xs sm:text-sm text-white/85 block drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
+                          Gerakan nyata pelestarian tradisi
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* ===================== SECTION 2: FITUR MENARIK ===================== */}
+          <section id="fitur-menarik" className="relative w-full bg-white text-[#1F1713] pt-16 sm:pt-20 pb-20 sm:pb-28 px-4 sm:px-6 lg:px-12 select-none">
+            <div className="w-full max-w-7xl mx-auto space-y-8 sm:space-y-10">
+              {/* Heading */}
+              <div className="text-center max-w-3xl mx-auto">
+                <h2 className="font-sans text-3xl sm:text-4xl lg:text-[42px] tracking-tight leading-tight text-[#1F1713]">
+                  <span className="font-normal text-[#5C4A3E]">Fitur Menarik </span>
+                  <span className="font-bold text-[#1F1713]">Sanggar Sinau Budaya</span>
+                </h2>
+              </div>
+
+              {/* Two Feature Cards */}
+              <div className="w-full grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-stretch">
+                {/* Card 1: Jelajah Nusantara */}
+                <div className="group relative rounded-3xl border border-[#EAE3D8] bg-[#FAF8F5] p-6 sm:p-8 lg:p-9 xl:p-10 flex flex-row items-center gap-5 sm:gap-8 lg:gap-7 xl:gap-9 shadow-[0_8px_30px_rgba(31,23,19,0.04)] hover:shadow-[0_16px_40px_rgba(31,23,19,0.08)] hover:border-[#D4C8B8] transition-all duration-300 hover:-translate-y-1">
+                  <div className="relative w-32 sm:w-44 md:w-48 lg:w-44 xl:w-52 h-44 sm:h-60 md:h-64 lg:h-60 xl:h-72 aspect-[3/4] shrink-0 rounded-3xl flex items-center justify-center select-none overflow-hidden">
+                    <img
+                      alt="Fitur Jelajah Nusantara Sanggar Sinau Budaya"
+                      className="w-full h-full object-contain transition-transform duration-500 ease-out group-hover:scale-105"
+                      src="/images/feature-umum-portrait-clean.webp"
+                    />
+                  </div>
+                  <div className="flex-1 min-w-0 space-y-3 sm:space-y-4">
+                    <div>
+                      <h3 className="font-sans text-2xl sm:text-3xl lg:text-[30px] font-bold text-[#1F1713] tracking-tight leading-tight">
+                        Jelajah Nusantara
+                      </h3>
+                      <p className="font-sans text-xs sm:text-sm md:text-[14px] text-[#5C4A3E] mt-1 leading-snug">
+                        Menjelajah Kekayaan Budaya 38 Provinsi Nusantara
+                      </p>
+                    </div>
+                    <ul className="space-y-2.5 sm:space-y-3 pt-1">
+                      <li className="flex items-center gap-2.5 sm:gap-3 text-xs sm:text-sm md:text-[15px] font-medium text-[#2E241E] leading-snug">
+                        <span
+                          className="w-4 h-4 sm:w-4.5 sm:h-4.5 bg-[#5C4A3E] inline-block shrink-0 transition-colors"
+                          style={{
+                            maskImage: "url(/parthenon.svg)",
+                            WebkitMaskImage: "url(/parthenon.svg)",
+                            maskRepeat: "no-repeat",
+                            WebkitMaskRepeat: "no-repeat",
+                            maskPosition: "center",
+                            WebkitMaskPosition: "center",
+                            maskSize: "contain",
+                            WebkitMaskSize: "contain",
+                          }}
+                          aria-hidden="true"
+                        />
+                        <span>Sejarah Budaya</span>
+                      </li>
+                      <li className="flex items-center gap-2.5 sm:gap-3 text-xs sm:text-sm md:text-[15px] font-medium text-[#2E241E] leading-snug">
+                        <span
+                          className="w-4 h-4 sm:w-4.5 sm:h-4.5 bg-[#5C4A3E] inline-block shrink-0 transition-colors"
+                          style={{
+                            maskImage: "url(/image-gallery.svg)",
+                            WebkitMaskImage: "url(/image-gallery.svg)",
+                            maskRepeat: "no-repeat",
+                            WebkitMaskRepeat: "no-repeat",
+                            maskPosition: "center",
+                            WebkitMaskPosition: "center",
+                            maskSize: "contain",
+                            WebkitMaskSize: "contain",
+                          }}
+                          aria-hidden="true"
+                        />
+                        <span>Informasi Budaya</span>
+                      </li>
+                      <li className="flex items-center gap-2.5 sm:gap-3 text-xs sm:text-sm md:text-[15px] font-medium text-[#2E241E] leading-snug">
+                        <span
+                          className="w-4 h-4 sm:w-4.5 sm:h-4.5 bg-[#5C4A3E] inline-block shrink-0 transition-colors"
+                          style={{
+                            maskImage: "url(/pin.svg)",
+                            WebkitMaskImage: "url(/pin.svg)",
+                            maskRepeat: "no-repeat",
+                            WebkitMaskRepeat: "no-repeat",
+                            maskPosition: "center",
+                            WebkitMaskPosition: "center",
+                            maskSize: "contain",
+                            WebkitMaskSize: "contain",
+                          }}
+                          aria-hidden="true"
+                        />
+                        <span>Lokasi Budaya</span>
+                      </li>
+                      <li className="flex items-center gap-2.5 sm:gap-3 text-xs sm:text-sm md:text-[15px] font-medium text-[#2E241E] leading-snug">
+                        <span
+                          className="w-4 h-4 sm:w-4.5 sm:h-4.5 bg-[#5C4A3E] inline-block shrink-0 transition-colors"
+                          style={{
+                            maskImage: "url(/t-shirt.svg)",
+                            WebkitMaskImage: "url(/t-shirt.svg)",
+                            maskRepeat: "no-repeat",
+                            WebkitMaskRepeat: "no-repeat",
+                            maskPosition: "center",
+                            WebkitMaskPosition: "center",
+                            maskSize: "contain",
+                            WebkitMaskSize: "contain",
+                          }}
+                          aria-hidden="true"
+                        />
+                        <span>Merchandise Budaya</span>
+                      </li>
+                      <li className="flex items-center gap-2.5 sm:gap-3 text-xs sm:text-sm md:text-[15px] font-medium text-[#2E241E] leading-snug">
+                        <span
+                          className="w-4 h-4 sm:w-4.5 sm:h-4.5 bg-[#5C4A3E] inline-block shrink-0 transition-colors"
+                          style={{
+                            maskImage: "url(/badge.svg)",
+                            WebkitMaskImage: "url(/badge.svg)",
+                            maskRepeat: "no-repeat",
+                            WebkitMaskRepeat: "no-repeat",
+                            maskPosition: "center",
+                            WebkitMaskPosition: "center",
+                            maskSize: "contain",
+                            WebkitMaskSize: "contain",
+                          }}
+                          aria-hidden="true"
+                        />
+                        <span>Pameran Karya Terbaik Siswa</span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+
+                {/* Card 2: Ruang Belajar */}
+                <div className="group relative rounded-3xl border border-[#EAE3D8] bg-[#FAF8F5] p-6 sm:p-8 lg:p-9 xl:p-10 flex flex-row items-center gap-5 sm:gap-8 lg:gap-7 xl:gap-9 shadow-[0_8px_30px_rgba(31,23,19,0.04)] hover:shadow-[0_16px_40px_rgba(31,23,19,0.08)] hover:border-[#D4C8B8] transition-all duration-300 hover:-translate-y-1">
+                  <div className="relative w-32 sm:w-44 md:w-48 lg:w-44 xl:w-52 h-44 sm:h-60 md:h-64 lg:h-60 xl:h-72 aspect-[3/4] shrink-0 rounded-3xl flex items-center justify-center select-none overflow-hidden">
+                    <img
+                      alt="Fitur Ruang Belajar Sanggar Sinau Budaya"
+                      className="w-full h-full object-contain transition-transform duration-500 ease-out group-hover:scale-105"
+                      src="/images/feature-pembelajaran-portrait-rounded.webp"
+                    />
+                  </div>
+                  <div className="flex-1 min-w-0 space-y-3 sm:space-y-4">
+                    <div>
+                      <h3 className="font-sans text-2xl sm:text-3xl lg:text-[30px] font-bold text-[#1F1713] tracking-tight leading-tight">
+                        Ruang Belajar
+                      </h3>
+                      <p className="font-sans text-xs sm:text-sm md:text-[14px] text-[#5C4A3E] mt-1 leading-snug">
+                        Platform Interaktif Pembelajaran &amp; Pelestarian Budaya
+                      </p>
+                    </div>
+                    <ul className="space-y-2.5 sm:space-y-3 pt-1">
+                      <li className="flex items-center gap-2.5 sm:gap-3 text-xs sm:text-sm md:text-[15px] font-medium text-[#2E241E] leading-snug">
+                        <span
+                          className="w-4 h-4 sm:w-4.5 sm:h-4.5 bg-[#5C4A3E] inline-block shrink-0 transition-colors"
+                          style={{
+                            maskImage: "url(/book.svg)",
+                            WebkitMaskImage: "url(/book.svg)",
+                            maskRepeat: "no-repeat",
+                            WebkitMaskRepeat: "no-repeat",
+                            maskPosition: "center",
+                            WebkitMaskPosition: "center",
+                            maskSize: "contain",
+                            WebkitMaskSize: "contain",
+                          }}
+                          aria-hidden="true"
+                        />
+                        <span>Materi Budaya Interaktif</span>
+                      </li>
+                      <li className="flex items-center gap-2.5 sm:gap-3 text-xs sm:text-sm md:text-[15px] font-medium text-[#2E241E] leading-snug">
+                        <span
+                          className="w-4 h-4 sm:w-4.5 sm:h-4.5 bg-[#5C4A3E] inline-block shrink-0 transition-colors"
+                          style={{
+                            maskImage: "url(/quiz.svg)",
+                            WebkitMaskImage: "url(/quiz.svg)",
+                            maskRepeat: "no-repeat",
+                            WebkitMaskRepeat: "no-repeat",
+                            maskPosition: "center",
+                            WebkitMaskPosition: "center",
+                            maskSize: "contain",
+                            WebkitMaskSize: "contain",
+                          }}
+                          aria-hidden="true"
+                        />
+                        <span>Kuis &amp; Evaluasi Budaya</span>
+                      </li>
+                      <li className="flex items-center gap-2.5 sm:gap-3 text-xs sm:text-sm md:text-[15px] font-medium text-[#2E241E] leading-snug">
+                        <span
+                          className="w-4 h-4 sm:w-4.5 sm:h-4.5 bg-[#5C4A3E] inline-block shrink-0 transition-colors"
+                          style={{
+                            maskImage: "url(/start-up.svg)",
+                            WebkitMaskImage: "url(/start-up.svg)",
+                            maskRepeat: "no-repeat",
+                            WebkitMaskRepeat: "no-repeat",
+                            maskPosition: "center",
+                            WebkitMaskPosition: "center",
+                            maskSize: "contain",
+                            WebkitMaskSize: "contain",
+                          }}
+                          aria-hidden="true"
+                        />
+                        <span>Tugas Proyek</span>
+                      </li>
+                      <li className="flex items-center gap-2.5 sm:gap-3 text-xs sm:text-sm md:text-[15px] font-medium text-[#2E241E] leading-snug">
+                        <span
+                          className="w-4 h-4 sm:w-4.5 sm:h-4.5 bg-[#5C4A3E] inline-block shrink-0 transition-colors"
+                          style={{
+                            maskImage: "url(/user.svg)",
+                            WebkitMaskImage: "url(/user.svg)",
+                            maskRepeat: "no-repeat",
+                            WebkitMaskRepeat: "no-repeat",
+                            maskPosition: "center",
+                            WebkitMaskPosition: "center",
+                            maskSize: "contain",
+                            WebkitMaskSize: "contain",
+                          }}
+                          aria-hidden="true"
+                        />
+                        <span>Dashboard Siswa</span>
+                      </li>
+                      <li className="flex items-center gap-2.5 sm:gap-3 text-xs sm:text-sm md:text-[15px] font-medium text-[#2E241E] leading-snug">
+                        <span
+                          className="w-4 h-4 sm:w-4.5 sm:h-4.5 bg-[#5C4A3E] inline-block shrink-0 transition-colors"
+                          style={{
+                            maskImage: "url(/briefcase.svg)",
+                            WebkitMaskImage: "url(/briefcase.svg)",
+                            maskRepeat: "no-repeat",
+                            WebkitMaskRepeat: "no-repeat",
+                            maskPosition: "center",
+                            WebkitMaskPosition: "center",
+                            maskSize: "contain",
+                            WebkitMaskSize: "contain",
+                          }}
+                          aria-hidden="true"
+                        />
+                        <span>Dashboard Guru</span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              {/* Collaboration CTA Banner */}
+              <div className="w-full relative overflow-hidden rounded-3xl border border-[#2E221A] bg-[#140F0C] p-7 sm:p-9 lg:p-12 shadow-[0_16px_50px_rgba(20,15,12,0.22)] hover:border-[#4A382C] transition-all duration-300">
+                <div className="absolute top-0 left-0 bottom-0 w-full sm:w-4/5 md:w-3/5 lg:w-[55%] pointer-events-none select-none overflow-hidden">
+                  <img
+                    alt="Ilustrasi Kolaborasi Pelestarian Budaya Nusantara"
+                    className="object-cover object-left opacity-75 sm:opacity-85 transition-opacity"
+                    style={{
+                      position: "absolute",
+                      height: "100%",
+                      width: "100%",
+                      left: 0,
+                      top: 0,
+                      right: 0,
+                      bottom: 0,
+                    }}
+                    src="/images/cta-gabung-budaya-left.webp"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-r from-[#140F0C]/25 via-[#140F0C]/75 via-45% to-[#140F0C]" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#140F0C]/40 via-transparent to-[#140F0C]/40" />
+                </div>
+
+                <div className="relative z-10 w-full flex flex-col lg:flex-row lg:items-center justify-between gap-6 lg:gap-8">
+                  <h3 className="font-sans text-2xl sm:text-3xl lg:text-[36px] font-bold text-white tracking-tight leading-tight max-w-xl drop-shadow-[0_3px_14px_rgba(0,0,0,0.9)]">
+                    <span className="font-normal text-[#C8BDB3]">Mari Bergerak Bersama, </span>
+                    <span className="block sm:inline">Lestarikan Budaya Nusantara</span>
+                  </h3>
+                  <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 shrink-0">
+                    <Link
+                      className="inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3 sm:py-3.5 rounded-full bg-white text-[#140F0C] font-sans font-semibold text-xs sm:text-sm tracking-wide transition-transform duration-200 hover:scale-105 active:scale-95 shadow-md cursor-pointer whitespace-nowrap"
+                      href="/kontak"
+                    >
+                      <span
+                        className="w-4 h-4 bg-[#140F0C] inline-block shrink-0"
+                        style={{
+                          maskImage: "url(/briefcase.svg)",
+                          WebkitMaskImage: "url(/briefcase.svg)",
+                          maskRepeat: "no-repeat",
+                          WebkitMaskRepeat: "no-repeat",
+                          maskPosition: "center",
+                          WebkitMaskPosition: "center",
+                          maskSize: "contain",
+                          WebkitMaskSize: "contain",
+                        }}
+                        aria-hidden="true"
+                      />
+                      <span>Gabung Mitra Budaya</span>
+                    </Link>
+                    <Link
+                      className="inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3 sm:py-3.5 rounded-full bg-white/10 text-white border border-white/25 backdrop-blur-sm font-sans font-medium text-xs sm:text-sm tracking-wide transition-transform duration-200 hover:scale-105 active:scale-95 shadow-sm cursor-pointer whitespace-nowrap"
+                      href="/kontak"
+                    >
+                      <span
+                        className="w-4 h-4 bg-white inline-block shrink-0"
+                        style={{
+                          maskImage: "url(/education.svg)",
+                          WebkitMaskImage: "url(/education.svg)",
+                          maskRepeat: "no-repeat",
+                          WebkitMaskRepeat: "no-repeat",
+                          maskPosition: "center",
+                          WebkitMaskPosition: "center",
+                          maskSize: "contain",
+                          WebkitMaskSize: "contain",
+                        }}
+                        aria-hidden="true"
+                      />
+                      <span>Akses Untuk Sekolah</span>
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
       </main>
-    </div>
+
+      <AppFooter />
+    </>
   );
 }

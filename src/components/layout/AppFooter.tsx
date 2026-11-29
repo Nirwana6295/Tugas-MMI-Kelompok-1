@@ -1,0 +1,150 @@
+"use client";
+
+import React from "react";
+import Link from "next/link";
+
+export function AppFooter() {
+  const regions = [
+    "Pulau Sumatera",
+    "Pulau Jawa",
+    "Pulau Kalimantan",
+    "Pulau Sulawesi",
+    "Pulau Bali",
+    "Kep. Nusa Tenggara",
+    "Kepulauan Maluku",
+    "Pulau Papua",
+  ];
+
+  return (
+    <footer className="relative w-full bg-[#16110E] text-[#EAE3D8] border-t border-[#EAE3D8]/10 pt-16 sm:pt-20 pb-12 px-4 sm:px-6 lg:px-12 select-none">
+      {/* Top Ambient Glow */}
+      <div
+        className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-24 bg-gradient-to-b from-[#B84A28]/10 to-transparent blur-3xl pointer-events-none"
+        aria-hidden="true"
+      />
+
+      <div className="w-full max-w-7xl mx-auto space-y-14 relative z-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8">
+          {/* Brand & Narrative */}
+          <div className="lg:col-span-2 space-y-4">
+            <Link className="inline-block group" href="/">
+              <div className="font-sans text-xl sm:text-2xl tracking-wide">
+                <span className="font-normal text-white/80">Sanggar </span>
+                <span className="font-bold text-white">Sinau Budaya</span>
+              </div>
+            </Link>
+            <p className="font-sans text-xs sm:text-sm text-[#C8BDB3] leading-relaxed max-w-sm">
+              Platform pusat pembelajaran &amp; eksplorasi kebudayaan Nusantara
+              terpadu. Menghubungkan generasi muda dengan akar tradisi, nilai
+              luhur, dan kearifan lokal dari Sabang sampai Merauke.
+            </p>
+            <div className="pt-1">
+              <div className="relative notranslate inline-block">
+                <button
+                  type="button"
+                  className="group w-9 h-9 sm:w-10 sm:h-10 rounded-full border flex items-center justify-center transition-all duration-200 cursor-pointer shadow-sm select-none hover:scale-105 active:scale-95 bg-[#251D18] hover:bg-[#342922] border-[#EAE3D8]/20"
+                  aria-label="Pilih Bahasa"
+                  title="Pilih Bahasa"
+                >
+                  <img
+                    alt="Pilih Bahasa"
+                    width="20"
+                    height="20"
+                    className="w-5 h-5 object-contain transition-transform duration-200 invert opacity-80 group-hover:opacity-100"
+                    src="/language.svg"
+                  />
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Persebaran Wilayah */}
+          <div className="space-y-4">
+            <h4 className="font-sans text-sm font-bold tracking-wider uppercase text-white/95">
+              Persebaran Wilayah
+            </h4>
+            <ul className="space-y-2.5 text-xs sm:text-sm text-[#C8BDB3]">
+              {regions.map((region) => (
+                <li key={region}>
+                  <Link
+                    href={`/jelajah-budaya?region=${encodeURIComponent(region)}`}
+                    className="hover:text-white transition-colors block py-0.5 text-left cursor-pointer active:scale-95"
+                  >
+                    {region}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Fitur */}
+          <div className="space-y-4">
+            <h4 className="font-sans text-sm font-bold tracking-wider uppercase text-white/95">
+              Fitur
+            </h4>
+            <ul className="space-y-2.5 text-xs sm:text-sm text-[#C8BDB3]">
+              <li>
+                <Link
+                  className="hover:text-white transition-colors block py-0.5"
+                  href="/jelajah-budaya"
+                >
+                  Jelajah Budaya
+                </Link>
+              </li>
+              <li>
+                <Link
+                  className="hover:text-white transition-colors block py-0.5"
+                  href="/ruang-belajar"
+                >
+                  Ruang Belajar
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Kontak */}
+          <div className="space-y-4">
+            <h4 className="font-sans text-sm font-bold tracking-wider uppercase text-white/95">
+              Kontak
+            </h4>
+            <div className="space-y-3 text-xs sm:text-sm text-[#C8BDB3]">
+              <p className="leading-relaxed">DIwek gg3, Kec. DIwek, Kab. Jombang</p>
+              <p>
+                <span className="font-bold text-[#C8BDB3]">Email: </span>
+                <a
+                  href="mailto:rikoandri00@gmail.com"
+                  className="text-[#C8BDB3] no-underline hover:text-white transition-colors inline-block"
+                >
+                  rikoandri00@gmail.com
+                </a>
+              </p>
+              <div className="pt-1.5 flex items-center gap-3">
+                <a
+                  href="https://wa.me/6285608673357"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#C8BDB3] text-[#16110E] transition-transform duration-200 hover:scale-105 active:scale-95"
+                  aria-label="WhatsApp Sanggar Sinau Budaya"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="w-4 h-4"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.196 8.196 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24M8.53 7.33c-.14 0-.36.05-.55.26-.19.21-.72.7-.72 1.72s.74 2 0.84 2.14c.1.14 1.44 2.2 3.5 3.08.49.21.87.33 1.17.43.5.15.95.13 1.31.08.4-.06 1.22-.5 1.39-.98.17-.49.17-.9.12-.98-.05-.09-.19-.14-.4-.25s-1.22-.6-1.41-.67c-.19-.07-.33-.1-.47.1-.14.21-.55.69-.67.83-.13.14-.25.16-.46.05-.21-.1-.89-.33-1.7-1.05-.63-.56-1.05-1.26-1.18-1.47-.12-.21-.01-.33.09-.43.09-.1.21-.25.32-.38.1-.12.14-.21.21-.35.07-.14.03-.26-.02-.37-.05-.1-.47-1.14-.65-1.56-.17-.41-.35-.35-.48-.36l-.41-.01Z" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Line */}
+        <div className="border-t border-[#EAE3D8]/10 pt-8 text-center text-xs text-[#A89D93]">
+          <p>© Copyright Sanggar Sinau Budaya All Rights Reserved</p>
+        </div>
+      </div>
+    </footer>
+  );
+}
