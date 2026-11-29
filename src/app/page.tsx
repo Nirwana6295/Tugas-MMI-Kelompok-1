@@ -7,17 +7,19 @@ import { AppFooter } from "@/components/layout/AppFooter";
 import { appConfig } from "@/data/appConfig";
 
 const typewriterPhrases = [
+  "Penguatan Berpikir Tingkat Tinggi C4\nUntuk Generasi Geograf Masa Depan",
   "Memahami Dinamika Geosfer,\nMenghubungkan Ruang, Manusia & Alam",
   "Eksplorasi 6 Sfera Kebumian\nSecara Kontekstual & Multimedia",
   "Analisis Geospasial Interaktif\nStudi Kasus SMA Negeri 1 Mejayan",
-  "Penguatan Berpikir Tingkat Tinggi C4\nUntuk Generasi Geograf Masa Depan",
 ];
 
 export default function HomePage() {
   const [phraseIndex, setPhraseIndex] = useState(0);
-  const [displayText, setDisplayText] = useState("");
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [typingSpeed, setTypingSpeed] = useState(70);
+  const [displayText, setDisplayText] = useState(
+    "Penguatan Berpikir Tingkat Tinggi C4\nUntuk Generasi Geograf Masa Depan"
+  );
+  const [isDeleting, setIsDeleting] = useState(true);
+  const [typingSpeed, setTypingSpeed] = useState(2600);
 
   // Animated stats
   const [stats, setStats] = useState({
@@ -77,211 +79,40 @@ export default function HomePage() {
 
       <main className="min-h-screen bg-[#020511] flex flex-col">
         {/* ===================== HERO SECTION ===================== */}
-        <section className="relative w-full h-[calc(100vh+180px)] min-h-[780px] overflow-hidden bg-[#061834] select-none pt-16 sm:pt-20 contain-paint">
-          {/* Sky Gradient */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#061834] via-[#0C2D54] via-40% via-[#154B80] via-68% to-[#4AA8DB] pointer-events-none" />
-
-          {/* Twinkling Stars */}
-          <div className="absolute inset-0 pointer-events-none z-1" aria-hidden="true">
-            <span
-              className="absolute rounded-full bg-white"
-              style={{
-                top: "6%",
-                left: "12%",
-                width: "2px",
-                height: "2px",
-                opacity: 0.7,
-                boxShadow: "0 0 4px 1px rgba(255, 255, 255, 0.65)",
-              }}
+        <section className="relative w-full h-[calc(100vh+60px)] min-h-[720px] max-h-[1080px] overflow-hidden bg-[#020611] select-none pt-20 contain-paint flex flex-col justify-between">
+          {/* Full-bleed Space & Earth Horizon Background */}
+          <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+            <img
+              alt="Bumi Geosfer Indonesia"
+              src="/images/hero-geosfer-earth.jpg"
+              className="w-full h-full object-cover object-[center_42%] select-none pointer-events-none"
             />
-            <span
-              className="absolute rounded-full bg-white"
-              style={{
-                top: "14%",
-                left: "24%",
-                width: "2.5px",
-                height: "2.5px",
-                opacity: 0.8,
-                boxShadow: "0 0 6px 1px rgba(255, 255, 255, 0.85)",
-              }}
-            />
-            <span
-              className="absolute rounded-full bg-white"
-              style={{
-                top: "7%",
-                left: "44%",
-                width: "1.5px",
-                height: "1.5px",
-                opacity: 0.6,
-                boxShadow: "0 0 4px 1px rgba(255, 255, 255, 0.65)",
-              }}
-            />
-            <span
-              className="absolute rounded-full bg-white"
-              style={{
-                top: "15%",
-                left: "64%",
-                width: "2px",
-                height: "2px",
-                opacity: 0.7,
-                boxShadow: "0 0 4px 1px rgba(255, 255, 255, 0.65)",
-              }}
-            />
-            <span
-              className="absolute rounded-full bg-white"
-              style={{
-                top: "6%",
-                left: "82%",
-                width: "2.5px",
-                height: "2.5px",
-                opacity: 0.8,
-                boxShadow: "0 0 6px 1px rgba(255, 255, 255, 0.85)",
-              }}
-            />
-            <span
-              className="absolute rounded-full bg-white"
-              style={{
-                top: "16%",
-                left: "93%",
-                width: "2px",
-                height: "2px",
-                opacity: 0.7,
-                boxShadow: "0 0 4px 1px rgba(255, 255, 255, 0.65)",
-              }}
-            />
-            <span
-              className="absolute rounded-full bg-white"
-              style={{
-                top: "26%",
-                left: "7%",
-                width: "2px",
-                height: "2px",
-                opacity: 0.55,
-                boxShadow: "0 0 4px 1px rgba(255, 255, 255, 0.65)",
-              }}
-            />
-            <span
-              className="absolute rounded-full bg-white"
-              style={{
-                top: "34%",
-                left: "18%",
-                width: "1.5px",
-                height: "1.5px",
-                opacity: 0.5,
-                boxShadow: "0 0 4px 1px rgba(255, 255, 255, 0.65)",
-              }}
-            />
-            <span
-              className="absolute rounded-full bg-white"
-              style={{
-                top: "25%",
-                left: "86%",
-                width: "2px",
-                height: "2px",
-                opacity: 0.6,
-                boxShadow: "0 0 4px 1px rgba(255, 255, 255, 0.65)",
-              }}
-            />
-            <span
-              className="absolute rounded-full bg-white"
-              style={{
-                top: "35%",
-                left: "95%",
-                width: "1.5px",
-                height: "1.5px",
-                opacity: 0.5,
-                boxShadow: "0 0 4px 1px rgba(255, 255, 255, 0.65)",
-              }}
-            />
+            {/* Top Vignette for Navbar Readability */}
+            <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#020611]/85 via-[#020611]/35 to-transparent pointer-events-none" />
+            {/* Subtle Horizon Atmospheric Cyan Glow */}
+            <div className="absolute inset-x-0 bottom-[15%] h-[35%] bg-radial-[ellipse_at_center] from-cyan-400/15 via-transparent to-transparent pointer-events-none" />
+            {/* Soft Bottom Transition towards White Sheet */}
+            <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-white/95 via-white/30 to-transparent pointer-events-none" />
           </div>
 
-          {/* Lower Horizon Cyan Glow */}
-          <div
-            className="absolute bottom-[16%] left-1/2 -translate-x-1/2 w-[180vw] h-[65vh] rounded-t-[100%] pointer-events-none z-2"
-            style={{
-              background:
-                "radial-gradient(ellipse 65% 55% at 50% 100%, rgba(114, 210, 248, 0.3) 0%, rgba(63, 170, 224, 0.14) 45%, transparent 75%)",
-            }}
-            aria-hidden="true"
-          />
-
-          {/* Golden Sun & Rays */}
-          <div className="absolute inset-0 z-5 pointer-events-none overflow-hidden" aria-hidden="true">
-            <div className="absolute left-[62%] sm:left-[64%] md:left-[66%] lg:left-[68%] -translate-x-1/2 bottom-[39%] sm:bottom-[40%] md:bottom-[41%] lg:bottom-[42%] flex items-center justify-center">
-              <div
-                className="absolute w-[700px] h-[700px] sm:w-[950px] sm:h-[950px] md:w-[1200px] md:h-[1200px] rounded-full pointer-events-none"
-                style={{
-                  background:
-                    "radial-gradient(circle at 50% 50%, rgba(254, 240, 138, 0.35) 0%, rgba(251, 191, 36, 0.18) 32%, rgba(56, 189, 248, 0.05) 55%, transparent 70%)",
-                }}
-              />
-              <div className="absolute w-[700px] h-[700px] sm:w-[950px] sm:h-[950px] md:w-[1200px] md:h-[1200px] pointer-events-none flex items-center justify-center">
-                <div
-                  className="w-full h-full opacity-35 mix-blend-screen pointer-events-none"
-                  style={{
-                    background:
-                      "repeating-conic-gradient(from -18deg at 50% 50%, transparent 0deg, rgba(255, 245, 210, 0.22) 5deg, rgba(255, 238, 185, 0.32) 11deg, rgba(255, 245, 210, 0.18) 17deg, transparent 24deg, transparent 38deg)",
-                    maskImage:
-                      "radial-gradient(circle at center, black 0%, rgba(0,0,0,0.5) 32%, transparent 66%)",
-                    WebkitMaskImage:
-                      "radial-gradient(circle at center, black 0%, rgba(0,0,0,0.5) 32%, transparent 66%)",
-                  }}
-                />
-              </div>
-              <div className="absolute w-[400px] sm:w-[600px] md:w-[800px] h-[4px] bg-gradient-to-r from-transparent via-amber-100/40 via-white/30 to-transparent opacity-45 -rotate-12" />
-              <div className="w-[110px] h-[110px] sm:w-[140px] sm:h-[140px] md:w-[160px] md:h-[160px] rounded-full bg-gradient-to-br from-white via-amber-100/85 via-amber-300/30 to-transparent opacity-90 shadow-[0_0_36px_rgba(255,230,150,0.5)]" />
-            </div>
-
-            <div
-              className="absolute bottom-[10%] left-1/2 -translate-x-1/2 w-[160vw] h-[45vh] rounded-t-[100%] pointer-events-none"
-              style={{
-                background:
-                  "radial-gradient(ellipse 60% 45% at 50% 100%, rgba(251, 191, 36, 0.14) 0%, rgba(56, 189, 248, 0.1) 40%, transparent 72%)",
-              }}
-            />
-          </div>
-
-          {/* Earth Illustration Horizon */}
-          <div
-            className="absolute inset-x-0 bottom-0 z-10 w-full overflow-hidden flex justify-center items-end pointer-events-none"
-            aria-hidden="true"
-          >
-            <div className="relative w-[136vw] sm:w-[126vw] md:w-[118vw] lg:w-[114vw] xl:w-[110vw] min-w-[1550px] max-w-[2600px] 2xl:max-w-none flex justify-center items-end translate-y-[3%] sm:translate-y-[2%] md:translate-y-[1%] lg:translate-y-[0%] xl:-translate-y-[1%]">
-              <div
-                className="w-full flex justify-center items-end will-change-transform"
-                style={{ transformOrigin: "50% 65%" }}
-              >
-                <img
-                  alt="Bumi Geosfer Indonesia dengan representasi ruang dan litosfer"
-                  width={2752}
-                  height={1536}
-                  className="w-full h-auto object-contain object-top select-none pointer-events-none"
-                  src="/images/hero-geosfer-earth.jpg"
-                />
-              </div>
-            </div>
-          </div>
-
-          {/* Centered Typewriter & CTA */}
-          <div className="relative z-20 w-full h-screen flex flex-col items-center justify-center text-center px-6 sm:px-10 lg:px-14 xl:px-16 pointer-events-none -translate-y-[18vh] sm:-translate-y-[21vh] md:-translate-y-[25vh] lg:-translate-y-[27vh] xl:-translate-y-[28vh] will-change-transform">
-            <div className="w-full max-w-screen-2xl mx-auto flex flex-col items-center justify-center pointer-events-auto">
-              <div className="w-full max-w-5xl mx-auto flex flex-col items-center justify-center min-h-[130px] sm:min-h-[105px] md:min-h-[130px] lg:min-h-[140px] xl:min-h-[150px] text-center">
-                <h1 className="font-sans text-2xl sm:text-3xl md:text-5xl lg:text-[52px] xl:text-[56px] font-normal sm:font-medium tracking-tight text-white leading-[1.24] w-full text-center break-words [text-shadow:0_4px_24px_rgba(4,20,45,0.7)]">
-                  <span translate="no" className="notranslate whitespace-pre-line">
-                    {displayText}
-                    <span
-                      className="inline-block w-[3px] h-[0.9em] ml-1.5 bg-cyan-400 align-middle animate-pulse"
-                      aria-hidden="true"
-                    />
-                  </span>
-                </h1>
-              </div>
+          {/* Centered Typewriter Headline */}
+          <div className="relative z-20 w-full flex-1 flex flex-col items-center justify-center text-center px-6 sm:px-10 lg:px-14 xl:px-16 pointer-events-none -translate-y-8 sm:-translate-y-12">
+            <div className="w-full max-w-5xl mx-auto flex flex-col items-center justify-center min-h-[110px] sm:min-h-[125px] md:min-h-[140px] text-center pointer-events-auto">
+              <h1 className="font-sans text-2xl sm:text-3xl md:text-5xl lg:text-[50px] xl:text-[54px] font-medium tracking-tight text-white leading-[1.24] w-full text-center break-words [text-shadow:0_4px_24px_rgba(4,20,45,0.85)]">
+                <span translate="no" className="notranslate whitespace-pre-line">
+                  {displayText}
+                  <span
+                    className="inline-block w-[3px] h-[0.9em] ml-1.5 bg-cyan-400 align-middle animate-pulse"
+                    aria-hidden="true"
+                  />
+                </span>
+              </h1>
             </div>
           </div>
         </section>
 
         {/* ===================== OVERLAPPING WHITE CONTENT SHEET ===================== */}
-        <div className="relative z-20 -mt-[180px] bg-white rounded-t-[36px] sm:rounded-t-[48px] md:rounded-t-[60px] lg:rounded-t-[72px] overflow-hidden">
+        <div className="relative z-20 -mt-12 sm:-mt-16 md:-mt-20 bg-white rounded-t-[36px] sm:rounded-t-[48px] md:rounded-t-[60px] lg:rounded-t-[72px] overflow-hidden">
           {/* ===================== SECTION 1: ABOUT MMI GEOGRAFI ===================== */}
           <section id="about-us" className="relative w-full bg-white text-[#1F1713] pt-16 sm:pt-20 pb-0 select-none">
             <div className="w-full px-4 sm:px-6 lg:px-12">
