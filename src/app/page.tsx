@@ -4,12 +4,13 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { AppNavbar } from "@/components/layout/AppNavbar";
 import { AppFooter } from "@/components/layout/AppFooter";
+import { appConfig } from "@/data/appConfig";
 
 const typewriterPhrases = [
-  "Merawat Akar Tradisi, Menghidupkan\nKarya Nyata Generasi Bangsa",
-  "Menghubungkan Masa Lalu dan Kini\nLewat Edukasi Budaya Nusantara",
-  "Ruang Kreatif Belajar Budaya\ndan Merawat Identitas Indonesia",
-  "Satu Wadah untuk Mengenal, Mencintai,\ndan Melestarikan Warisan Nusantara",
+  "Memahami Dinamika Geosfer,\nMenghubungkan Ruang, Manusia & Alam",
+  "Eksplorasi 6 Sfera Kebumian\nSecara Kontekstual & Multimedia",
+  "Analisis Geospasial Interaktif\nStudi Kasus SMA Negeri 1 Mejayan",
+  "Penguatan Berpikir Tingkat Tinggi C4\nUntuk Generasi Geograf Masa Depan",
 ];
 
 export default function HomePage() {
@@ -20,9 +21,9 @@ export default function HomePage() {
 
   // Animated stats
   const [stats, setStats] = useState({
-    provinsi: 0,
-    warisan: 0,
-    karya: 0,
+    sfera: 0,
+    submateri: 0,
+    hots: 0,
   });
 
   // Typewriter effect logic
@@ -31,17 +32,14 @@ export default function HomePage() {
 
     const timer = setTimeout(() => {
       if (!isDeleting) {
-        // Typing forward
         setDisplayText(currentPhrase.substring(0, displayText.length + 1));
         if (displayText.length + 1 === currentPhrase.length) {
-          // Pause before deleting
           setTypingSpeed(2200);
           setIsDeleting(true);
         } else {
           setTypingSpeed(60);
         }
       } else {
-        // Deleting backward
         setDisplayText(currentPhrase.substring(0, displayText.length - 1));
         if (displayText.length === 0) {
           setIsDeleting(false);
@@ -63,9 +61,9 @@ export default function HomePage() {
       step++;
       const progress = Math.min(step / 35, 1);
       setStats({
-        provinsi: Math.floor(progress * 38),
-        warisan: Math.floor(progress * 1695),
-        karya: Math.floor(progress * 2500),
+        sfera: Math.floor(progress * 6),
+        submateri: Math.floor(progress * 18),
+        hots: Math.floor(progress * 100),
       });
       if (progress >= 1) clearInterval(interval);
     }, 40);
@@ -210,7 +208,6 @@ export default function HomePage() {
           {/* Golden Sun & Rays */}
           <div className="absolute inset-0 z-5 pointer-events-none overflow-hidden" aria-hidden="true">
             <div className="absolute left-[62%] sm:left-[64%] md:left-[66%] lg:left-[68%] -translate-x-1/2 bottom-[39%] sm:bottom-[40%] md:bottom-[41%] lg:bottom-[42%] flex items-center justify-center">
-              {/* Outer Golden Aura */}
               <div
                 className="absolute w-[700px] h-[700px] sm:w-[950px] sm:h-[950px] md:w-[1200px] md:h-[1200px] rounded-full pointer-events-none"
                 style={{
@@ -218,8 +215,6 @@ export default function HomePage() {
                     "radial-gradient(circle at 50% 50%, rgba(254, 240, 138, 0.35) 0%, rgba(251, 191, 36, 0.18) 32%, rgba(56, 189, 248, 0.05) 55%, transparent 70%)",
                 }}
               />
-
-              {/* Conic Rays Burst */}
               <div className="absolute w-[700px] h-[700px] sm:w-[950px] sm:h-[950px] md:w-[1200px] md:h-[1200px] pointer-events-none flex items-center justify-center">
                 <div
                   className="w-full h-full opacity-35 mix-blend-screen pointer-events-none"
@@ -233,15 +228,10 @@ export default function HomePage() {
                   }}
                 />
               </div>
-
-              {/* Angled Light Beam */}
               <div className="absolute w-[400px] sm:w-[600px] md:w-[800px] h-[4px] bg-gradient-to-r from-transparent via-amber-100/40 via-white/30 to-transparent opacity-45 -rotate-12" />
-
-              {/* Glowing Sun Core */}
               <div className="w-[110px] h-[110px] sm:w-[140px] sm:h-[140px] md:w-[160px] md:h-[160px] rounded-full bg-gradient-to-br from-white via-amber-100/85 via-amber-300/30 to-transparent opacity-90 shadow-[0_0_36px_rgba(255,230,150,0.5)]" />
             </div>
 
-            {/* Subtle Amber Horizon Tint */}
             <div
               className="absolute bottom-[10%] left-1/2 -translate-x-1/2 w-[160vw] h-[45vh] rounded-t-[100%] pointer-events-none"
               style={{
@@ -262,7 +252,7 @@ export default function HomePage() {
                 style={{ transformOrigin: "50% 65%" }}
               >
                 <img
-                  alt="Bumi Nusantara Indonesia dengan miniatur ikon budaya Nusantara"
+                  alt="Bumi Geosfer Indonesia dengan representasi ruang dan litosfer"
                   width={2752}
                   height={1536}
                   className="w-full h-auto object-contain object-top select-none pointer-events-none"
@@ -291,7 +281,7 @@ export default function HomePage() {
               <div className="mt-5 sm:mt-7 flex justify-center">
                 <Link
                   className="inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-2.5 sm:py-3 rounded-full bg-white text-[#1F1713] font-sans font-medium text-xs sm:text-sm tracking-wide transition-transform duration-200 hover:scale-105 active:scale-95 shadow-[0_8px_24px_rgba(4,20,45,0.2)] cursor-pointer"
-                  href="/jelajah-budaya"
+                  href="/ruang-belajar"
                 >
                   <img
                     alt="Search"
@@ -300,7 +290,7 @@ export default function HomePage() {
                     className="w-4 h-4 opacity-90 shrink-0"
                     src="/search.svg"
                   />
-                  <span>Eksplorasi Sekarang</span>
+                  <span>Mulai Belajar 6 Sfera</span>
                 </Link>
               </div>
             </div>
@@ -309,7 +299,7 @@ export default function HomePage() {
 
         {/* ===================== OVERLAPPING WHITE CONTENT SHEET ===================== */}
         <div className="relative z-20 -mt-[180px] bg-white rounded-t-[36px] sm:rounded-t-[48px] md:rounded-t-[60px] lg:rounded-t-[72px] overflow-hidden">
-          {/* ===================== SECTION 1: ABOUT US ===================== */}
+          {/* ===================== SECTION 1: ABOUT MMI GEOGRAFI ===================== */}
           <section id="about-us" className="relative w-full bg-white text-[#1F1713] pt-16 sm:pt-20 pb-0 select-none">
             <div className="w-full px-4 sm:px-6 lg:px-12">
               <div className="w-full max-w-7xl mx-auto pb-16 sm:pb-20">
@@ -317,22 +307,22 @@ export default function HomePage() {
                   {/* Left Narrative */}
                   <div className="lg:col-span-6 space-y-6">
                     <h2 className="font-sans text-3xl sm:text-4xl md:text-5xl tracking-tight leading-tight text-[#1F1713]">
-                      <span className="block font-normal text-[#5C4A3E]">Sanggar</span>
-                      <span className="block font-bold text-[#1F1713]">Sinau Budaya</span>
+                      <span className="block font-normal text-[#5C4A3E]">Geografi Kelas X</span>
+                      <span className="block font-bold text-[#1F1713]">Dinamika Geosfer</span>
                     </h2>
                     <div className="space-y-4 text-sm sm:text-base md:text-[17px] text-[#5C4A3E] leading-relaxed font-sans text-justify">
                       <p>
-                        <strong className="text-[#1F1713] font-semibold">Sanggar Sinau Budaya</strong> adalah
-                        platform digital yang membantu kita mengenal dan menjaga kebudayaan Indonesia dari
-                        Sabang sampai Merauke. Lewat riset yang terpercaya dan teknologi modern, platform ini
-                        mengemas tradisi lokal jadi lebih seru dan relevan untuk anak muda bahkan semua kalangan.
+                        <strong className="text-[#1F1713] font-semibold">Multimedia Interaktif (MMI) Geografi Kelas X SMA</strong> adalah
+                        platform media pembelajaran digital terpadu yang dirancang khusus bagi peserta didik di{" "}
+                        <strong className="text-[#1F1713] font-semibold">{appConfig.targetSchool.name}</strong>. Mengusung tema besar{" "}
+                        <em>Dinamika Geosfer — Manusia, Ruang, dan Lingkungan</em>, platform ini mengintegrasikan penjelasan materi terstruktur,
+                        video YouTube tersemat, narasi audio geospasial, serta peta tematik kontekstual.
                       </p>
                       <p>
-                        Di sini, belajar budaya tidak cuma duduk manis mendengarkan teori di kelas. Para siswa
-                        diajak untuk langsung turun tangan membuat karya nyata. Didampingi guru serta bekerja
-                        sama langsung dengan para seniman dan sanggar daerah, Sanggar Sinau Budaya menjadi wadah
-                        bagi generasi muda untuk menjaga warisan budaya bangsa agar tetap hidup dan tidak tergerus
-                        zaman.
+                        Dikembangkan oleh tim mahasiswa <strong className="text-[#1F1713] font-semibold">{appConfig.institution}</strong>,
+                        media ini menerapkan alur pembelajaran berurutan dan evaluasi sumatif kognitif level C4 (menganalisis). Siswa tidak hanya
+                        menghafal fakta, melainkan dilatih mengkaji fenomena kebumian nyata—seperti dinamika lempeng tektonik, DAS Madiun,
+                        hingga interaksi ruang desa-kota—secara interaktif dan mandiri.
                       </p>
                     </div>
                   </div>
@@ -340,7 +330,7 @@ export default function HomePage() {
                   {/* Right 3D Illustration */}
                   <div className="lg:col-span-6 flex justify-center items-center">
                     <img
-                      alt="Sanggar Sinau Budaya - Edukasi dan Pelestarian Kebudayaan Nusantara"
+                      alt="MMI Geografi Dinamika Geosfer SMA Negeri 1 Mejayan"
                       width={1438}
                       height={1094}
                       className="w-full max-w-lg lg:max-w-none h-auto object-contain select-none transition-transform duration-500 ease-out hover:scale-105 cursor-pointer"
@@ -354,7 +344,7 @@ export default function HomePage() {
             {/* ===================== STATS BANNER ===================== */}
             <div id="stats-section" className="relative w-full overflow-hidden bg-[#1a120b] group shadow-inner">
               <img
-                alt="Ilustrasi Studio Warisan Budaya Nusantara - Batik, Wayang, Gamelan, dan Peta Adat"
+                alt="Ilustrasi Lanskap Geosfer Nusantara"
                 className="object-cover object-center pointer-events-none transition-transform duration-1000 ease-out group-hover:scale-102"
                 style={{
                   position: "absolute",
@@ -385,15 +375,15 @@ export default function HomePage() {
                           src="/map.svg"
                         />
                         <span className="font-sans text-4xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)]">
-                          {stats.provinsi}
+                          {stats.sfera}
                         </span>
                       </div>
                       <div className="space-y-1">
                         <p className="text-sm sm:text-base font-semibold text-white tracking-wide drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
-                          Provinsi Terdokumentasi
+                          Bab Dinamika Geosfer
                         </p>
                         <span className="text-xs sm:text-sm text-white/85 block drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
-                          Dari Sabang sampai Merauke
+                          Litosfer, Pedosfer, Atmosfer, Hidrosfer, Biosfer, Antroposfer
                         </span>
                       </div>
                     </div>
@@ -402,22 +392,22 @@ export default function HomePage() {
                     <div className="flex flex-col items-center text-center space-y-3 group/item">
                       <div className="flex items-center justify-center gap-3.5 sm:gap-4 transition-transform duration-300 group-hover/item:scale-105">
                         <img
-                          alt="Ikon Wayang Warisan Budaya"
+                          alt="Ikon Media Interaktif"
                           width={48}
                           height={48}
                           className="w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14 opacity-95 shrink-0 object-contain drop-shadow-[0_3px_8px_rgba(0,0,0,0.85)]"
                           src="/wayang.svg"
                         />
                         <span className="font-sans text-4xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)]">
-                          {stats.warisan.toLocaleString("id-ID")}+
+                          {stats.submateri}+
                         </span>
                       </div>
                       <div className="space-y-1">
                         <p className="text-sm sm:text-base font-semibold text-white tracking-wide drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
-                          Warisan Budaya Terverifikasi
+                          Sub-Materi &amp; Media Terpadu
                         </p>
                         <span className="text-xs sm:text-sm text-white/85 block drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
-                          Arsitektur, tarian, wastra &amp; sastra
+                          Video YouTube, Audio Narasi, Diagram &amp; Peta Tematik
                         </span>
                       </div>
                     </div>
@@ -426,22 +416,22 @@ export default function HomePage() {
                     <div className="flex flex-col items-center text-center space-y-3 group/item">
                       <div className="flex items-center justify-center gap-3.5 sm:gap-4 transition-transform duration-300 group-hover/item:scale-105">
                         <img
-                          alt="Ikon Karya Berkas Siswa"
+                          alt="Ikon Asesmen Kuis"
                           width={48}
                           height={48}
                           className="w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14 opacity-95 shrink-0 object-contain drop-shadow-[0_3px_8px_rgba(0,0,0,0.85)]"
                           src="/file.svg"
                         />
                         <span className="font-sans text-4xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)]">
-                          {stats.karya.toLocaleString("id-ID")}+
+                          {stats.hots}%
                         </span>
                       </div>
                       <div className="space-y-1">
                         <p className="text-sm sm:text-base font-semibold text-white tracking-wide drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
-                          Karya Siswa Terkumpul
+                          Asesmen Kognitif Level C4
                         </p>
                         <span className="text-xs sm:text-sm text-white/85 block drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
-                          Gerakan nyata pelestarian tradisi
+                          Soal HOTS Berbasis Stimulus Peta &amp; Studi Kasus
                         </span>
                       </div>
                     </div>
@@ -451,24 +441,24 @@ export default function HomePage() {
             </div>
           </section>
 
-          {/* ===================== SECTION 2: FITUR MENARIK ===================== */}
+          {/* ===================== SECTION 2: FITUR UNGGULAN ===================== */}
           <section id="fitur-menarik" className="relative w-full bg-white text-[#1F1713] pt-16 sm:pt-20 pb-20 sm:pb-28 px-4 sm:px-6 lg:px-12 select-none">
             <div className="w-full max-w-7xl mx-auto space-y-8 sm:space-y-10">
               {/* Heading */}
               <div className="text-center max-w-3xl mx-auto">
                 <h2 className="font-sans text-3xl sm:text-4xl lg:text-[42px] tracking-tight leading-tight text-[#1F1713]">
-                  <span className="font-normal text-[#5C4A3E]">Fitur Menarik </span>
-                  <span className="font-bold text-[#1F1713]">Sanggar Sinau Budaya</span>
+                  <span className="font-normal text-[#5C4A3E]">Fitur Unggulan </span>
+                  <span className="font-bold text-[#1F1713]">MMI Geografi Kelas X</span>
                 </h2>
               </div>
 
               {/* Two Feature Cards */}
               <div className="w-full grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-stretch">
-                {/* Card 1: Jelajah Nusantara */}
+                {/* Card 1: Peta Tematik & Observasi Spasial */}
                 <div className="group relative rounded-3xl border border-[#EAE3D8] bg-[#FAF8F5] p-6 sm:p-8 lg:p-9 xl:p-10 flex flex-row items-center gap-5 sm:gap-8 lg:gap-7 xl:gap-9 shadow-[0_8px_30px_rgba(31,23,19,0.04)] hover:shadow-[0_16px_40px_rgba(31,23,19,0.08)] hover:border-[#D4C8B8] transition-all duration-300 hover:-translate-y-1">
                   <div className="relative w-32 sm:w-44 md:w-48 lg:w-44 xl:w-52 h-44 sm:h-60 md:h-64 lg:h-60 xl:h-72 aspect-[3/4] shrink-0 rounded-3xl flex items-center justify-center select-none overflow-hidden">
                     <img
-                      alt="Fitur Jelajah Nusantara Sanggar Sinau Budaya"
+                      alt="Fitur Peta Tematik MMI Geografi"
                       className="w-full h-full object-contain transition-transform duration-500 ease-out group-hover:scale-105"
                       src="/images/feature-umum-portrait-clean.webp"
                     />
@@ -476,10 +466,10 @@ export default function HomePage() {
                   <div className="flex-1 min-w-0 space-y-3 sm:space-y-4">
                     <div>
                       <h3 className="font-sans text-2xl sm:text-3xl lg:text-[30px] font-bold text-[#1F1713] tracking-tight leading-tight">
-                        Jelajah Nusantara
+                        Peta Tematik &amp; Spasial
                       </h3>
                       <p className="font-sans text-xs sm:text-sm md:text-[14px] text-[#5C4A3E] mt-1 leading-snug">
-                        Menjelajah Kekayaan Budaya 38 Provinsi Nusantara
+                        Eksplorasi Geospasial Skala Makro, Meso &amp; Mikro
                       </p>
                     </div>
                     <ul className="space-y-2.5 sm:space-y-3 pt-1">
@@ -498,7 +488,7 @@ export default function HomePage() {
                           }}
                           aria-hidden="true"
                         />
-                        <span>Sejarah Budaya</span>
+                        <span>Peta Jalur Ring of Fire &amp; Seismisitas</span>
                       </li>
                       <li className="flex items-center gap-2.5 sm:gap-3 text-xs sm:text-sm md:text-[15px] font-medium text-[#2E241E] leading-snug">
                         <span
@@ -515,7 +505,7 @@ export default function HomePage() {
                           }}
                           aria-hidden="true"
                         />
-                        <span>Informasi Budaya</span>
+                        <span>Peta Angin Muson &amp; Iklim Indonesia</span>
                       </li>
                       <li className="flex items-center gap-2.5 sm:gap-3 text-xs sm:text-sm md:text-[15px] font-medium text-[#2E241E] leading-snug">
                         <span
@@ -532,7 +522,7 @@ export default function HomePage() {
                           }}
                           aria-hidden="true"
                         />
-                        <span>Lokasi Budaya</span>
+                        <span>Wilayah Ruang Laut &amp; Batas ZEE</span>
                       </li>
                       <li className="flex items-center gap-2.5 sm:gap-3 text-xs sm:text-sm md:text-[15px] font-medium text-[#2E241E] leading-snug">
                         <span
@@ -549,7 +539,7 @@ export default function HomePage() {
                           }}
                           aria-hidden="true"
                         />
-                        <span>Merchandise Budaya</span>
+                        <span>Biogeografi Garis Wallace &amp; Weber</span>
                       </li>
                       <li className="flex items-center gap-2.5 sm:gap-3 text-xs sm:text-sm md:text-[15px] font-medium text-[#2E241E] leading-snug">
                         <span
@@ -566,17 +556,17 @@ export default function HomePage() {
                           }}
                           aria-hidden="true"
                         />
-                        <span>Pameran Karya Terbaik Siswa</span>
+                        <span>Studi Kasus SMAN 1 Mejayan &amp; DAS Madiun</span>
                       </li>
                     </ul>
                   </div>
                 </div>
 
-                {/* Card 2: Ruang Belajar */}
+                {/* Card 2: Ruang Belajar 6 Sfera */}
                 <div className="group relative rounded-3xl border border-[#EAE3D8] bg-[#FAF8F5] p-6 sm:p-8 lg:p-9 xl:p-10 flex flex-row items-center gap-5 sm:gap-8 lg:gap-7 xl:gap-9 shadow-[0_8px_30px_rgba(31,23,19,0.04)] hover:shadow-[0_16px_40px_rgba(31,23,19,0.08)] hover:border-[#D4C8B8] transition-all duration-300 hover:-translate-y-1">
                   <div className="relative w-32 sm:w-44 md:w-48 lg:w-44 xl:w-52 h-44 sm:h-60 md:h-64 lg:h-60 xl:h-72 aspect-[3/4] shrink-0 rounded-3xl flex items-center justify-center select-none overflow-hidden">
                     <img
-                      alt="Fitur Ruang Belajar Sanggar Sinau Budaya"
+                      alt="Fitur Ruang Belajar 6 Sfera"
                       className="w-full h-full object-contain transition-transform duration-500 ease-out group-hover:scale-105"
                       src="/images/feature-pembelajaran-portrait-rounded.webp"
                     />
@@ -584,10 +574,10 @@ export default function HomePage() {
                   <div className="flex-1 min-w-0 space-y-3 sm:space-y-4">
                     <div>
                       <h3 className="font-sans text-2xl sm:text-3xl lg:text-[30px] font-bold text-[#1F1713] tracking-tight leading-tight">
-                        Ruang Belajar
+                        Ruang Belajar 6 Sfera
                       </h3>
                       <p className="font-sans text-xs sm:text-sm md:text-[14px] text-[#5C4A3E] mt-1 leading-snug">
-                        Platform Interaktif Pembelajaran &amp; Pelestarian Budaya
+                        Modul Multimedia Terpadu &amp; Asesmen Kuis C4
                       </p>
                     </div>
                     <ul className="space-y-2.5 sm:space-y-3 pt-1">
@@ -606,7 +596,7 @@ export default function HomePage() {
                           }}
                           aria-hidden="true"
                         />
-                        <span>Materi Budaya Interaktif</span>
+                        <span>Video YouTube Tersemat 6 Bab Acuan</span>
                       </li>
                       <li className="flex items-center gap-2.5 sm:gap-3 text-xs sm:text-sm md:text-[15px] font-medium text-[#2E241E] leading-snug">
                         <span
@@ -623,7 +613,7 @@ export default function HomePage() {
                           }}
                           aria-hidden="true"
                         />
-                        <span>Kuis &amp; Evaluasi Budaya</span>
+                        <span>Audio Narasi Laporan Cuaca &amp; Alam</span>
                       </li>
                       <li className="flex items-center gap-2.5 sm:gap-3 text-xs sm:text-sm md:text-[15px] font-medium text-[#2E241E] leading-snug">
                         <span
@@ -640,7 +630,7 @@ export default function HomePage() {
                           }}
                           aria-hidden="true"
                         />
-                        <span>Tugas Proyek</span>
+                        <span>Diagram Irisan Melintang Geosfer</span>
                       </li>
                       <li className="flex items-center gap-2.5 sm:gap-3 text-xs sm:text-sm md:text-[15px] font-medium text-[#2E241E] leading-snug">
                         <span
@@ -657,7 +647,7 @@ export default function HomePage() {
                           }}
                           aria-hidden="true"
                         />
-                        <span>Dashboard Siswa</span>
+                        <span>Bank Soal Kontekstual Level C4 (HOTS)</span>
                       </li>
                       <li className="flex items-center gap-2.5 sm:gap-3 text-xs sm:text-sm md:text-[15px] font-medium text-[#2E241E] leading-snug">
                         <span
@@ -674,7 +664,7 @@ export default function HomePage() {
                           }}
                           aria-hidden="true"
                         />
-                        <span>Dashboard Guru</span>
+                        <span>Alur Gating &amp; Pembahasan Analitis</span>
                       </li>
                     </ul>
                   </div>
@@ -685,7 +675,7 @@ export default function HomePage() {
               <div className="w-full relative overflow-hidden rounded-3xl border border-[#2E221A] bg-[#140F0C] p-7 sm:p-9 lg:p-12 shadow-[0_16px_50px_rgba(20,15,12,0.22)] hover:border-[#4A382C] transition-all duration-300">
                 <div className="absolute top-0 left-0 bottom-0 w-full sm:w-4/5 md:w-3/5 lg:w-[55%] pointer-events-none select-none overflow-hidden">
                   <img
-                    alt="Ilustrasi Kolaborasi Pelestarian Budaya Nusantara"
+                    alt="Kolaborasi Edukasi Geografi SMAN 1 Mejayan dan UNESA"
                     className="object-cover object-left opacity-75 sm:opacity-85 transition-opacity"
                     style={{
                       position: "absolute",
@@ -704,13 +694,13 @@ export default function HomePage() {
 
                 <div className="relative z-10 w-full flex flex-col lg:flex-row lg:items-center justify-between gap-6 lg:gap-8">
                   <h3 className="font-sans text-2xl sm:text-3xl lg:text-[36px] font-bold text-white tracking-tight leading-tight max-w-xl drop-shadow-[0_3px_14px_rgba(0,0,0,0.9)]">
-                    <span className="font-normal text-[#C8BDB3]">Mari Bergerak Bersama, </span>
-                    <span className="block sm:inline">Lestarikan Budaya Nusantara</span>
+                    <span className="font-normal text-[#C8BDB3]">Mari Jelajahi Dinamika Geosfer Bersama </span>
+                    <span className="block sm:inline">{appConfig.targetSchool.name} &amp; UNESA</span>
                   </h3>
                   <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 shrink-0">
                     <Link
                       className="inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3 sm:py-3.5 rounded-full bg-white text-[#140F0C] font-sans font-semibold text-xs sm:text-sm tracking-wide transition-transform duration-200 hover:scale-105 active:scale-95 shadow-md cursor-pointer whitespace-nowrap"
-                      href="/kontak"
+                      href="/ruang-belajar"
                     >
                       <span
                         className="w-4 h-4 bg-[#140F0C] inline-block shrink-0"
@@ -726,11 +716,11 @@ export default function HomePage() {
                         }}
                         aria-hidden="true"
                       />
-                      <span>Gabung Mitra Budaya</span>
+                      <span>Mulai Belajar 6 Sfera</span>
                     </Link>
                     <Link
                       className="inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3 sm:py-3.5 rounded-full bg-white/10 text-white border border-white/25 backdrop-blur-sm font-sans font-medium text-xs sm:text-sm tracking-wide transition-transform duration-200 hover:scale-105 active:scale-95 shadow-sm cursor-pointer whitespace-nowrap"
-                      href="/kontak"
+                      href="/jelajah-budaya"
                     >
                       <span
                         className="w-4 h-4 bg-white inline-block shrink-0"
@@ -746,7 +736,7 @@ export default function HomePage() {
                         }}
                         aria-hidden="true"
                       />
-                      <span>Akses Untuk Sekolah</span>
+                      <span>Akses Peta Tematik</span>
                     </Link>
                   </div>
                 </div>

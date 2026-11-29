@@ -11,8 +11,9 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Sanggar Sinau Budaya",
-  description: "Platform pusat pembelajaran & eksplorasi kekayaan budaya Nusantara terpadu.",
+  title: "MMI Geografi Kelas X SMA — Dinamika Geosfer | SMAN 1 Mejayan",
+  description:
+    "Multimedia Interaktif Pembelajaran Geografi Kelas X SMA Negeri 1 Mejayan. Integrasi Materi 6 Sfera, Video YouTube Tersemat, Audio Narasi, Peta Tematik & Asesmen Kognitif C4.",
   icons: {
     icon: "/favicon.ico",
   },

@@ -3,7 +3,8 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, Check } from "lucide-react";
+import { Menu, X, Check, Globe } from "lucide-react";
+import { appConfig } from "@/data/appConfig";
 
 interface AppNavbarProps {
   onSectionClick?: (sectionId: string) => void;
@@ -11,11 +12,8 @@ interface AppNavbarProps {
 }
 
 const languages = [
-  { code: "id", name: "Indonesia (ID)", flag: "🇮🇩" },
+  { code: "id", name: "Bahasa Indonesia (ID)", flag: "🇮🇩" },
   { code: "en", name: "English (EN)", flag: "🇬🇧" },
-  { code: "fr", name: "Français (FR)", flag: "🇫🇷" },
-  { code: "de", name: "Deutsch (DE)", flag: "🇩🇪" },
-  { code: "es", name: "Español (ES)", flag: "🇪🇸" },
 ];
 
 export function AppNavbar({ onSectionClick, activeSection }: AppNavbarProps) {
@@ -25,9 +23,10 @@ export function AppNavbar({ onSectionClick, activeSection }: AppNavbarProps) {
   const [currentLang, setCurrentLang] = useState("id");
 
   const navLinks = [
-    { label: "Tentang", href: "/tentang" },
-    { label: "Jelajah Budaya", href: "/jelajah-budaya" },
-    { label: "Ruang Belajar", href: "/ruang-belajar" },
+    { label: "Beranda", href: "/" },
+    { label: "Materi 6 Sfera", href: "/ruang-belajar" },
+    { label: "Peta Tematik & Spasial", href: "/jelajah-budaya" },
+    { label: "Profil & Mitra", href: "/tentang" },
     { label: "Kontak", href: "/kontak" },
   ];
 
@@ -35,16 +34,25 @@ export function AppNavbar({ onSectionClick, activeSection }: AppNavbarProps) {
     <>
       <header className="fixed top-0 left-0 right-0 z-50 w-full bg-white border-b border-[#EAE3D8] shadow-sm px-4 sm:px-6 lg:px-12 transition-[top] duration-200 before:content-[''] before:absolute before:bottom-full before:left-0 before:right-0 before:h-20 before:bg-white">
         <div className="w-full max-w-7xl mx-auto h-16 sm:h-20 flex items-center justify-between">
-          {/* Logo */}
+          {/* Brand Logo */}
           <Link
             href="/"
-            className="group inline-flex items-center gap-1.5 font-sans text-base sm:text-lg tracking-wide transition-opacity hover:opacity-90"
+            className="group inline-flex items-center gap-2 font-sans text-base sm:text-lg tracking-wide transition-opacity hover:opacity-90"
           >
-            <span className="font-normal text-[#5C4A3E]">Sanggar</span>
-            <span className="font-bold text-[#1F1713]">Sinau Budaya</span>
+            <div className="w-8 h-8 rounded-full bg-[#1F1713] text-white flex items-center justify-center font-bold text-xs shadow-sm">
+              GX
+            </div>
+            <div className="flex flex-col">
+              <span className="font-bold text-[#1F1713] text-sm sm:text-base leading-tight">
+                MMI Geografi <span className="font-normal text-[#5C4A3E]">Kelas X</span>
+              </span>
+              <span className="text-[10px] text-[#A89D93] font-medium leading-none">
+                {appConfig.targetSchool.name}
+              </span>
+            </div>
           </Link>
 
-          {/* Right Action & Nav */}
+          {/* Right Action & Navigation */}
           <div className="flex items-center gap-2 sm:gap-3 md:gap-4">
             {/* Desktop Navigation */}
             <nav className="hidden md:flex items-center gap-1 sm:gap-1.5 lg:gap-2">
@@ -56,7 +64,7 @@ export function AppNavbar({ onSectionClick, activeSection }: AppNavbarProps) {
                     href={item.href}
                     className={`px-4 sm:px-5 py-2 rounded-full font-sans text-xs sm:text-sm tracking-wide transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer whitespace-nowrap inline-flex items-center justify-center ${
                       isActive
-                        ? "bg-[#1F1713] text-white hover:bg-[#1F1713] hover:text-white"
+                        ? "bg-[#1F1713] text-white hover:bg-[#1F1713] hover:text-white font-semibold"
                         : "text-[#5C4A3E] font-medium hover:text-[#1F1713] hover:bg-[#FAF8F5]"
                     }`}
                   >
@@ -66,7 +74,7 @@ export function AppNavbar({ onSectionClick, activeSection }: AppNavbarProps) {
               })}
             </nav>
 
-            {/* Language Selector */}
+            {/* Language / Region Badge */}
             <div className="relative notranslate inline-block">
               <button
                 type="button"
@@ -85,16 +93,15 @@ export function AppNavbar({ onSectionClick, activeSection }: AppNavbarProps) {
                 />
               </button>
 
-              {/* Language Dropdown */}
               {langMenuOpen && (
                 <>
                   <div
                     className="fixed inset-0 z-40"
                     onClick={() => setLangMenuOpen(false)}
                   />
-                  <div className="absolute right-0 mt-2 w-48 py-2 bg-white rounded-2xl shadow-xl border border-[#EAE3D8] z-50 animate-in fade-in zoom-in-95 duration-150">
-                    <div className="px-3 py-1.5 text-[11px] font-semibold text-[#5C4A3E] border-b border-[#EAE3D8]/50 uppercase tracking-wider">
-                      Pilih Bahasa
+                  <div className="absolute right-0 mt-2 w-52 py-2 bg-white rounded-2xl shadow-xl border border-[#EAE3D8] z-50 animate-in fade-in zoom-in-95 duration-150">
+                    <div className="px-3.5 py-1.5 text-[11px] font-semibold text-[#5C4A3E] border-b border-[#EAE3D8]/50 uppercase tracking-wider">
+                      Bahasa Pengantar
                     </div>
                     {languages.map((lang) => (
                       <button
@@ -163,7 +170,6 @@ export function AppNavbar({ onSectionClick, activeSection }: AppNavbarProps) {
           </div>
         )}
       </header>
-      {/* Spacer to compensate fixed header */}
       <div className="h-16 sm:h-20" aria-hidden="true" />
     </>
   );

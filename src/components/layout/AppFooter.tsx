@@ -2,17 +2,16 @@
 
 import React from "react";
 import Link from "next/link";
+import { appConfig } from "@/data/appConfig";
 
 export function AppFooter() {
-  const regions = [
-    "Pulau Sumatera",
-    "Pulau Jawa",
-    "Pulau Kalimantan",
-    "Pulau Sulawesi",
-    "Pulau Bali",
-    "Kep. Nusa Tenggara",
-    "Kepulauan Maluku",
-    "Pulau Papua",
+  const sferas = [
+    { name: "1. Dinamika Litosfer", href: "/ruang-belajar" },
+    { name: "2. Dinamika Pedosfer", href: "/ruang-belajar" },
+    { name: "3. Dinamika Atmosfer", href: "/ruang-belajar" },
+    { name: "4. Dinamika Hidrosfer", href: "/ruang-belajar" },
+    { name: "5. Dinamika Biosfer", href: "/ruang-belajar" },
+    { name: "6. Dinamika Antroposfer", href: "/ruang-belajar" },
   ];
 
   return (
@@ -25,70 +24,65 @@ export function AppFooter() {
 
       <div className="w-full max-w-7xl mx-auto space-y-14 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8">
-          {/* Brand & Narrative */}
+          {/* Brand & Project Identity */}
           <div className="lg:col-span-2 space-y-4">
             <Link className="inline-block group" href="/">
               <div className="font-sans text-xl sm:text-2xl tracking-wide">
-                <span className="font-normal text-white/80">Sanggar </span>
-                <span className="font-bold text-white">Sinau Budaya</span>
+                <span className="font-normal text-white/80">MMI Geografi </span>
+                <span className="font-bold text-white">Kelas X SMA</span>
               </div>
             </Link>
             <p className="font-sans text-xs sm:text-sm text-[#C8BDB3] leading-relaxed max-w-sm">
-              Platform pusat pembelajaran &amp; eksplorasi kebudayaan Nusantara
-              terpadu. Menghubungkan generasi muda dengan akar tradisi, nilai
-              luhur, dan kearifan lokal dari Sabang sampai Merauke.
+              Multimedia Interaktif Berbasis Website bertema{" "}
+              <strong className="text-white">Dinamika Geosfer</strong> untuk peserta didik{" "}
+              <strong className="text-white">{appConfig.targetSchool.name}</strong>. Dikembangkan oleh tim{" "}
+              <strong className="text-white">{appConfig.institution}</strong>.
             </p>
-            <div className="pt-1">
-              <div className="relative notranslate inline-block">
-                <button
-                  type="button"
-                  className="group w-9 h-9 sm:w-10 sm:h-10 rounded-full border flex items-center justify-center transition-all duration-200 cursor-pointer shadow-sm select-none hover:scale-105 active:scale-95 bg-[#251D18] hover:bg-[#342922] border-[#EAE3D8]/20"
-                  aria-label="Pilih Bahasa"
-                  title="Pilih Bahasa"
-                >
-                  <img
-                    alt="Pilih Bahasa"
-                    width="20"
-                    height="20"
-                    className="w-5 h-5 object-contain transition-transform duration-200 invert opacity-80 group-hover:opacity-100"
-                    src="/language.svg"
-                  />
-                </button>
-              </div>
+            <div className="pt-2 text-[11px] text-[#A89D93] space-y-1">
+              <p className="font-semibold text-white/90">Tim Penyusun UNESA (2026):</p>
+              <p>{appConfig.teamMembers.map((m) => m.name).join(" • ")}</p>
             </div>
           </div>
 
-          {/* Persebaran Wilayah */}
+          {/* 6 Sfera */}
           <div className="space-y-4">
             <h4 className="font-sans text-sm font-bold tracking-wider uppercase text-white/95">
-              Persebaran Wilayah
+              6 Bab Geosfer
             </h4>
             <ul className="space-y-2.5 text-xs sm:text-sm text-[#C8BDB3]">
-              {regions.map((region) => (
-                <li key={region}>
+              {sferas.map((sfera) => (
+                <li key={sfera.name}>
                   <Link
-                    href={`/jelajah-budaya?region=${encodeURIComponent(region)}`}
+                    href={sfera.href}
                     className="hover:text-white transition-colors block py-0.5 text-left cursor-pointer active:scale-95"
                   >
-                    {region}
+                    {sfera.name}
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Fitur */}
+          {/* Fitur Utama */}
           <div className="space-y-4">
             <h4 className="font-sans text-sm font-bold tracking-wider uppercase text-white/95">
-              Fitur
+              Fitur Utama
             </h4>
             <ul className="space-y-2.5 text-xs sm:text-sm text-[#C8BDB3]">
               <li>
                 <Link
                   className="hover:text-white transition-colors block py-0.5"
+                  href="/ruang-belajar"
+                >
+                  Menu Materi (6 Sfera)
+                </Link>
+              </li>
+              <li>
+                <Link
+                  className="hover:text-white transition-colors block py-0.5"
                   href="/jelajah-budaya"
                 >
-                  Jelajah Budaya
+                  Peta Tematik &amp; Geospasial
                 </Link>
               </li>
               <li>
@@ -96,35 +90,46 @@ export function AppFooter() {
                   className="hover:text-white transition-colors block py-0.5"
                   href="/ruang-belajar"
                 >
-                  Ruang Belajar
+                  Kuis Evaluasi Kognitif C4
+                </Link>
+              </li>
+              <li>
+                <Link
+                  className="hover:text-white transition-colors block py-0.5"
+                  href="/tentang"
+                >
+                  Profil Mitra &amp; Pengembang
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Kontak */}
+          {/* Kontak & Sekolah */}
           <div className="space-y-4">
             <h4 className="font-sans text-sm font-bold tracking-wider uppercase text-white/95">
-              Kontak
+              Mitra &amp; Kontak
             </h4>
             <div className="space-y-3 text-xs sm:text-sm text-[#C8BDB3]">
-              <p className="leading-relaxed">DIwek gg3, Kec. DIwek, Kab. Jombang</p>
+              <p className="leading-relaxed">
+                <strong className="text-white block">{appConfig.targetSchool.name}</strong>
+                {appConfig.targetSchool.address}
+              </p>
               <p>
                 <span className="font-bold text-[#C8BDB3]">Email: </span>
                 <a
-                  href="mailto:rikoandri00@gmail.com"
+                  href={`mailto:${appConfig.contact.email}`}
                   className="text-[#C8BDB3] no-underline hover:text-white transition-colors inline-block"
                 >
-                  rikoandri00@gmail.com
+                  {appConfig.contact.email}
                 </a>
               </p>
               <div className="pt-1.5 flex items-center gap-3">
                 <a
-                  href="https://wa.me/6285608673357"
+                  href={`https://wa.me/62${appConfig.contact.phone.replace(/^0/, "").replace(/\s+/g, "")}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#C8BDB3] text-[#16110E] transition-transform duration-200 hover:scale-105 active:scale-95"
-                  aria-label="WhatsApp Sanggar Sinau Budaya"
+                  aria-label="WhatsApp Bantuan MMI Geografi"
                 >
                   <svg
                     viewBox="0 0 24 24"
@@ -142,7 +147,7 @@ export function AppFooter() {
 
         {/* Bottom Line */}
         <div className="border-t border-[#EAE3D8]/10 pt-8 text-center text-xs text-[#A89D93]">
-          <p>© Copyright Sanggar Sinau Budaya All Rights Reserved</p>
+          <p>© 2026 MMI Geografi Kelas X — SMA Negeri 1 Mejayan &amp; S-1 Teknologi Pendidikan UNESA. All Rights Reserved.</p>
         </div>
       </div>
     </footer>
