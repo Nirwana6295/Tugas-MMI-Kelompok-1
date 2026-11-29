@@ -145,10 +145,6 @@ export default function RuangBelajarPage() {
           <div className="w-full max-w-7xl mx-auto space-y-6">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
-                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#EAE3D8] text-xs font-semibold text-[#5C4A3E] mb-2">
-                  <Sparkles className="w-3.5 h-3.5 text-[#B84A28]" />
-                  Multimedia Interaktif Geografi Kelas X SMA
-                </span>
                 <h1 className="font-sans text-3xl sm:text-4xl lg:text-[42px] tracking-tight leading-tight text-[#1F1713]">
                   <span className="font-normal text-[#5C4A3E]">Ruang Belajar </span>
                   <span className="font-bold text-[#1F1713]">Dinamika Geosfer</span>
@@ -283,7 +279,7 @@ export default function RuangBelajarPage() {
               {/* Learning Objective Box */}
               <div className="p-4 rounded-2xl bg-white border border-[#EAE3D8] text-xs sm:text-sm text-[#5C4A3E] leading-relaxed">
                 <strong className="text-[#1F1713] block mb-1">
-                  🎯 Tujuan Pembelajaran Spesifik:
+                  Tujuan Pembelajaran Spesifik:
                 </strong>
                 {currentChapter.learningObjective}
               </div>
@@ -344,14 +340,16 @@ export default function RuangBelajarPage() {
                       {currentSub.media.map((med, mIdx) => (
                         <div
                           key={mIdx}
-                          className="rounded-2xl border border-[#EAE3D8] overflow-hidden bg-stone-900"
+                          className="rounded-2xl border border-[#EAE3D8] overflow-hidden bg-[#FAF8F5] shadow-sm"
                         >
-                          <img
-                            src={med.url}
-                            alt={med.caption}
-                            className="w-full h-auto max-h-[360px] object-contain mx-auto"
-                          />
-                          <div className="p-3 bg-[#FAF8F5] border-t border-[#EAE3D8] text-[11px] text-[#5C4A3E] space-y-0.5">
+                          <div className="w-full aspect-[16/9] max-h-[460px] bg-[#FAF8F5] flex items-center justify-center overflow-hidden">
+                            <img
+                              src={med.url}
+                              alt={med.caption}
+                              className="w-full h-full object-contain"
+                            />
+                          </div>
+                          <div className="p-3 bg-white border-t border-[#EAE3D8] text-[11px] text-[#5C4A3E] space-y-0.5">
                             <p className="font-semibold text-[#1F1713]">{med.caption}</p>
                             <p className="text-[#A89D93]">Sumber Lisensi: {med.licenseSource}</p>
                           </div>
@@ -488,7 +486,7 @@ export default function RuangBelajarPage() {
         {activeTab === "spatial" && (
           <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-10 space-y-6">
             <div className="p-4 rounded-2xl bg-[#FAF8F5] border border-[#EAE3D8] text-xs text-[#5C4A3E]">
-              💡 <strong>Integrasi Peta Spasial GIS:</strong> Eksplorasi 3 tingkatan geospasial (Level 1: Peta Lempeng Tektonik Global, Level 2: Meso DAS Bengawan Madiun, dan Level 3: Mikro SMAN 1 Mejayan).
+              <strong>Integrasi Peta Spasial GIS:</strong> Eksplorasi 3 tingkatan geospasial (Level 1: Peta Lempeng Tektonik Global, Level 2: Meso DAS Bengawan Madiun, dan Level 3: Mikro SMAN 1 Mejayan).
             </div>
             <div className="rounded-3xl border border-[#EAE3D8] overflow-hidden bg-slate-950 p-2 sm:p-4 shadow-lg">
               <SpatialExplorer />
@@ -536,9 +534,10 @@ export default function RuangBelajarPage() {
                       setQuizStarted(true);
                       setCurrentQuestionIndex(0);
                     }}
-                    className="px-8 py-3 rounded-full bg-[#1F1713] text-white text-xs sm:text-sm font-semibold hover:bg-[#B84A28] transition-all shadow-md cursor-pointer"
+                    className="inline-flex items-center gap-2 px-8 py-3 rounded-full bg-[#1F1713] text-white text-xs sm:text-sm font-semibold hover:bg-[#B84A28] transition-all shadow-md cursor-pointer"
                   >
-                    Mulai Kerjakan Kuis Sekarang →
+                    <span>Mulai Kerjakan Kuis Sekarang</span>
+                    <ArrowRight className="w-4 h-4" />
                   </button>
                 </div>
               </div>
@@ -561,11 +560,11 @@ export default function RuangBelajarPage() {
                     Stimulus Kontekstual ({chapterQuestions[currentQuestionIndex].stimulus_type.toUpperCase()}):
                   </span>
                   {chapterQuestions[currentQuestionIndex].stimulus_url && (
-                    <div className="rounded-xl overflow-hidden max-h-[280px] bg-stone-900 border border-[#EAE3D8]/50">
+                    <div className="rounded-xl overflow-hidden max-h-[300px] bg-[#FAF8F5] border border-[#EAE3D8] flex items-center justify-center">
                       <img
                         src={chapterQuestions[currentQuestionIndex].stimulus_url}
                         alt="Stimulus Soal C4"
-                        className="w-full h-auto max-h-[280px] object-contain mx-auto"
+                        className="w-full h-auto max-h-[300px] object-contain mx-auto"
                       />
                     </div>
                   )}
@@ -623,9 +622,10 @@ export default function RuangBelajarPage() {
                   {currentQuestionIndex > 0 ? (
                     <button
                       onClick={() => setCurrentQuestionIndex(currentQuestionIndex - 1)}
-                      className="px-4 py-2 rounded-full border border-[#EAE3D8] text-xs font-semibold text-[#5C4A3E] hover:bg-[#FAF8F5]"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#EAE3D8] text-xs font-semibold text-[#5C4A3E] hover:bg-[#FAF8F5]"
                     >
-                      ← Soal Sebelumnya
+                      <ArrowLeft className="w-3.5 h-3.5" />
+                      <span>Soal Sebelumnya</span>
                     </button>
                   ) : <div />}
 
@@ -633,13 +633,14 @@ export default function RuangBelajarPage() {
                     <button
                       onClick={() => setCurrentQuestionIndex(currentQuestionIndex + 1)}
                       disabled={!userAnswers[chapterQuestions[currentQuestionIndex].question_id]}
-                      className={`px-5 py-2 rounded-full text-xs font-semibold transition-all ${
+                      className={`inline-flex items-center gap-1.5 px-5 py-2 rounded-full text-xs font-semibold transition-all ${
                         userAnswers[chapterQuestions[currentQuestionIndex].question_id]
                           ? "bg-[#1F1713] text-white hover:bg-[#B84A28]"
                           : "bg-stone-200 text-stone-400 cursor-not-allowed"
                       }`}
                     >
-                      Soal Berikutnya →
+                      <span>Soal Berikutnya</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
                     </button>
                   ) : (
                     <button
@@ -730,7 +731,7 @@ export default function RuangBelajarPage() {
                         {/* Analytic Explanation */}
                         <div className="p-3.5 rounded-xl bg-[#FAF8F5] border border-[#EAE3D8] text-xs text-[#5C4A3E] leading-relaxed">
                           <strong className="text-[#1F1713] block mb-1">
-                            💡 Pembahasan Analitis:
+                            Pembahasan Analitis:
                           </strong>
                           {q.feedback_explanation}
                         </div>

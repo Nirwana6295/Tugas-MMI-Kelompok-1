@@ -60,9 +60,9 @@ export const geosferChapters: GeosferChapter[] = [
         media: [
           {
             type: "diagram",
-            url: "/assets/images/stimulus/stimulus_lempeng_dunia.png",
-            caption: "Diagram Irisan Melintang Struktur Perlapisan Bumi & Konveksi Mantel",
-            licenseSource: "Acuan Visual Pendidikan Geografi Kelas X Kemendikbudristek",
+            url: "/images/diagram-litosfer-lapisan-bumi.svg",
+            caption: "Diagram Irisan Melintang Struktur Interior Bumi (Kerak, Mantel, Inti) & Klasifikasi Batuan",
+            licenseSource: "Acuan Visual Pendidikan Geografi Kelas X Kemendikbudristek & USGS",
           },
         ],
       },
@@ -79,9 +79,9 @@ export const geosferChapters: GeosferChapter[] = [
         ],
         media: [
           {
-            type: "image",
-            url: "/assets/images/stimulus/stimulus_sesar_graben.png",
-            caption: "Morfologi Patahan Horst dan Graben Akibat Tegangan Tektonik Diferensial",
+            type: "diagram",
+            url: "/images/diagram-litosfer-tenaga-endogen-eksogen.svg",
+            caption: "Morfologi Patahan Horst dan Graben Akibat Tegangan Tektonik Diferensial & Vulkanisme",
             licenseSource: "Pusat Survei Geologi & Atlas Geomorfologi Indonesia",
           },
         ],
@@ -100,8 +100,8 @@ export const geosferChapters: GeosferChapter[] = [
         media: [
           {
             type: "map",
-            url: "/assets/images/stimulus/stimulus_zonasi_vulkanik.png",
-            caption: "Peta Zonasi Kawasan Rawan Bencana (KRB) Vulkanik & Sesar Aktif Pulau Jawa",
+            url: "/images/peta-mitigasi-ring-of-fire.svg",
+            caption: "Peta Zonasi Kawasan Rawan Bencana (KRB) Vulkanik & Jalur Ring of Fire Indonesia",
             licenseSource: "Badan Geologi PVMBG & BNPB Indonesia",
           },
         ],
@@ -157,9 +157,9 @@ export const geosferChapters: GeosferChapter[] = [
         media: [
           {
             type: "diagram",
-            url: "/images/feature-ruang-belajar-geosfer.jpg",
-            caption: "Diagram Profil Penampang Vertikal Horizon Tanah Tropika Basah",
-            licenseSource: "Buku Pedoman Klasifikasi Tanah Nasional",
+            url: "/images/diagram-pedosfer-horizon-tanah.svg",
+            caption: "Diagram Profil Penampang Vertikal Horizon Tanah Tropika Basah (O-A-E-B-C-R)",
+            licenseSource: "Buku Pedoman Klasifikasi Tanah Nasional & IPB",
           },
         ],
       },
@@ -216,7 +216,7 @@ export const geosferChapters: GeosferChapter[] = [
         media: [
           {
             type: "diagram",
-            url: "/images/about-geosfer-mmi.jpg",
+            url: "/images/diagram-atmosfer-vertikal.svg",
             caption: "Diagram Struktur Vertikal Suhu dan Ketinggian 5 Lapisan Atmosfer Bumi",
             licenseSource: "Badan Meteorologi, Klimatologi, dan Geofisika (BMKG)",
           },
@@ -283,9 +283,9 @@ export const geosferChapters: GeosferChapter[] = [
         title: "Tahapan Lengkap Siklus Hidrologi Bumi",
         summary: "Evaporasi, transpirasi, kondensasi, presipitasi, infiltrasi, perkolasi, dan limpasan permukaan.",
         paragraphs: [
-          "Siklus Pendek: Evaporasi air laut → kondensasi menjadi awan di atas laut → presipitasi hujan langsung kembali ke laut.",
-          "Siklus Sedang: Evaporasi & transpirasi vegetasi darat → awan terbawa angin ke daratan (adveksi) → hujan di darat → infiltrasi dan limpasan sungai kembali ke laut.",
-          "Siklus Panjang: Uap air mengalami sublimasi menjadi kristal es/salju di pegunungan tinggi → pembentukan gletser → mencair perlahan mengalir ke sungai dan laut.",
+          "Siklus Pendek: Evaporasi air laut kemudian kondensasi menjadi awan di atas laut dan presipitasi hujan langsung kembali ke laut.",
+          "Siklus Sedang: Evaporasi dan transpirasi vegetasi darat membawa awan ke daratan (adveksi), memicu hujan di darat serta infiltrasi dan limpasan sungai kembali ke laut.",
+          "Siklus Panjang: Uap air mengalami sublimasi menjadi kristal es di pegunungan tinggi, membentuk gletser yang mencair perlahan mengalir ke sungai dan laut.",
         ],
         media: [
           {
@@ -309,7 +309,7 @@ export const geosferChapters: GeosferChapter[] = [
         media: [
           {
             type: "map",
-            url: "/assets/images/stimulus/stimulus_das_madiun.png",
+            url: "/images/stats-geosfer-bg.jpg",
             caption: "Peta Zonasi Tata Guna Lahan dan Sub-DAS Bengawan Madiun",
             licenseSource: "Balai Besar Wilayah Sungai (BBWS) Bengawan Solo",
           },
@@ -346,8 +346,8 @@ export const geosferChapters: GeosferChapter[] = [
     themeColor: "#10B981",
     learningObjective:
       "Menganalisis faktor edafik, klimatik, geomorfologis, dan biotik persebaran makhluk hidup serta memetakan zona fauna Asiatis, Peralihan, dan Australis.",
-    mainVideoUrl: "https://www.youtube.com/embed/ZI3z9okAnrU",
-    youtubeId: "ZI3z9okAnrU",
+    mainVideoUrl: "https://www.youtube.com/embed/Jb55BC-g1Pw",
+    youtubeId: "Jb55BC-g1Pw",
     audioNarrationUrl: "https://cdn.pixabay.com/download/audio/2022/03/15/audio_c970420793.mp3",
     audioDescription: "Audio Suara Satwa & Ekosistem Hutan Hujan Tropis Nusantara",
     subMaterials: [
@@ -365,7 +365,7 @@ export const geosferChapters: GeosferChapter[] = [
         media: [
           {
             type: "diagram",
-            url: "/images/feature-ruang-belajar-geosfer.jpg",
+            url: "/images/diagram-biosfer-zona-junghuhn.svg",
             caption: "Diagram Hubungan Zona Ketinggian Fisiografis Junghuhn Terhadap Jenis Vegetasi",
             licenseSource: "Laboratorium Biogeografi Fakultas Geografi UGM",
           },
@@ -439,7 +439,7 @@ export const geosferChapters: GeosferChapter[] = [
         media: [
           {
             type: "diagram",
-            url: "/images/cheerful-customer-service-team.webp",
+            url: "/images/about-geosfer-mmi.jpg",
             caption: "Bagan Tiga Tipe Utama Piramida Penduduk Berdasarkan Karakteristik Demografis",
             licenseSource: "Badan Pusat Statistik (BPS) Indonesia",
           },
@@ -458,7 +458,7 @@ export const geosferChapters: GeosferChapter[] = [
         media: [
           {
             type: "map",
-            url: "/assets/images/stimulus/stimulus_satelit_tekstur.png",
+            url: "/images/feature-peta-tematik.jpg",
             caption: "Citra Penginderaan Jauh Pola Perubahan Tutupan Lahan Koridor Desa-Kota",
             licenseSource: "Badan Informasi Geospasial (BIG)",
           },

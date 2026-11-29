@@ -151,7 +151,7 @@ Kabupaten Madiun memiliki kerentanan geologis terhadap gempa bumi pesisir selata
     description: "Garis Wallace-Weber, persebaran satwa endemik, dan konservasi bioma.",
     sphereName: "Dinamika Biosfer",
     themeColor: "#10B981",
-    videoUrl: "https://www.youtube.com/embed/ZI3z9okAnrU",
+    videoUrl: "https://www.youtube.com/embed/Jb55BC-g1Pw",
     subMaterials: [],
   },
   {

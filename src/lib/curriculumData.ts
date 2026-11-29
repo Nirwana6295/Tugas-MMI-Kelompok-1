@@ -319,7 +319,7 @@ Daerah Aliran Sungai (DAS) adalah kesatuan wilayah daratan yang menampung dan me
     order: 5,
     sphereName: "Dinamika Biosfer",
     themeColor: "#10B981",
-    videoUrl: "https://www.youtube.com/embed/ZI3z9okAnrU",
+    videoUrl: "https://www.youtube.com/embed/Jb55BC-g1Pw",
     subMaterials: [
       {
         id: "sub-5-1",
@@ -341,7 +341,7 @@ Persebaran makhluk hidup di muka bumi dipengaruhi oleh 4 faktor utama:
 - *Gurun:* Curah hujan <250 mm/tahun, amplitudo suhu harian ekstrem, vegetasi xerofit (kaktus).
 - *Taiga & Tundra:* Bioma iklim dingin bervegetasi konifer dan lumut.`,
         diagramUrl: "/assets/images/diagrams/biosfer-bioma.png",
-        videoUrl: "https://www.youtube.com/embed/ZI3z9okAnrU",
+        videoUrl: "https://www.youtube.com/embed/Jb55BC-g1Pw",
         latitude: -7.5476,
         longitude: 111.6536,
         zoomLevel: 6,
@@ -358,7 +358,7 @@ Indonesia memiliki kekayaan fauna yang terbagi ke dalam tiga zona biogeografi:
 - **Fauna Peralihan / Wallacea (Bagian Tengah):** Meliputi Sulawesi, Maluku, dan Nusa Tenggara. Terletak di antara Garis Wallace dan Garis Weber. Karakteristik: satwa endemik purba yang tidak dijumpai di Asia maupun Australia (Komodo, Anoa, Babirusa, Burung Maleo).
 - **Fauna Australis / Sahul (Bagian Timur):** Meliputi Papua dan pulau-pulau sekitarnya. Karakteristik: mamalia berkantong (Kangguru pohon, Kuskus), burung berbulu indah (Cenderawasih, Kasuari), sedikit jenis kera.`,
         diagramUrl: "/assets/images/diagrams/biosfer-wallace.png",
-        videoUrl: "https://www.youtube.com/embed/ZI3z9okAnrU",
+        videoUrl: "https://www.youtube.com/embed/Jb55BC-g1Pw",
         latitude: -2.5,
         longitude: 118.0,
         zoomLevel: 5,
@@ -377,7 +377,7 @@ Upaya pelestarian keanekaragaman hayati dilakukan melalui:
   - *Suaka Margasatwa:* Kawasan perlindungan khusus kelangsungan hidup satwa langka.
 - **Konservasi Ex-Situ:** Pelestarian di luar habitat aslinya karena habitat aslinya telah rusak parah (contoh: Kebun Raya Bogor, Taman Safari, kebun binatang, bank plasma nutfah).`,
         diagramUrl: "/assets/images/diagrams/biosfer-konservasi.png",
-        videoUrl: "https://www.youtube.com/embed/ZI3z9okAnrU",
+        videoUrl: "https://www.youtube.com/embed/Jb55BC-g1Pw",
         latitude: -7.8,
         longitude: 112.5,
         zoomLevel: 9,
