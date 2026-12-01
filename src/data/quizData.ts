@@ -25,7 +25,7 @@ export const c4QuizBank: QuizQuestion[] = [
     order: 1,
     cognitive_level: "C4",
     stimulus_type: "diagram",
-    stimulus_url: "/images/quiz-lit-struktur-bumi.jpg",
+    stimulus_url: "/images/quiz-lit-subduksi.svg",
     stimulus_text:
       "Berdasarkan modul struktur bumi, kerak samudra tersusun atas batuan basaltis (SiMa) dengan massa jenis ±3,0 g/cm³ dan tebal 5–10 km, sedangkan kerak benua tersusun atas batuan granitis (SiAl) dengan massa jenis ±2,7 g/cm³ dan tebal 30–70 km.",
     question_text:
