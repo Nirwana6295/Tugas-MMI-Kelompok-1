@@ -20,9 +20,11 @@ import {
   Library,
   LogOut,
   User,
+  FileText,
 } from "lucide-react";
 import { geosferChapters } from "@/data/geosferData";
 import { c4QuizBank } from "@/data/quizData";
+import { subchapterArticles } from "@/data/subchapterArticles";
 import { useLanguage } from "@/context/LanguageContext";
 
 interface StudentUser {
@@ -41,6 +43,7 @@ interface QuizAttemptRecord {
 
 export default function RuangBelajarPage() {
   const { t } = useLanguage();
+  const [showArticlePanel, setShowArticlePanel] = useState(false);
   const [activeTab, setActiveTab] = useState<"materi" | "kuis">("materi");
   const [selectedChapterIndex, setSelectedChapterIndex] = useState(0);
   const [selectedSubIndex, setSelectedSubIndex] = useState(0);
@@ -859,6 +862,70 @@ export default function RuangBelajarPage() {
                   <p className="text-[11px] text-black/75 leading-relaxed">
                     ID Acuan: <code className="bg-[#EAEDED] px-1.5 py-0.5 rounded font-mono text-black">{currentChapter.youtubeId}</code>. Video diputar langsung di dalam aplikasi untuk memvisualisasikan fenomena geosfer bab {currentChapter.sphereName}.
                   </p>
+
+                  {/* Artikel Kontekstual Sub-Bab (Dapat Dibuka Sesuai Sub-Bab Aktif) */}
+                  {(() => {
+                    const articles = subchapterArticles[currentChapter.id] || [];
+                    const activeArticle = articles[selectedSubIndex] || articles[0];
+                    if (!activeArticle) return null;
+                    return (
+                      <div className="pt-2 border-t border-[#7FB3D5]/30">
+                        <button
+                          type="button"
+                          onClick={() => setShowArticlePanel((prev) => !prev)}
+                          className="w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-[#F4F9FC] hover:bg-[#EBF5FB] border border-[#7FB3D5]/50 text-left transition-colors"
+                        >
+                          <div className="flex items-center gap-2 min-w-0">
+                            <FileText className="w-4 h-4 text-[#005A8D] shrink-0" />
+                            <div className="min-w-0">
+                              <p className="text-[10px] font-bold uppercase tracking-wider text-[#005A8D]">
+                                {t(`Artikel Sub-Bab ${selectedSubIndex + 1}`, `Sub-Chapter ${selectedSubIndex + 1} Article`)}
+                              </p>
+                              <p className="text-xs font-semibold text-black truncate">
+                                {t(activeArticle.title, activeArticle.titleEn)}
+                              </p>
+                            </div>
+                          </div>
+                          <span className="text-[11px] font-bold text-[#005A8D] shrink-0">
+                            {showArticlePanel ? t("Tutup", "Close") : t("Buka Artikel", "Open Article")}
+                          </span>
+                        </button>
+
+                        {showArticlePanel && (
+                          <div className="mt-2.5 rounded-2xl bg-[#001F3F] text-white p-4 space-y-2.5 shadow-md animate-in fade-in duration-200">
+                            <div className="flex items-start justify-between gap-2">
+                              <h4 className="text-sm font-bold leading-snug">
+                                {t(activeArticle.title, activeArticle.titleEn)}
+                              </h4>
+                              <button
+                                type="button"
+                                onClick={() => setShowArticlePanel(false)}
+                                className="text-white/70 hover:text-white p-0.5"
+                                aria-label="Tutup artikel"
+                              >
+                                <X className="w-4 h-4" />
+                              </button>
+                            </div>
+                            <p className="text-xs text-white/85 leading-relaxed">
+                              {t(activeArticle.summary, activeArticle.summaryEn)}
+                            </p>
+                            <div className="flex items-center justify-between pt-1 border-t border-white/15 text-[11px]">
+                              <span className="text-[#7FB3D5] font-medium">{activeArticle.source}</span>
+                              <a
+                                href={activeArticle.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1 font-semibold text-white hover:text-[#7FB3D5] transition-colors"
+                              >
+                                {t("Sumber Resmi", "Official Source")}
+                                <ExternalLink className="w-3 h-3" />
+                              </a>
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })()}
                 </div>
 
                 {/* Referensi, Artikel & Daftar Pustaka Card (Scrollable agar ringkas & sejajar) */}

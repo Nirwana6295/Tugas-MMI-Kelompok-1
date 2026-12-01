@@ -151,7 +151,7 @@ export const c4QuizBank: QuizQuestion[] = [
     order: 7,
     cognitive_level: "C4",
     stimulus_type: "diagram",
-    stimulus_url: "/images/diagram-litosfer-tenaga-endogen-eksogen.svg",
+    stimulus_url: "/images/quiz/geo-lit-c4-07.svg",
     stimulus_text:
       "Fenomena pascavulkanik di Indonesia antara lain berupa kemunculan sumber air panas dan geiser (seperti Geiser Cisolok di Sukabumi) serta solfatar dan fumarol di kawasan pegunungan api.",
     question_text:
@@ -172,7 +172,7 @@ export const c4QuizBank: QuizQuestion[] = [
     order: 8,
     cognitive_level: "C4",
     stimulus_type: "diagram",
-    stimulus_url: "/images/diagram-litosfer-tenaga-endogen-eksogen.svg",
+    stimulus_url: "/images/quiz/geo-lit-c4-08.svg",
     stimulus_text:
       "Di pesisir selatan DIY terdapat fenomena Gumuk Pasir Parangtritis (tipe barchan) yang merupakan satu-satunya gumuk pasir aktif di Asia Tenggara dengan iklim tropis basah.",
     question_text:
@@ -193,7 +193,7 @@ export const c4QuizBank: QuizQuestion[] = [
     order: 9,
     cognitive_level: "C4",
     stimulus_type: "diagram",
-    stimulus_url: "/images/diagram-litosfer-lapisan-bumi.svg",
+    stimulus_url: "/images/quiz/geo-lit-c4-09.svg",
     stimulus_text:
       "Dalam siklus batuan litosfer, batuan beku yang tersingkap di permukaan bumi mengalami pelapukan dan erosi menjadi sedimen, lalu mengalami kompaksi dan sementasi menjadi batuan sedimen, serta dapat berubah menjadi batuan metamorf akibat tekanan dan suhu tinggi.",
     question_text:
@@ -214,7 +214,7 @@ export const c4QuizBank: QuizQuestion[] = [
     order: 10,
     cognitive_level: "C4",
     stimulus_type: "diagram",
-    stimulus_url: "/images/diagram-episentrum-tsunami.svg",
+    stimulus_url: "/images/quiz/geo-lit-c4-10.svg",
     stimulus_text:
       "Sistem Peringatan Dini Tsunami Indonesia (InaTEWS) BMKG memantau sensor seismograf darat dan buoy laut untuk menentukan parameter gempa (lokasi, kedalaman, magnitudo) dalam waktu kurang dari 5 menit.",
     question_text:
@@ -258,7 +258,7 @@ export const c4QuizBank: QuizQuestion[] = [
     order: 2,
     cognitive_level: "C4",
     stimulus_type: "case_study",
-    stimulus_url: "/images/diagram-pedosfer-horizon-tanah.svg",
+    stimulus_url: "/images/quiz/geo-ped-c4-02.svg",
     stimulus_text:
       "Dalam Buku Siswa IPS Kelas X, wilayah sekitar Gunung Merapi, Kelud, dan Bromo di Pulau Jawa memiliki kepadatan penduduk agraris yang sangat tinggi karena jenis tanah vulkanik (Andosol/Regosol) yang terbentuk dari pelapukan abu vulkanik.",
     question_text:
@@ -279,7 +279,7 @@ export const c4QuizBank: QuizQuestion[] = [
     order: 3,
     cognitive_level: "C4",
     stimulus_type: "case_study",
-    stimulus_url: "/images/diagram-pedosfer-horizon-tanah.svg",
+    stimulus_url: "/images/quiz/geo-ped-c4-03.svg",
     stimulus_text:
       "Dataran rendah Madiun dan pantai utara Jawa didominasi oleh tanah aluvial yang terbentuk dari endapan lumpur sungai, sedangkan kawasan pesisir timur Sumatra dan Kalimantan Barat banyak memiliki tanah gambut (Organosol).",
     question_text:
@@ -300,7 +300,7 @@ export const c4QuizBank: QuizQuestion[] = [
     order: 4,
     cognitive_level: "C4",
     stimulus_type: "diagram",
-    stimulus_url: "/images/diagram-pedosfer-horizon-tanah.svg",
+    stimulus_url: "/images/quiz/geo-ped-c4-04.svg",
     stimulus_text:
       "Lima faktor pembentuk tanah menurut Jenny (1941) meliputi: bahan induk (parent material), iklim (climate), organisme (organisms), topografi/relief (relief), dan waktu (time).",
     question_text:
@@ -321,7 +321,7 @@ export const c4QuizBank: QuizQuestion[] = [
     order: 5,
     cognitive_level: "C4",
     stimulus_type: "case_study",
-    stimulus_url: "/images/diagram-pedosfer-horizon-tanah.svg",
+    stimulus_url: "/images/quiz/geo-ped-c4-05.svg",
     stimulus_text:
       "Di kawasan Pegunungan Sewu (Gunungkidul, DIY) berkembang tanah kapur (Mediteran/Terra Rossa) di atas batuan gamping berpori yang mudah meloloskan air hujan ke sungai bawah tanah.",
     question_text:
@@ -342,7 +342,7 @@ export const c4QuizBank: QuizQuestion[] = [
     order: 6,
     cognitive_level: "C4",
     stimulus_type: "diagram",
-    stimulus_url: "/images/diagram-pedosfer-horizon-tanah.svg",
+    stimulus_url: "/images/quiz/geo-ped-c4-06.svg",
     stimulus_text:
       "Tekstur tanah ditentukan oleh perbandingan fraksi pasir (sand), debu (silt), dan lempung (clay). Tanah lempung memiliki pori-pori mikro yang sangat rapat, sedangkan tanah pasir memiliki pori-pori makro yang besar.",
     question_text:
@@ -363,7 +363,7 @@ export const c4QuizBank: QuizQuestion[] = [
     order: 7,
     cognitive_level: "C4",
     stimulus_type: "case_study",
-    stimulus_url: "/images/diagram-pedosfer-horizon-tanah.svg",
+    stimulus_url: "/images/quiz/geo-ped-c4-07.svg",
     stimulus_text:
       "Petani di lereng perbukitan Jawa Timur menerapkan metode konservasi tanah mekanik berupa terasering (sengkedan) dan saluran pembuangan air (SPA) serta metode vegetatif berupa penanaman rumput vetiver di bibir teras.",
     question_text:
@@ -384,7 +384,7 @@ export const c4QuizBank: QuizQuestion[] = [
     order: 8,
     cognitive_level: "C4",
     stimulus_type: "case_study",
-    stimulus_url: "/images/diagram-pedosfer-horizon-tanah.svg",
+    stimulus_url: "/images/quiz/geo-ped-c4-08.svg",
     stimulus_text:
       "Penggunaan pupuk kimia sintetis dan pestisida secara berlebihan dalam jangka panjang pada lahan sawah intensif menyebabkan tanah mengeras (bantat) dan populasi cacing tanah menurun drastis.",
     question_text:
@@ -405,7 +405,7 @@ export const c4QuizBank: QuizQuestion[] = [
     order: 9,
     cognitive_level: "C4",
     stimulus_type: "diagram",
-    stimulus_url: "/images/diagram-pedosfer-horizon-tanah.svg",
+    stimulus_url: "/images/quiz/geo-ped-c4-09.svg",
     stimulus_text:
       "Di daerah tropis basah dengan curah hujan >2.500 mm/tahun, proses pencucian basa-basa (leaching) berlangsung sangat intensif sehingga menyisakan oksida besi dan aluminium di lapisan atas.",
     question_text:
@@ -426,7 +426,7 @@ export const c4QuizBank: QuizQuestion[] = [
     order: 10,
     cognitive_level: "C4",
     stimulus_type: "case_study",
-    stimulus_url: "/images/diagram-pedosfer-horizon-tanah.svg",
+    stimulus_url: "/images/quiz/geo-ped-c4-10.svg",
     stimulus_text:
       "Lahan gambut yang dikeringkan secara berlebihan melalui pembuatan kanal-kanal drainase di Sumatra dan Kalimantan sering mengalami fenomena 'kering tak balik' (irreversible drying) dan sangat rawan terbakar pada musim kemarau.",
     question_text:
@@ -512,7 +512,7 @@ export const c4QuizBank: QuizQuestion[] = [
     order: 4,
     cognitive_level: "C4",
     stimulus_type: "case_study",
-    stimulus_url: "/images/diagram-atmosfer-vertikal.svg",
+    stimulus_url: "/images/quiz/geo-atm-c4-04.svg",
     stimulus_text:
       "Studi Kasus Buku Siswa IPS Kelas X: Pembangkit Listrik Tenaga Hibrid (PLTH) di Pantai Pandansimo, Kabupaten Bantul, DIY memanfaatkan energi angin laut-darat dan radiasi matahari untuk menggerakkan turbin angin serta panel surya bagi nelayan.",
     question_text:
@@ -533,7 +533,7 @@ export const c4QuizBank: QuizQuestion[] = [
     order: 5,
     cognitive_level: "C4",
     stimulus_type: "diagram",
-    stimulus_url: "/images/diagram-atmosfer-vertikal.svg",
+    stimulus_url: "/images/quiz/geo-atm-c4-05.svg",
     stimulus_text:
       "Pesawat komersial jarak jauh umumnya terbang pada ketinggian jelajah sekitar 10–12 km (batas atas Troposfer / Tropopause hingga bagian bawah Stratosfer).",
     question_text:
@@ -554,7 +554,7 @@ export const c4QuizBank: QuizQuestion[] = [
     order: 6,
     cognitive_level: "C4",
     stimulus_type: "case_study",
-    stimulus_url: "/images/diagram-angin-muson.svg",
+    stimulus_url: "/images/quiz/geo-atm-c4-06.svg",
     stimulus_text:
       "Fenomena El Niño terjadi ketika suhu muka laut di Samudra Pasifik bagian tengah dan timur menghangat di atas normal, sehingga melemahkan angin pasat timur dan menggeser pusat pembentukan awan hujan ke arah Pasifik tengah.",
     question_text:
@@ -575,7 +575,7 @@ export const c4QuizBank: QuizQuestion[] = [
     order: 7,
     cognitive_level: "C4",
     stimulus_type: "diagram",
-    stimulus_url: "/images/diagram-atmosfer-vertikal.svg",
+    stimulus_url: "/images/quiz/geo-atm-c4-07.svg",
     stimulus_text:
       "Hujan orografis terjadi ketika massa udara lembap dari laut dipaksa naik menaiki lereng pegunungan tinggi, mengalami pendinginan adiabatik, berkondensasi, dan menurunkan hujan di lereng depan (windward).",
     question_text:
@@ -596,7 +596,7 @@ export const c4QuizBank: QuizQuestion[] = [
     order: 8,
     cognitive_level: "C4",
     stimulus_type: "diagram",
-    stimulus_url: "/images/diagram-atmosfer-vertikal.svg",
+    stimulus_url: "/images/quiz/geo-atm-c4-08.svg",
     stimulus_text:
       "Efek rumah kaca alami menjaga suhu rata-rata Bumi tetap hangat (±15°C). Namun, peningkatan gas rumah kaca antropogenik (CO₂, CH₄, N₂O) memerangkap lebih banyak radiasi inframerah yang dipantulkan permukaan bumi.",
     question_text:
@@ -617,7 +617,7 @@ export const c4QuizBank: QuizQuestion[] = [
     order: 9,
     cognitive_level: "C4",
     stimulus_type: "case_study",
-    stimulus_url: "/images/diagram-atmosfer-vertikal.svg",
+    stimulus_url: "/images/quiz/geo-atm-c4-09.svg",
     stimulus_text:
       "Di kawasan perkotaan padat seperti Jakarta dan Surabaya, suhu udara malam hari sering kali tercatat 2–4°C lebih tinggi dibandingkan wilayah perdesaan di sekitarnya (fenomena Urban Heat Island / Pulau Bahang Perkotaan).",
     question_text:
@@ -638,7 +638,7 @@ export const c4QuizBank: QuizQuestion[] = [
     order: 10,
     cognitive_level: "C4",
     stimulus_type: "diagram",
-    stimulus_url: "/images/diagram-atmosfer-vertikal.svg",
+    stimulus_url: "/images/quiz/geo-atm-c4-10.svg",
     stimulus_text:
       "Lapisan Termosfer/Ionosfer (85–500 km) mengandung partikel-partikel bermuatan listrik (ion) hasil ionisasi radiasi matahari dan tempat terjadinya fenomena aurora di wilayah kutub.",
     question_text:
@@ -724,7 +724,7 @@ export const c4QuizBank: QuizQuestion[] = [
     order: 4,
     cognitive_level: "C4",
     stimulus_type: "case_study",
-    stimulus_url: "/images/diagram-hidrosfer-siklus-das.svg",
+    stimulus_url: "/images/quiz/geo-hid-c4-04.svg",
     stimulus_text:
       "Studi Kasus: Rawa Pening di Kabupaten Semarang mengalami pendangkalan cepat akibat pertumbuhan gulma eceng gondok yang tidak terkendali dan sedimentasi dari sungai-sungai kecil di sekitarnya.",
     question_text:
@@ -766,7 +766,7 @@ export const c4QuizBank: QuizQuestion[] = [
     order: 6,
     cognitive_level: "C4",
     stimulus_type: "case_study",
-    stimulus_url: "/images/diagram-hidrosfer-siklus-das.svg",
+    stimulus_url: "/images/quiz/geo-hid-c4-06.svg",
     stimulus_text:
       "Di wilayah pesisir utara Jakarta, pengambilan air tanah dalam secara berlebihan oleh gedung dan industri menyebabkan penurunan muka tanah (land subsidence) dan intrusi air laut ke dalam akuifer air tawar.",
     question_text:
@@ -787,7 +787,7 @@ export const c4QuizBank: QuizQuestion[] = [
     order: 7,
     cognitive_level: "C4",
     stimulus_type: "map",
-    stimulus_url: "/images/peta-ruang-laut-indonesia.svg",
+    stimulus_url: "/images/quiz/geo-hid-c4-07.svg",
     stimulus_text:
       "Wilayah perairan Indonesia Timur (seperti Laut Banda dan Laut Maluku) memiliki kedalaman laut mencapai lebih dari 5.000 meter dengan relief dasar laut berupa palung dan cekungan, berbeda dengan Laut Jawa di Paparan Sunda yang dangkal (±40–80 m).",
     question_text:
@@ -808,7 +808,7 @@ export const c4QuizBank: QuizQuestion[] = [
     order: 8,
     cognitive_level: "C4",
     stimulus_type: "case_study",
-    stimulus_url: "/images/diagram-hidrosfer-siklus-das.svg",
+    stimulus_url: "/images/quiz/geo-hid-c4-08.svg",
     stimulus_text:
       "Di daerah perkotaan yang padat, pembuatan lubang resapan biopori dan sumur resapan diwajibkan pada setiap bangunan baru untuk mengurangi genangan saat hujan deras.",
     question_text:
@@ -829,7 +829,7 @@ export const c4QuizBank: QuizQuestion[] = [
     order: 9,
     cognitive_level: "C4",
     stimulus_type: "map",
-    stimulus_url: "/images/peta-ruang-laut-indonesia.svg",
+    stimulus_url: "/images/quiz/geo-hid-c4-09.svg",
     stimulus_text:
       "Arus Lintas Indonesia (ARLINDO / Indonesian Throughflow) mengalirkan massa air hangat dari Samudra Pasifik menuju Samudra Hindia melalui selat-selat dalam di Indonesia seperti Selat Makassar.",
     question_text:
@@ -850,7 +850,7 @@ export const c4QuizBank: QuizQuestion[] = [
     order: 10,
     cognitive_level: "C4",
     stimulus_type: "diagram",
-    stimulus_url: "/images/diagram-hidrosfer-siklus-das.svg",
+    stimulus_url: "/images/quiz/geo-hid-c4-10.svg",
     stimulus_text:
       "Di bagian hilir sungai besar seperti Sungai Bengawan Solo atau Sungai Musi sering dijumpai danau tapal kuda (oxbow lake) di sekitar dataran banjir.",
     question_text:
@@ -915,7 +915,7 @@ export const c4QuizBank: QuizQuestion[] = [
     order: 3,
     cognitive_level: "C4",
     stimulus_type: "case_study",
-    stimulus_url: "/images/diagram-biosfer-zona-junghuhn.svg",
+    stimulus_url: "/images/quiz/geo-bio-c4-03.svg",
     stimulus_text:
       "Studi Kasus Buku Siswa IPS Kelas X: Kelompok masyarakat di Desa Lalombi, Kabupaten Donggala, Sulawesi Tengah melakukan rehabilitasi dan pelestarian ekosistem hutan mangrove di pesisir desa mereka.",
     question_text:
@@ -936,7 +936,7 @@ export const c4QuizBank: QuizQuestion[] = [
     order: 4,
     cognitive_level: "C4",
     stimulus_type: "map",
-    stimulus_url: "/images/peta-wallace-weber-nusantara.svg",
+    stimulus_url: "/images/quiz/geo-bio-c4-04.svg",
     stimulus_text:
       "Di wilayah Indonesia bagian barat (Sumatra, Kalimantan, Jawa) terdapat mamalia besar seperti gajah, harimau, badak, dan orangutan, sedangkan di Papua ditemukan kanguru pohon, kasuari, dan cenderawasih.",
     question_text:
@@ -957,7 +957,7 @@ export const c4QuizBank: QuizQuestion[] = [
     order: 5,
     cognitive_level: "C4",
     stimulus_type: "diagram",
-    stimulus_url: "/images/diagram-biosfer-zona-junghuhn.svg",
+    stimulus_url: "/images/quiz/geo-bio-c4-05.svg",
     stimulus_text:
       "Persebaran bioma di Indonesia bervariasi dari barat ke timur: Hutan Hujan Tropis di Sumatra dan Kalimantan, Hutan Musim di Jawa Tengah–Timur, hingga Sabana Tropis di Nusa Tenggara Timur.",
     question_text:
@@ -978,7 +978,7 @@ export const c4QuizBank: QuizQuestion[] = [
     order: 6,
     cognitive_level: "C4",
     stimulus_type: "case_study",
-    stimulus_url: "/images/peta-wallace-weber-nusantara.svg",
+    stimulus_url: "/images/quiz/geo-bio-c4-06.svg",
     stimulus_text:
       "Pembukaan hutan hujan tropis secara besar-besaran untuk perkebunan monokultur di Sumatra dan Kalimantan menyebabkan fragmentasi habitat satwa liar seperti Orangutan dan Harimau Sumatra.",
     question_text:
@@ -999,7 +999,7 @@ export const c4QuizBank: QuizQuestion[] = [
     order: 7,
     cognitive_level: "C4",
     stimulus_type: "diagram",
-    stimulus_url: "/images/diagram-biosfer-zona-junghuhn.svg",
+    stimulus_url: "/images/quiz/geo-bio-c4-07.svg",
     stimulus_text:
       "Konservasi keanekaragaman hayati di Indonesia dilakukan secara in-situ (di dalam habitat aslinya, seperti Taman Nasional Ujung Kulon dan Taman Nasional Komodo) dan ex-situ (di luar habitat asli, seperti Kebun Raya Bogor).",
     question_text:
@@ -1020,7 +1020,7 @@ export const c4QuizBank: QuizQuestion[] = [
     order: 8,
     cognitive_level: "C4",
     stimulus_type: "diagram",
-    stimulus_url: "/images/diagram-biosfer-zona-junghuhn.svg",
+    stimulus_url: "/images/quiz/geo-bio-c4-08.svg",
     stimulus_text:
       "Tumbuhan kaktus di gurun memiliki daun berbentuk duri dan batang berlapis lilin tebal, sedangkan tumbuhan teratai di rawa memiliki daun lebar dan tipis serta batang berongga.",
     question_text:
@@ -1041,7 +1041,7 @@ export const c4QuizBank: QuizQuestion[] = [
     order: 9,
     cognitive_level: "C4",
     stimulus_type: "map",
-    stimulus_url: "/images/peta-wallace-weber-nusantara.svg",
+    stimulus_url: "/images/quiz/geo-bio-c4-09.svg",
     stimulus_text:
       "Terumbu karang di kawasan Segitiga Terumbu Karang (Coral Triangle) Indonesia Timur seperti Raja Ampat memiliki keanekaragaman hayati laut tertinggi di dunia.",
     question_text:
@@ -1062,7 +1062,7 @@ export const c4QuizBank: QuizQuestion[] = [
     order: 10,
     cognitive_level: "C4",
     stimulus_type: "case_study",
-    stimulus_url: "/images/diagram-biosfer-zona-junghuhn.svg",
+    stimulus_url: "/images/quiz/geo-bio-c4-10.svg",
     stimulus_text:
       "Ekosistem hutan hujan tropis di Kalimantan dikenal memiliki kanopi bertingkat-tingkat yang sangat rapat sehingga lantai hutannya relatif teduh dan lembap.",
     question_text:
@@ -1148,7 +1148,7 @@ export const c4QuizBank: QuizQuestion[] = [
     order: 4,
     cognitive_level: "C4",
     stimulus_type: "case_study",
-    stimulus_url: "/images/peta-kepadatan-penduduk-indonesia.svg",
+    stimulus_url: "/images/quiz/geo-ant-c4-04.svg",
     stimulus_text:
       "Undang-Undang Nomor 26 Tahun 2007 tentang Penataan Ruang mengamanatkan bahwa setiap wilayah kota wajib menyediakan Ruang Terbuka Hijau (RTH) minimal sebesar 30% dari total luas wilayah kota (20% RTH publik dan 10% RTH privat).",
     question_text:
@@ -1211,7 +1211,7 @@ export const c4QuizBank: QuizQuestion[] = [
     order: 7,
     cognitive_level: "C4",
     stimulus_type: "case_study",
-    stimulus_url: "/images/peta-kepadatan-penduduk-indonesia.svg",
+    stimulus_url: "/images/quiz/geo-ant-c4-07.svg",
     stimulus_text:
       "Grafik pertambahan penduduk Indonesia (1951–2005) dalam Buku Siswa IPS Kelas X menunjukkan lonjakan populasi yang sangat cepat dari sekitar 77 juta jiwa menjadi lebih dari 219 juta jiwa, dan kini melampaui 275 juta jiwa.",
     question_text:
