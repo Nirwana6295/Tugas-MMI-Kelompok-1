@@ -15,7 +15,7 @@ export default function KontakPage() {
           <div className="w-full max-w-7xl mx-auto space-y-8 sm:space-y-10">
             {/* Header */}
             <div className="text-center max-w-3xl mx-auto">
-              <h1 className="font-sans text-3xl sm:text-4xl lg:text-[42px] tracking-tight leading-tight text-black">
+              <h1 className="font-sans text-3xl sm:text-4xl lg:text-[42px] tracking-tight leading-[1.5] text-black">
                 <span className="font-normal text-black/80">Kontak &amp; </span>
                 <span className="font-bold text-black">Layanan Bantuan MMI Geografi</span>
               </h1>
@@ -31,7 +31,7 @@ export default function KontakPage() {
                     width={1438}
                     height={1094}
                     className="w-full h-full object-cover object-center select-none transition-transform duration-500 ease-out hover:scale-105 cursor-pointer"
-                    src="/images/about-geosfer-mmi.jpg"
+                    src="/images/kontak-geosfer-helpdesk.jpg"
                   />
                 </div>
               </div>
