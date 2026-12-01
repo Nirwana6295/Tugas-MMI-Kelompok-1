@@ -128,8 +128,8 @@ export default function HomePage() {
               opacity: Math.max(0, 1 - scrollY / 340),
             }}
           >
-            <div className="w-full max-w-5xl mx-auto flex flex-col items-center justify-center min-h-[110px] sm:min-h-[130px] md:min-h-[150px] text-center pointer-events-auto">
-              <h1 className="font-sans text-3xl sm:text-4xl md:text-5xl lg:text-[50px] xl:text-[54px] font-bold tracking-tight text-white leading-[1.5] w-full text-center break-words [text-shadow:0_4px_24px_rgba(0,31,63,0.9)]">
+            <div className="w-full max-w-4xl mx-auto flex flex-col items-center justify-center min-h-[100px] sm:min-h-[120px] md:min-h-[135px] text-center pointer-events-auto">
+              <h1 className="font-sans text-2xl sm:text-3xl md:text-4xl lg:text-[44px] xl:text-[48px] font-medium tracking-[-0.02em] text-white leading-[1.24] w-full text-center break-words [text-shadow:0_4px_24px_rgba(0,31,63,0.9)]">
                 <span translate="no" className="notranslate whitespace-pre-line">
                   {displayText}
                   <span
