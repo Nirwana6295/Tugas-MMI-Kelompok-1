@@ -80,13 +80,13 @@ export default function HomePage() {
 
       <main className="min-h-screen bg-[#001F3F] flex flex-col">
         {/* ===================== HERO SECTION ===================== */}
-        <section className="relative w-full h-[calc(100vh+60px)] min-h-[740px] max-h-[1050px] overflow-hidden bg-gradient-to-b from-[#001F3F] via-[#003B5C] to-[#005A8D] select-none contain-paint flex flex-col justify-start">
-          {/* Full-bleed Space & Indonesian Archipelago Horizon Background (Gambar 4) */}
+        <section className="relative w-full h-[calc(100vh+60px)] min-h-[740px] max-h-[1050px] overflow-hidden bg-[#001F3F] select-none contain-paint flex flex-col justify-start">
+          {/* Full-bleed Space & Indonesian Archipelago Horizon Background */}
           <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
             <img
               alt="Ilustrasi 2D Kepulauan Geosfer Indonesia"
               src="/images/hero-geosfer-2d-illustrasi.jpg"
-              className="absolute inset-x-0 bottom-0 w-full h-[300px] sm:h-[360px] md:h-[410px] lg:h-[460px] object-cover object-top select-none pointer-events-none [mask-image:linear-gradient(to_bottom,transparent_0%,black_18%,black_100%)]"
+              className="w-full h-full object-cover object-[center_72%] select-none pointer-events-none"
             />
             {/* Top Vignette for Navbar Readability */}
             <div className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-[#001F3F]/85 via-[#001F3F]/30 to-transparent pointer-events-none" />
