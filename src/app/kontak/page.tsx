@@ -23,24 +23,31 @@ export default function KontakPage() {
 
             {/* Content Grid */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-              {/* Left Geography Helpdesk Image (Full-frame tanpa area kosong) */}
-              <div className="lg:col-span-6 flex items-stretch">
-                <div className="w-full h-full min-h-[320px] rounded-3xl overflow-hidden shadow-lg border border-[#7FB3D5]/30">
+              {/* Left Geography Illustration (Wide 4:3 selaras dengan halaman Tentang) */}
+              <div className="lg:col-span-6 flex items-center">
+                <div className="w-full aspect-[4/3] rounded-3xl overflow-hidden shadow-lg border border-[#7FB3D5]/35">
                   <img
                     alt="Tim Layanan Informasi dan Fasilitasi Pembelajaran MMI Geografi"
-                    width={880}
-                    height={768}
+                    width={1438}
+                    height={1094}
                     className="w-full h-full object-cover object-center select-none transition-transform duration-500 ease-out hover:scale-105 cursor-pointer"
-                    src="/images/kontak-geosfer-full.jpg"
+                    src="/images/about-geosfer-mmi.jpg"
                   />
                 </div>
               </div>
 
               {/* Right Contact Cards */}
               <div className="lg:col-span-6 flex flex-col justify-between space-y-5">
-                <p className="font-sans text-sm sm:text-base text-black/85 leading-relaxed">
-                  Hubungi kami untuk koordinasi kemitraan pembelajaran Geografi, pelaporan kendala teknis media, atau informasi seputar pemanfaatan modul multimedia di sekolah.
-                </p>
+                <div className="space-y-3 text-sm sm:text-base text-black/85 leading-relaxed text-justify">
+                  <p>
+                    Hubungi tim fasilitasi kami untuk koordinasi kemitraan pembelajaran Geografi Kelas X di{" "}
+                    <strong className="text-black font-semibold">{appConfig.targetSchool.name}</strong>,
+                    pelaporan kendala teknis pemutaran video atau akses referensi ilmiah, maupun konsultasi pemanfaatan modul multimedia interaktif di kelas.
+                  </p>
+                  <p>
+                    Tim pengembang dari <strong className="text-black font-semibold">{appConfig.institution}</strong> siap melayani pertanyaan guru dan peserta didik pada hari kerja (Senin–Jumat, 07.30–16.00 WIB) melalui kanal resmi di bawah ini.
+                  </p>
+                </div>
 
                 <div className="space-y-3.5 sm:space-y-4">
                   {/* Card 1: Alamat Mitra Sekolah */}

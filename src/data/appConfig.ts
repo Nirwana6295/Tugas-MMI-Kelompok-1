@@ -48,11 +48,11 @@ export const appConfig: AppConfig = {
   institution: "S-1 Teknologi Pendidikan — Universitas Negeri Surabaya (UNESA)",
   academicYear: "2026",
   teamMembers: [
-    { name: "Ridwan P.J.N.", role: "Lead Developer & Instructional Designer" },
-    { name: "Genta A.S.", role: "GIS & Spatial Content Specialist" },
-    { name: "Adelia S.", role: "Media & Visual Assets Designer" },
-    { name: "Novi L.R.", role: "Curriculum & Assessment Evaluator" },
-    { name: "Salma A.C.H.", role: "Multimedia & Audio Narrator" },
+    { name: "Ridwan Putra Jaya Nirwana (25112104024)", role: "Lead Developer & Instructional Designer" },
+    { name: "Genta Aldi Saputra (25112104025)", role: "GIS & Spatial Content Specialist" },
+    { name: "Adelia Sherlyna (25112104032)", role: "Media & Visual Assets Designer" },
+    { name: "Novi Leny Rahmadhani (25112104043)", role: "Curriculum & Assessment Evaluator" },
+    { name: "Salma Aghnia Chairi Hernanda (25112104061)", role: "Multimedia & Audio Narrator" },
   ],
   contact: {
     email: "mmi.geografi@unesa.ac.id",
