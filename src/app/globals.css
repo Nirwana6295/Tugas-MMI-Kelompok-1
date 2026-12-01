@@ -73,8 +73,6 @@ html.dark iframe,
 html.dark .no-dark-invert {
   filter: invert(1) hue-rotate(180deg);
 }
-  border-radius: 9999px;
-}
 
 .thin-scrollbar::-webkit-scrollbar-thumb:hover {
   background: #A89D93;
