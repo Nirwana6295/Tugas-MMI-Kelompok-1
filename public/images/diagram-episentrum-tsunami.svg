@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <rect width="800" height="450" fill="#F8FAFC"/>
+  <text x="400" y="34" font-family="system-ui, sans-serif" font-size="20" font-weight="700" fill="#001F3F" text-anchor="middle">Mekanisme Gempa Bumi (Seisme) &amp; Potensi Tsunami</text>
+  <text x="400" y="54" font-family="system-ui, sans-serif" font-size="12" fill="#005A8D" text-anchor="middle">Referensi Buku Siswa Geografi Kelas X — Gambar 4.38</text>
+
+  <!-- Daratan & Laut -->
+  <polygon points="40,190 250,190 320,240 760,240 760,410 40,410" fill="#EAEDED" stroke="#7FB3D5" stroke-width="2"/>
+  <rect x="250" y="140" width="510" height="100" fill="#005A8D" opacity="0.25"/>
+  <!-- Gelombang Tsunami -->
+  <path d="M250 140 Q320 95 400 130 Q500 85 600 135 Q680 110 760 140 L760 240 L250 240 Z" fill="#005A8D" opacity="0.55"/>
+  <text x="470" y="110" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#001F3F" text-anchor="middle">Gelombang Tsunami (Menghantam Pesisir)</text>
+
+  <!-- Hiposentrum & Episentrum -->
+  <circle cx="520" cy="340" r="10" fill="#DC2626"/>
+  <circle cx="520" cy="340" r="24" fill="none" stroke="#DC2626" stroke-width="2" stroke-dasharray="4 3"/>
+  <circle cx="520" cy="340" r="42" fill="none" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="520" y1="340" x2="520" y2="240" stroke="#001F3F" stroke-width="2" stroke-dasharray="5 4"/>
+  <circle cx="520" cy="240" r="7" fill="#001F3F"/>
+
+  <text x="520" y="398" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#DC2626" text-anchor="middle">Hiposentrum (Pusat Gempa di Bawah Permukaan)</text>
+  <text x="640" y="230" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#001F3F">Episentrum (Permukaan)</text>
+
+  <!-- Info Box -->
+  <rect x="55" y="215" width="235" height="82" rx="10" fill="#FFFFFF" stroke="#005A8D" stroke-width="1.5"/>
+  <text x="70" y="238" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#001F3F">Syarat Potensi Tsunami:</text>
+  <text x="70" y="258" font-family="system-ui, sans-serif" font-size="11.5" fill="#1E293B">• Episentrum di tengah laut</text>
+  <text x="70" y="275" font-family="system-ui, sans-serif" font-size="11.5" fill="#1E293B">• Kedalaman &lt; 100 km</text>
+  <text x="70" y="292" font-family="system-ui, sans-serif" font-size="11.5" fill="#1E293B">• Magnitudo &gt; 7,0 SR</text>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <rect width="800" height="450" fill="#F8FAFC"/>
+  <text x="400" y="34" font-family="system-ui, sans-serif" font-size="20" font-weight="700" fill="#001F3F" text-anchor="middle">Pola Angin Muson Barat &amp; Angin Muson Timur Indonesia</text>
+  <text x="400" y="54" font-family="system-ui, sans-serif" font-size="12" fill="#005A8D" text-anchor="middle">Referensi Buku Siswa Geografi Kelas X — Gambar 4.42</text>
+
+  <!-- Muson Barat (Kiri) -->
+  <rect x="30" y="75" width="355" height="345" rx="16" fill="#EAEDED" stroke="#7FB3D5" stroke-width="2"/>
+  <text x="207" y="102" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#001F3F" text-anchor="middle">Angin Muson Barat (Okt – Apr)</text>
+  <rect x="65" y="120" width="120" height="42" rx="8" fill="#003B5C"/>
+  <text x="125" y="146" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">Benua Asia</text>
+  <rect x="225" y="275" width="130" height="42" rx="8" fill="#003B5C"/>
+  <text x="290" y="301" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">Benua Australia</text>
+  <path d="M140 170 Q200 220 265 268" fill="none" stroke="#005A8D" stroke-width="5"/>
+  <polygon points="260,256 274,273 253,270" fill="#005A8D"/>
+  <rect x="60" y="340" width="295" height="58" rx="10" fill="#FFFFFF" stroke="#005A8D" stroke-width="1.5"/>
+  <text x="207" y="364" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#005A8D" text-anchor="middle">Membawa Uap Air → MUSIM HUJAN</text>
+  <text x="207" y="384" font-family="system-ui, sans-serif" font-size="11.5" fill="#1E293B" text-anchor="middle">Tekanan Tinggi Asia → Tekanan Rendah Australia</text>
+
+  <!-- Muson Timur (Kanan) -->
+  <rect x="415" y="75" width="355" height="345" rx="16" fill="#EAEDED" stroke="#7FB3D5" stroke-width="2"/>
+  <text x="592" y="102" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#001F3F" text-anchor="middle">Angin Muson Timur (Apr – Okt)</text>
+  <rect x="450" y="120" width="120" height="42" rx="8" fill="#003B5C"/>
+  <text x="510" y="146" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">Benua Asia</text>
+  <rect x="610" y="275" width="130" height="42" rx="8" fill="#003B5C"/>
+  <text x="675" y="301" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">Benua Australia</text>
+  <path d="M655 268 Q595 220 530 170" fill="none" stroke="#D97706" stroke-width="5"/>
+  <polygon points="535,182 521,165 542,168" fill="#D97706"/>
+  <rect x="445" y="340" width="295" height="58" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="1.5"/>
+  <text x="592" y="364" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#B45309" text-anchor="middle">Udara Kering → MUSIM KEMARAU</text>
+  <text x="592" y="384" font-family="system-ui, sans-serif" font-size="11.5" fill="#1E293B" text-anchor="middle">Australia Musim Dingin (Tekanan Tinggi) → Asia</text>
+</svg>

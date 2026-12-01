@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <rect width="800" height="450" fill="#F8FAFC"/>
+  <text x="400" y="34" font-family="system-ui, sans-serif" font-size="20" font-weight="700" fill="#001F3F" text-anchor="middle">Ketimpangan Kepadatan Penduduk &amp; Pertumbuhan (1951–2005)</text>
+  <text x="400" y="54" font-family="system-ui, sans-serif" font-size="12" fill="#005A8D" text-anchor="middle">Referensi Buku Siswa (Gambar 4.3 BPS) &amp; Laporan MMI Kelompok 1</text>
+
+  <!-- Grafik Pertumbuhan Penduduk -->
+  <rect x="35" y="75" width="420" height="340" rx="16" fill="#EAEDED" stroke="#7FB3D5" stroke-width="2"/>
+  <text x="245" y="102" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#001F3F" text-anchor="middle">Pertambahan Penduduk Indonesia (Juta Jiwa)</text>
+  <!-- Bars -->
+  <rect x="65" y="295" width="38" height="75" fill="#7FB3D5"/><text x="84" y="288" font-size="11" font-weight="700" fill="#001F3F" text-anchor="middle">83</text><text x="84" y="388" font-size="10" fill="#1E293B" text-anchor="middle">1951</text>
+  <rect x="115" y="280" width="38" height="90" fill="#7FB3D5"/><text x="134" y="273" font-size="11" font-weight="700" fill="#001F3F" text-anchor="middle">97</text><text x="134" y="388" font-size="10" fill="#1E293B" text-anchor="middle">1961</text>
+  <rect x="165" y="255" width="38" height="115" fill="#005A8D"/><text x="184" y="248" font-size="11" font-weight="700" fill="#001F3F" text-anchor="middle">119</text><text x="184" y="388" font-size="10" fill="#1E293B" text-anchor="middle">1971</text>
+  <rect x="215" y="225" width="38" height="145" fill="#005A8D"/><text x="234" y="218" font-size="11" font-weight="700" fill="#001F3F" text-anchor="middle">147</text><text x="234" y="388" font-size="10" fill="#1E293B" text-anchor="middle">1980</text>
+  <rect x="265" y="195" width="38" height="175" fill="#003B5C"/><text x="284" y="188" font-size="11" font-weight="700" fill="#001F3F" text-anchor="middle">179</text><text x="284" y="388" font-size="10" fill="#1E293B" text-anchor="middle">1990</text>
+  <rect x="315" y="170" width="38" height="200" fill="#003B5C"/><text x="334" y="163" font-size="11" font-weight="700" fill="#001F3F" text-anchor="middle">200</text><text x="334" y="388" font-size="10" fill="#1E293B" text-anchor="middle">1997</text>
+  <rect x="365" y="145" width="38" height="225" fill="#001F3F"/><text x="384" y="138" font-size="11" font-weight="700" fill="#001F3F" text-anchor="middle">220,5</text><text x="384" y="388" font-size="10" fill="#1E293B" text-anchor="middle">2003</text>
+
+  <!-- Info Kepadatan & Tata Ruang -->
+  <rect x="475" y="75" width="290" height="340" rx="16" fill="#FFFFFF" stroke="#005A8D" stroke-width="2"/>
+  <text x="620" y="105" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#001F3F" text-anchor="middle">Fakta Spasial Kependudukan</text>
+  <text x="495" y="140" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#005A8D">1. Kepadatan Tidak Merata (BPS)</text>
+  <text x="495" y="160" font-family="system-ui, sans-serif" font-size="11.5" fill="#1E293B">• Pulau Jawa: &gt; 1.000 jiwa/km²</text>
+  <text x="495" y="178" font-family="system-ui, sans-serif" font-size="11.5" fill="#1E293B">• Kalimantan &amp; Papua: &lt; 30 jiwa/km²</text>
+
+  <text x="495" y="218" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#005A8D">2. Aglomerasi Industri</text>
+  <text x="495" y="238" font-family="system-ui, sans-serif" font-size="11.5" fill="#1E293B">• Kawasan Industri Rungkut (SIER):</text>
+  <text x="495" y="256" font-family="system-ui, sans-serif" font-size="11.5" fill="#1E293B">  245 ha, 267 perusahaan, 50.000 pekerja</text>
+
+  <text x="495" y="296" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#005A8D">3. Tata Ruang (UU No. 26/2007)</text>
+  <text x="495" y="316" font-family="system-ui, sans-serif" font-size="11.5" fill="#1E293B">• Wajib RTH Kota: 30% luas wilayah</text>
+  <text x="495" y="334" font-family="system-ui, sans-serif" font-size="11.5" fill="#1E293B">  (20% RTH Publik + 10% RTH Privat)</text>
+</svg>

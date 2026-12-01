@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <rect width="800" height="450" fill="#F8FAFC"/>
+  <text x="400" y="34" font-family="system-ui, sans-serif" font-size="20" font-weight="700" fill="#001F3F" text-anchor="middle">Wilayah Ruang Laut Indonesia (BIG &amp; Pushidros TNI AL)</text>
+  <text x="400" y="54" font-family="system-ui, sans-serif" font-size="12" fill="#005A8D" text-anchor="middle">Referensi Buku Siswa Geografi Kelas X — Gambar 4.46 (UU No. 32 Tahun 2014)</text>
+
+  <!-- Zona Laut -->
+  <rect x="40" y="80" width="720" height="220" rx="16" fill="#005A8D" opacity="0.15" stroke="#7FB3D5" stroke-width="2"/>
+  <rect x="65" y="110" width="130" height="160" rx="10" fill="#001F3F"/>
+  <text x="130" y="185" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">Daratan &amp; Pulau</text>
+  <text x="130" y="205" font-family="system-ui, sans-serif" font-size="11" fill="#7FB3D5" text-anchor="middle">16.056 Pulau</text>
+
+  <rect x="210" y="110" width="160" height="160" rx="10" fill="#003B5C"/>
+  <text x="290" y="175" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">Laut Teritorial</text>
+  <text x="290" y="195" font-family="system-ui, sans-serif" font-size="12" fill="#7FB3D5" text-anchor="middle">290.000 km²</text>
+  <text x="290" y="215" font-family="system-ui, sans-serif" font-size="10.5" fill="#EAEDED" text-anchor="middle">(12 Mil Laut)</text>
+
+  <rect x="385" y="110" width="160" height="160" rx="10" fill="#005A8D"/>
+  <text x="465" y="175" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">Zona Tambahan</text>
+  <text x="465" y="195" font-family="system-ui, sans-serif" font-size="12" fill="#EAEDED" text-anchor="middle">270.000 km²</text>
+  <text x="465" y="215" font-family="system-ui, sans-serif" font-size="10.5" fill="#EAEDED" text-anchor="middle">(24 Mil Laut)</text>
+
+  <rect x="560" y="110" width="175" height="160" rx="10" fill="#7FB3D5"/>
+  <text x="647" y="175" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#001F3F" text-anchor="middle">ZEE Indonesia</text>
+  <text x="647" y="195" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#001F3F" text-anchor="middle">3.000.000 km²</text>
+  <text x="647" y="215" font-family="system-ui, sans-serif" font-size="10.5" fill="#001F3F" text-anchor="middle">(200 Mil Laut)</text>
+
+  <!-- Ringkasan Data -->
+  <rect x="40" y="320" width="720" height="100" rx="14" fill="#EAEDED" stroke="#7FB3D5" stroke-width="1.5"/>
+  <text x="70" y="352" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#001F3F">Data Resmi Geospasial Maritim Indonesia:</text>
+  <text x="70" y="376" font-family="system-ui, sans-serif" font-size="12" fill="#1E293B">• Total Perairan: 6.400.000 km²   • Perairan Pedalaman &amp; Kepulauan: 3.110.000 km²</text>
+  <text x="70" y="398" font-family="system-ui, sans-serif" font-size="12" fill="#1E293B">• Landas Kontinen: 2.800.000 km²   • Panjang Garis Pantai: 108.000 km   • Luas NKRI: 8.300.000 km²</text>
+</svg>

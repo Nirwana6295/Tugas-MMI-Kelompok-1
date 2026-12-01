@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <rect width="800" height="450" fill="#F8FAFC"/>
+  <text x="400" y="34" font-family="system-ui, sans-serif" font-size="20" font-weight="700" fill="#001F3F" text-anchor="middle">Dinamika Tektonisme: Lipatan (Fold) &amp; Patahan (Fault)</text>
+  <text x="400" y="54" font-family="system-ui, sans-serif" font-size="12" fill="#005A8D" text-anchor="middle">Referensi Buku Siswa Geografi Kelas X — Gambar 4.36</text>
+
+  <!-- Lipatan (Kiri) -->
+  <rect x="30" y="75" width="355" height="340" rx="16" fill="#EAEDED" stroke="#7FB3D5" stroke-width="2"/>
+  <text x="207" y="102" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#001F3F" text-anchor="middle">1. Lipatan (Gerak Horizontal Lambat)</text>
+  <!-- Panah Tekanan -->
+  <path d="M70 155 L125 155" stroke="#005A8D" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M345 155 L290 155" stroke="#005A8D" stroke-width="4"/>
+  <polygon points="125,148 140,155 125,162" fill="#005A8D"/>
+  <polygon points="290,148 275,155 290,162" fill="#005A8D"/>
+  <!-- Gelombang Lipatan -->
+  <path d="M60 250 Q110 180 155 245 Q205 310 255 235 Q300 180 355 250 L355 320 L60 320 Z" fill="#003B5C" opacity="0.85"/>
+  <path d="M60 270 Q110 205 155 265 Q205 325 255 255 Q300 205 355 270 L355 320 L60 320 Z" fill="#005A8D" opacity="0.85"/>
+  <path d="M60 292 Q110 235 155 288 Q205 340 255 280 Q300 235 355 292 L355 320 L60 320 Z" fill="#7FB3D5" opacity="0.9"/>
+  <text x="115" y="192" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#001F3F" text-anchor="middle">Antiklinal (Puncak)</text>
+  <text x="205" y="345" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#001F3F" text-anchor="middle">Sinklinal (Lembah)</text>
+  <text x="207" y="390" font-family="system-ui, sans-serif" font-size="12" fill="#1E293B" text-anchor="middle">Contoh: Pegunungan Tengger, Jawa Timur</text>
+
+  <!-- Patahan (Kanan) -->
+  <rect x="415" y="75" width="355" height="340" rx="16" fill="#EAEDED" stroke="#7FB3D5" stroke-width="2"/>
+  <text x="592" y="102" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#001F3F" text-anchor="middle">2. Patahan / Sesar (Gerak Vertikal Cepat)</text>
+  <!-- Blok Patahan -->
+  <polygon points="445,230 535,230 535,325 445,325" fill="#003B5C"/>
+  <polygon points="535,265 645,265 645,325 535,325" fill="#005A8D"/>
+  <polygon points="645,205 740,205 740,325 645,325" fill="#001F3F"/>
+  <!-- Panah Vertikal -->
+  <line x1="590" y1="225" x2="590" y2="255" stroke="#DC2626" stroke-width="3"/>
+  <polygon points="584,250 590,262 596,250" fill="#DC2626"/>
+  <line x1="692" y1="195" x2="692" y2="165" stroke="#059669" stroke-width="3"/>
+  <polygon points="686,170 692,158 698,170" fill="#059669"/>
+  <text x="590" y="218" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#DC2626" text-anchor="middle">Graben (Turun)</text>
+  <text x="692" y="150" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#059669" text-anchor="middle">Horst (Naik)</text>
+  <text x="592" y="390" font-family="system-ui, sans-serif" font-size="12" fill="#1E293B" text-anchor="middle">Contoh: Patahan Semangko &amp; Patahan Lembang</text>
+</svg>
