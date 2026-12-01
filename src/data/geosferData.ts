@@ -16,6 +16,13 @@ export interface SubMaterial {
   audioUrl?: string;
 }
 
+export interface ReferenceItem {
+  title: string;
+  source: string;
+  type: "Artikel" | "Daftar Pustaka";
+  url?: string;
+}
+
 export interface GeosferChapter {
   id: string;
   slug: string;
@@ -30,6 +37,7 @@ export interface GeosferChapter {
   audioNarrationUrl?: string;
   audioDescription?: string;
   subMaterials: SubMaterial[];
+  references: ReferenceItem[];
 }
 
 export const geosferChapters: GeosferChapter[] = [
@@ -113,6 +121,30 @@ export const geosferChapters: GeosferChapter[] = [
         ],
       },
     ],
+    references: [
+      {
+        title: "Dinamika Tektonik Lempeng & Jalur Ring of Fire Indonesia",
+        source: "Badan Geologi — PVMBG Kementerian ESDM",
+        type: "Artikel",
+        url: "https://vsi.esdm.go.id",
+      },
+      {
+        title: "Kajian Risiko Bencana Geologi Kabupaten Madiun & Lereng Wilis",
+        source: "BNPB — InaRISK Portal Kebencanaan Nasional",
+        type: "Artikel",
+        url: "https://inarisk.bnpb.go.id",
+      },
+      {
+        title: "Katili, J.A. (1980). Geotectonics of Indonesia: A Modern View.",
+        source: "Directorate General of Mines, Jakarta",
+        type: "Daftar Pustaka",
+      },
+      {
+        title: "Somantri, L., & Huda, N. (2022). Geografi SMA/MA Kelas X Kurikulum Merdeka.",
+        source: "Kemendikbudristek RI",
+        type: "Daftar Pustaka",
+      },
+    ],
   },
   {
     id: "pedosfer",
@@ -192,6 +224,30 @@ export const geosferChapters: GeosferChapter[] = [
             licenseSource: "Kementerian LHK — Balai Pengelolaan DAS Solo",
           },
         ],
+      },
+    ],
+    references: [
+      {
+        title: "Panduan Teknis Konservasi Tanah & Air pada Lahan Kritis Lereng",
+        source: "Balai Pengelolaan DAS & Hutan Lindung KLHK",
+        type: "Artikel",
+        url: "https://www.menlhk.go.id",
+      },
+      {
+        title: "Klasifikasi Jenis Tanah Andosol, Aluvial & Mediteran di Jawa Timur",
+        source: "Balai Besar Litbang Sumberdaya Lahan Pertanian (BBSDLP)",
+        type: "Artikel",
+        url: "https://bbsdlp.litbang.pertanian.go.id",
+      },
+      {
+        title: "Hardjowigeno, S. (2015). Ilmu Tanah: Genesis, Klasifikasi & Kesuburan.",
+        source: "Akademika Pressindo, Jakarta",
+        type: "Daftar Pustaka",
+      },
+      {
+        title: "Arsyad, S. (2010). Konservasi Tanah dan Air (Edisi Kedua).",
+        source: "IPB Press, Bogor",
+        type: "Daftar Pustaka",
       },
     ],
   },
@@ -277,6 +333,30 @@ export const geosferChapters: GeosferChapter[] = [
         ],
       },
     ],
+    references: [
+      {
+        title: "Buletin Iklim & Dinamika Angin Muson, El Niño, serta La Niña",
+        source: "Badan Meteorologi, Klimatologi, dan Geofisika (BMKG)",
+        type: "Artikel",
+        url: "https://www.bmkg.go.id",
+      },
+      {
+        title: "Laporan Penilaian Dampak Perubahan Iklim Terhadap Ketahanan Pangan",
+        source: "IPCC Sixth Assessment Report & Pusat Riset Iklim BRIN",
+        type: "Artikel",
+        url: "https://www.ipcc.ch",
+      },
+      {
+        title: "Tjasyono, B. (2004). Klimatologi (Edisi Revisi).",
+        source: "Penerbit ITB, Bandung",
+        type: "Daftar Pustaka",
+      },
+      {
+        title: "Lakitan, B. (2002). Dasar-Dasar Klimatologi untuk Pertanian Tropis.",
+        source: "RajaGrafindo Persada, Jakarta",
+        type: "Daftar Pustaka",
+      },
+    ],
   },
   {
     id: "hidrosfer",
@@ -356,6 +436,30 @@ export const geosferChapters: GeosferChapter[] = [
             licenseSource: "Badan Informasi Geospasial (BIG) & Pushidrosal TNI AL",
           },
         ],
+      },
+    ],
+    references: [
+      {
+        title: "Pola Pengelolaan Terpadu Sumber Daya Air Wilayah Sungai Bengawan Solo–Madiun",
+        source: "BBWS Bengawan Solo — Kementerian PUPR",
+        type: "Artikel",
+        url: "https://sda.pu.go.id/balai/bbwsbengawansolo",
+      },
+      {
+        title: "Peta Rujukan Batas Maritim, Laut Teritorial & ZEE Indonesia (UNCLOS 1982)",
+        source: "Badan Informasi Geospasial (BIG) & Pushidrosal",
+        type: "Artikel",
+        url: "https://www.big.go.id",
+      },
+      {
+        title: "Asdak, C. (2018). Hidrologi dan Pengelolaan Daerah Aliran Sungai.",
+        source: "Gadjah Mada University Press, Yogyakarta",
+        type: "Daftar Pustaka",
+      },
+      {
+        title: "Seyhan, E. (1990). Dasar-Dasar Hidrologi.",
+        source: "Gadjah Mada University Press, Yogyakarta",
+        type: "Daftar Pustaka",
       },
     ],
   },
@@ -441,6 +545,30 @@ export const geosferChapters: GeosferChapter[] = [
         ],
       },
     ],
+    references: [
+      {
+        title: "Biogeografi Garis Wallace–Weber & Kawasan Konservasi Hayati Indonesia",
+        source: "Direktorat Konservasi Keanekaragaman Hayati KLHK",
+        type: "Artikel",
+        url: "https://ksdae.menlhk.go.id",
+      },
+      {
+        title: "Profil Kawasan Konservasi Suaka Margasatwa & Taman Nasional Jawa Timur",
+        source: "Balai Besar KSDA Jawa Timur",
+        type: "Artikel",
+        url: "https://bbksdajatim.org",
+      },
+      {
+        title: "Wallace, A.R. (1869). The Malay Archipelago: Land of the Orang-utan and Bird of Paradise.",
+        source: "Macmillan and Co., London",
+        type: "Daftar Pustaka",
+      },
+      {
+        title: "Whitten, T., Soeriaatmadja, R.E., & Afiff, S.A. (1996). The Ecology of Java and Bali.",
+        source: "Periplus Editions, Singapore",
+        type: "Daftar Pustaka",
+      },
+    ],
   },
   {
     id: "antroposfer",
@@ -520,6 +648,30 @@ export const geosferChapters: GeosferChapter[] = [
             licenseSource: "Pusat Penelitian Lingkungan Hidup UNESA",
           },
         ],
+      },
+    ],
+    references: [
+      {
+        title: "Statistik Kependudukan, Piramida Penduduk & Proyeksi Bonus Demografi",
+        source: "Badan Pusat Statistik (BPS) Kabupaten Madiun & RI",
+        type: "Artikel",
+        url: "https://www.bps.go.id",
+      },
+      {
+        title: "Pembangunan Berkelanjutan (SDGs) & Pengelolaan Daya Dukung Ruang Wilayah",
+        source: "Kementerian PPN / Bappenas RI",
+        type: "Artikel",
+        url: "https://sdgs.bappenas.go.id",
+      },
+      {
+        title: "Bintarto, R. (1989). Interaksi Desa–Kota dan Permasalahannya.",
+        source: "Ghalia Indonesia, Jakarta",
+        type: "Daftar Pustaka",
+      },
+      {
+        title: "Mantra, I.B. (2015). Demografi Umum (Edisi Kedua).",
+        source: "Pustaka Pelajar, Yogyakarta",
+        type: "Daftar Pustaka",
       },
     ],
   },
