@@ -78,43 +78,43 @@ export default function HomePage() {
     <>
       <AppNavbar />
 
-      <main className="min-h-screen bg-[#020611] flex flex-col">
+      <main className="min-h-screen bg-[#001F3F] flex flex-col">
         {/* ===================== HERO SECTION ===================== */}
-        <section className="relative w-full h-[calc(100vh+60px)] min-h-[720px] max-h-[1050px] overflow-hidden bg-[#020611] select-none contain-paint flex flex-col justify-start">
-          {/* Full-bleed Space & Earth Horizon Background */}
+        <section className="relative w-full h-[calc(100vh+60px)] min-h-[740px] max-h-[1050px] overflow-hidden bg-gradient-to-b from-[#001F3F] via-[#003B5C] to-[#005A8D] select-none contain-paint flex flex-col justify-start">
+          {/* Full-bleed Space & Indonesian Archipelago Horizon Background (Gambar 4) */}
           <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
             <img
-              alt="Ilustrasi 2D Dinamika Geosfer SMA"
+              alt="Ilustrasi 2D Kepulauan Geosfer Indonesia"
               src="/images/hero-geosfer-2d-illustrasi.jpg"
-              className="w-full h-full object-cover object-[center_72%] select-none pointer-events-none"
+              className="absolute inset-x-0 bottom-0 w-full h-[300px] sm:h-[360px] md:h-[410px] lg:h-[460px] object-cover object-top select-none pointer-events-none [mask-image:linear-gradient(to_bottom,transparent_0%,black_18%,black_100%)]"
             />
             {/* Top Vignette for Navbar Readability */}
-            <div className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-[#020611]/90 via-[#020611]/40 to-transparent pointer-events-none" />
+            <div className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-[#001F3F]/85 via-[#001F3F]/30 to-transparent pointer-events-none" />
             {/* Soft Bottom Transition towards White Sheet */}
-            <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-white/95 via-white/30 to-transparent pointer-events-none" />
+            <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-white/90 via-white/25 to-transparent pointer-events-none" />
           </div>
 
-          {/* Centered Typewriter Headline & Action Pill (Proporsi Persis Gambar 2) */}
-          <div className="relative z-20 w-full flex flex-col items-center justify-start text-center px-6 sm:px-10 lg:px-14 xl:px-16 pt-24 sm:pt-28 md:pt-32 lg:pt-36 pointer-events-none">
+          {/* Centered Typewriter Headline & Action Pill */}
+          <div className="relative z-20 w-full flex flex-col items-center justify-start text-center px-6 sm:px-10 lg:px-14 xl:px-16 pt-20 sm:pt-24 md:pt-28 lg:pt-32 pointer-events-none">
             <div className="w-full max-w-4xl mx-auto flex flex-col items-center justify-center min-h-[85px] sm:min-h-[105px] md:min-h-[120px] text-center pointer-events-auto">
-              <h1 className="font-sans text-2xl sm:text-3xl md:text-4xl lg:text-[44px] font-medium tracking-tight text-white leading-[1.26] w-full text-center break-words [text-shadow:0_4px_24px_rgba(2,6,17,0.9)]">
+              <h1 className="font-sans text-2xl sm:text-3xl md:text-4xl lg:text-[44px] font-medium tracking-tight text-white leading-[1.26] w-full text-center break-words [text-shadow:0_4px_24px_rgba(0,31,63,0.85)]">
                 <span translate="no" className="notranslate whitespace-pre-line">
                   {displayText}
                   <span
-                    className="inline-block w-[3px] h-[0.9em] ml-1.5 bg-cyan-400 align-middle animate-pulse"
+                    className="inline-block w-[3px] h-[0.9em] ml-1.5 bg-[#7FB3D5] align-middle animate-pulse"
                     aria-hidden="true"
                   />
                 </span>
               </h1>
             </div>
 
-            {/* Pill Button from Gambar 2 */}
+            {/* Pill Button */}
             <div className="mt-6 sm:mt-7 flex justify-center pointer-events-auto">
               <Link
                 href="/ruang-belajar"
-                className="inline-flex items-center gap-2.5 px-6 sm:px-7 py-2.5 sm:py-3 rounded-full bg-white text-[#1F1713] text-xs sm:text-sm font-semibold shadow-[0_8px_24px_rgba(0,0,0,0.18)] hover:shadow-[0_12px_32px_rgba(0,0,0,0.28)] hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer"
+                className="inline-flex items-center gap-2.5 px-6 sm:px-7 py-2.5 sm:py-3 rounded-full bg-white text-black text-xs sm:text-sm font-semibold shadow-[0_8px_24px_rgba(0,0,0,0.2)] hover:shadow-[0_12px_32px_rgba(0,0,0,0.3)] hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer"
               >
-                <Search className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#1F1713]" />
+                <Search className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-black" />
                 <span>Eksplorasi Sekarang</span>
               </Link>
             </div>
@@ -124,26 +124,26 @@ export default function HomePage() {
         {/* ===================== OVERLAPPING WHITE CONTENT SHEET ===================== */}
         <div className="relative z-20 -mt-12 sm:-mt-16 md:-mt-20 bg-white rounded-t-[36px] sm:rounded-t-[48px] md:rounded-t-[60px] lg:rounded-t-[72px] overflow-hidden">
           {/* ===================== SECTION 1: ABOUT MMI GEOGRAFI ===================== */}
-          <section id="about-us" className="relative w-full bg-white text-[#1F1713] pt-16 sm:pt-20 pb-0 select-none">
+          <section id="about-us" className="relative w-full bg-white text-black pt-16 sm:pt-20 pb-0 select-none">
             <div className="w-full px-4 sm:px-6 lg:px-12">
               <div className="w-full max-w-7xl mx-auto pb-16 sm:pb-20">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
                   {/* Left Narrative */}
                   <div className="lg:col-span-6 space-y-6">
-                    <h2 className="font-sans text-3xl sm:text-4xl md:text-5xl tracking-tight leading-tight text-[#1F1713]">
-                      <span className="block font-normal text-[#5C4A3E]">Geografi Kelas X</span>
-                      <span className="block font-bold text-[#1F1713]">Dinamika Geosfer</span>
+                    <h2 className="font-sans text-3xl sm:text-4xl md:text-5xl tracking-tight leading-tight text-black">
+                      <span className="block font-normal text-black/80">Geografi Kelas X</span>
+                      <span className="block font-bold text-black">Dinamika Geosfer</span>
                     </h2>
-                    <div className="space-y-4 text-sm sm:text-base md:text-[17px] text-[#5C4A3E] leading-relaxed font-sans text-justify">
+                    <div className="space-y-4 text-sm sm:text-base md:text-[17px] text-black/85 leading-relaxed font-sans text-justify">
                       <p>
-                        <strong className="text-[#1F1713] font-semibold">Multimedia Interaktif (MMI) Geografi Kelas X SMA</strong> adalah
+                        <strong className="text-black font-semibold">Multimedia Interaktif (MMI) Geografi Kelas X SMA</strong> adalah
                         platform media pembelajaran digital terpadu yang dirancang khusus bagi peserta didik di{" "}
-                        <strong className="text-[#1F1713] font-semibold">{appConfig.targetSchool.name}</strong>. Mengusung tema besar{" "}
+                        <strong className="text-black font-semibold">{appConfig.targetSchool.name}</strong>. Mengusung tema besar{" "}
                         <em>Dinamika Geosfer — Manusia, Ruang, dan Lingkungan</em>, platform ini mengintegrasikan penjelasan materi terstruktur,
                         video YouTube tersemat, narasi audio geospasial, serta peta tematik kontekstual.
                       </p>
                       <p>
-                        Dikembangkan oleh tim mahasiswa <strong className="text-[#1F1713] font-semibold">{appConfig.institution}</strong>,
+                        Dikembangkan oleh tim mahasiswa <strong className="text-black font-semibold">{appConfig.institution}</strong>,
                         media ini menerapkan alur pembelajaran berurutan dan evaluasi sumatif kognitif level C4 (menganalisis). Siswa tidak hanya
                         menghafal fakta, melainkan dilatih mengkaji fenomena kebumian nyata—seperti dinamika lempeng tektonik, DAS Madiun,
                         hingga interaksi ruang desa-kota—secara interaktif dan mandiri.
@@ -151,7 +151,7 @@ export default function HomePage() {
                     </div>
                   </div>
 
-                  {/* Right 3D Illustration */}
+                  {/* Right Illustration (Gambar 6) */}
                   <div className="lg:col-span-6 flex justify-center items-center">
                     <img
                       alt="MMI Geografi Dinamika Geosfer SMA Negeri 1 Mejayan"
@@ -165,11 +165,11 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* ===================== STATS BANNER ===================== */}
-            <div id="stats-section" className="relative w-full overflow-hidden bg-[#1a120b] group shadow-inner">
+            {/* ===================== STATS BANNER (Palet Warna Biru) ===================== */}
+            <div id="stats-section" className="relative w-full overflow-hidden bg-[#001F3F] group shadow-inner">
               <img
                 alt="Ilustrasi Lanskap Geosfer Nusantara"
-                className="object-cover object-center pointer-events-none transition-transform duration-1000 ease-out group-hover:scale-102"
+                className="object-cover object-center pointer-events-none transition-transform duration-1000 ease-out group-hover:scale-102 opacity-85"
                 style={{
                   position: "absolute",
                   height: "100%",
@@ -181,9 +181,9 @@ export default function HomePage() {
                 }}
                 src="/images/stats-geosfer-bg.jpg"
               />
-              <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/40 to-black/60" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/65 pointer-events-none" />
-              <div className="absolute inset-0 bg-radial-[circle_at_center] from-transparent via-black/20 to-black/50 pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#001F3F]/75 via-[#003B5C]/45 to-[#001F3F]/75" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#001F3F]/80 via-transparent to-[#001F3F]/80 pointer-events-none" />
+              <div className="absolute inset-0 bg-radial-[circle_at_center] from-transparent via-[#001F3F]/25 to-[#001F3F]/65 pointer-events-none" />
 
               <div className="relative z-10 w-full px-4 sm:px-6 lg:px-12">
                 <div className="w-full max-w-7xl mx-auto py-24 sm:py-28 lg:py-32">
@@ -266,20 +266,20 @@ export default function HomePage() {
           </section>
 
           {/* ===================== SECTION 2: FITUR UNGGULAN ===================== */}
-          <section id="fitur-menarik" className="relative w-full bg-white text-[#1F1713] pt-16 sm:pt-20 pb-20 sm:pb-28 px-4 sm:px-6 lg:px-12 select-none">
+          <section id="fitur-menarik" className="relative w-full bg-white text-black pt-16 sm:pt-20 pb-20 sm:pb-28 px-4 sm:px-6 lg:px-12 select-none">
             <div className="w-full max-w-7xl mx-auto space-y-8 sm:space-y-10">
               {/* Heading */}
               <div className="text-center max-w-3xl mx-auto">
-                <h2 className="font-sans text-3xl sm:text-4xl lg:text-[42px] tracking-tight leading-tight text-[#1F1713]">
-                  <span className="font-normal text-[#5C4A3E]">Fitur Unggulan </span>
-                  <span className="font-bold text-[#1F1713]">MMI Geografi Kelas X</span>
+                <h2 className="font-sans text-3xl sm:text-4xl lg:text-[42px] tracking-tight leading-tight text-black">
+                  <span className="font-normal text-black/80">Fitur Unggulan </span>
+                  <span className="font-bold text-black">MMI Geografi Kelas X</span>
                 </h2>
               </div>
 
               {/* Two Feature Cards */}
               <div className="w-full grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-stretch">
                 {/* Card 1: Peta Tematik & Observasi Spasial */}
-                <div className="group relative rounded-3xl border border-[#EAE3D8] bg-[#FAF8F5] p-6 sm:p-8 lg:p-9 xl:p-10 flex flex-row items-center gap-5 sm:gap-8 lg:gap-7 xl:gap-9 shadow-[0_8px_30px_rgba(31,23,19,0.04)] hover:shadow-[0_16px_40px_rgba(31,23,19,0.08)] hover:border-[#D4C8B8] transition-all duration-300 hover:-translate-y-1">
+                <div className="group relative rounded-3xl border border-[#7FB3D5]/50 bg-[#EAEDED]/55 p-6 sm:p-8 lg:p-9 xl:p-10 flex flex-row items-center gap-5 sm:gap-8 lg:gap-7 xl:gap-9 shadow-[0_8px_30px_rgba(0,31,63,0.05)] hover:shadow-[0_16px_40px_rgba(0,59,92,0.1)] hover:border-[#005A8D]/60 transition-all duration-300 hover:-translate-y-1">
                   <div className="relative w-32 sm:w-44 md:w-48 lg:w-44 xl:w-52 h-44 sm:h-60 md:h-64 lg:h-60 xl:h-72 aspect-[3/4] shrink-0 rounded-3xl flex items-center justify-center select-none overflow-hidden">
                     <img
                       alt="Fitur Peta Tematik MMI Geografi"
@@ -289,17 +289,17 @@ export default function HomePage() {
                   </div>
                   <div className="flex-1 min-w-0 space-y-3 sm:space-y-4">
                     <div>
-                      <h3 className="font-sans text-xl sm:text-2xl lg:text-[23px] xl:text-[26px] font-bold text-[#1F1713] tracking-tight leading-tight whitespace-nowrap">
+                      <h3 className="font-sans text-xl sm:text-2xl lg:text-[23px] xl:text-[26px] font-bold text-black tracking-tight leading-tight whitespace-nowrap">
                         Peta Tematik &amp; Spasial
                       </h3>
-                      <p className="font-sans text-xs sm:text-sm md:text-[14px] text-[#5C4A3E] mt-1 leading-snug">
+                      <p className="font-sans text-xs sm:text-sm md:text-[14px] text-black/80 mt-1 leading-snug">
                         Eksplorasi Geospasial Skala Makro, Meso &amp; Mikro
                       </p>
                     </div>
                     <ul className="space-y-2.5 sm:space-y-3 pt-1">
-                      <li className="flex items-center gap-2.5 sm:gap-3 text-xs sm:text-sm md:text-[15px] font-medium text-[#2E241E] leading-snug">
+                      <li className="flex items-center gap-2.5 sm:gap-3 text-xs sm:text-sm md:text-[15px] font-medium text-black leading-snug">
                         <span
-                          className="w-4 h-4 sm:w-4.5 sm:h-4.5 bg-[#5C4A3E] inline-block shrink-0 transition-colors"
+                          className="w-4 h-4 sm:w-4.5 sm:h-4.5 bg-black inline-block shrink-0 transition-colors"
                           style={{
                             maskImage: "url(/map.svg)",
                             WebkitMaskImage: "url(/map.svg)",
@@ -314,9 +314,9 @@ export default function HomePage() {
                         />
                         <span>Peta Jalur Ring of Fire &amp; Seismisitas</span>
                       </li>
-                      <li className="flex items-center gap-2.5 sm:gap-3 text-xs sm:text-sm md:text-[15px] font-medium text-[#2E241E] leading-snug">
+                      <li className="flex items-center gap-2.5 sm:gap-3 text-xs sm:text-sm md:text-[15px] font-medium text-black leading-snug">
                         <span
-                          className="w-4 h-4 sm:w-4.5 sm:h-4.5 bg-[#5C4A3E] inline-block shrink-0 transition-colors"
+                          className="w-4 h-4 sm:w-4.5 sm:h-4.5 bg-black inline-block shrink-0 transition-colors"
                           style={{
                             maskImage: "url(/image-gallery.svg)",
                             WebkitMaskImage: "url(/image-gallery.svg)",
@@ -331,9 +331,9 @@ export default function HomePage() {
                         />
                         <span>Peta Angin Muson &amp; Iklim Indonesia</span>
                       </li>
-                      <li className="flex items-center gap-2.5 sm:gap-3 text-xs sm:text-sm md:text-[15px] font-medium text-[#2E241E] leading-snug">
+                      <li className="flex items-center gap-2.5 sm:gap-3 text-xs sm:text-sm md:text-[15px] font-medium text-black leading-snug">
                         <span
-                          className="w-4 h-4 sm:w-4.5 sm:h-4.5 bg-[#5C4A3E] inline-block shrink-0 transition-colors"
+                          className="w-4 h-4 sm:w-4.5 sm:h-4.5 bg-black inline-block shrink-0 transition-colors"
                           style={{
                             maskImage: "url(/pin.svg)",
                             WebkitMaskImage: "url(/pin.svg)",
@@ -348,9 +348,9 @@ export default function HomePage() {
                         />
                         <span>Wilayah Ruang Laut &amp; Batas ZEE</span>
                       </li>
-                      <li className="flex items-center gap-2.5 sm:gap-3 text-xs sm:text-sm md:text-[15px] font-medium text-[#2E241E] leading-snug">
+                      <li className="flex items-center gap-2.5 sm:gap-3 text-xs sm:text-sm md:text-[15px] font-medium text-black leading-snug">
                         <span
-                          className="w-4 h-4 sm:w-4.5 sm:h-4.5 bg-[#5C4A3E] inline-block shrink-0 transition-colors"
+                          className="w-4 h-4 sm:w-4.5 sm:h-4.5 bg-black inline-block shrink-0 transition-colors"
                           style={{
                             maskImage: "url(/badge.svg)",
                             WebkitMaskImage: "url(/badge.svg)",
@@ -365,9 +365,9 @@ export default function HomePage() {
                         />
                         <span>Biogeografi Garis Wallace &amp; Weber</span>
                       </li>
-                      <li className="flex items-center gap-2.5 sm:gap-3 text-xs sm:text-sm md:text-[15px] font-medium text-[#2E241E] leading-snug">
+                      <li className="flex items-center gap-2.5 sm:gap-3 text-xs sm:text-sm md:text-[15px] font-medium text-black leading-snug">
                         <span
-                          className="w-4 h-4 sm:w-4.5 sm:h-4.5 bg-[#5C4A3E] inline-block shrink-0 transition-colors"
+                          className="w-4 h-4 sm:w-4.5 sm:h-4.5 bg-black inline-block shrink-0 transition-colors"
                           style={{
                             maskImage: "url(/badge.svg)",
                             WebkitMaskImage: "url(/badge.svg)",
@@ -387,7 +387,7 @@ export default function HomePage() {
                 </div>
 
                 {/* Card 2: Ruang Belajar 6 Sfera */}
-                <div className="group relative rounded-3xl border border-[#EAE3D8] bg-[#FAF8F5] p-6 sm:p-8 lg:p-9 xl:p-10 flex flex-row items-center gap-5 sm:gap-8 lg:gap-7 xl:gap-9 shadow-[0_8px_30px_rgba(31,23,19,0.04)] hover:shadow-[0_16px_40px_rgba(31,23,19,0.08)] hover:border-[#D4C8B8] transition-all duration-300 hover:-translate-y-1">
+                <div className="group relative rounded-3xl border border-[#7FB3D5]/50 bg-[#EAEDED]/55 p-6 sm:p-8 lg:p-9 xl:p-10 flex flex-row items-center gap-5 sm:gap-8 lg:gap-7 xl:gap-9 shadow-[0_8px_30px_rgba(0,31,63,0.05)] hover:shadow-[0_16px_40px_rgba(0,59,92,0.1)] hover:border-[#005A8D]/60 transition-all duration-300 hover:-translate-y-1">
                   <div className="relative w-32 sm:w-44 md:w-48 lg:w-44 xl:w-52 h-44 sm:h-60 md:h-64 lg:h-60 xl:h-72 aspect-[3/4] shrink-0 rounded-3xl flex items-center justify-center select-none overflow-hidden">
                     <img
                       alt="Fitur Ruang Belajar 6 Sfera"
@@ -397,17 +397,17 @@ export default function HomePage() {
                   </div>
                   <div className="flex-1 min-w-0 space-y-3 sm:space-y-4">
                     <div>
-                      <h3 className="font-sans text-xl sm:text-2xl lg:text-[23px] xl:text-[26px] font-bold text-[#1F1713] tracking-tight leading-tight whitespace-nowrap">
+                      <h3 className="font-sans text-xl sm:text-2xl lg:text-[23px] xl:text-[26px] font-bold text-black tracking-tight leading-tight whitespace-nowrap">
                         Ruang Belajar 6 Sfera
                       </h3>
-                      <p className="font-sans text-xs sm:text-sm md:text-[14px] text-[#5C4A3E] mt-1 leading-snug">
+                      <p className="font-sans text-xs sm:text-sm md:text-[14px] text-black/80 mt-1 leading-snug">
                         Modul Multimedia Terpadu &amp; Asesmen Kuis C4
                       </p>
                     </div>
                     <ul className="space-y-2.5 sm:space-y-3 pt-1">
-                      <li className="flex items-center gap-2.5 sm:gap-3 text-xs sm:text-sm md:text-[15px] font-medium text-[#2E241E] leading-snug">
+                      <li className="flex items-center gap-2.5 sm:gap-3 text-xs sm:text-sm md:text-[15px] font-medium text-black leading-snug">
                         <span
-                          className="w-4 h-4 sm:w-4.5 sm:h-4.5 bg-[#5C4A3E] inline-block shrink-0 transition-colors"
+                          className="w-4 h-4 sm:w-4.5 sm:h-4.5 bg-black inline-block shrink-0 transition-colors"
                           style={{
                             maskImage: "url(/book.svg)",
                             WebkitMaskImage: "url(/book.svg)",
@@ -422,9 +422,9 @@ export default function HomePage() {
                         />
                         <span>Video YouTube Tersemat 6 Bab Acuan</span>
                       </li>
-                      <li className="flex items-center gap-2.5 sm:gap-3 text-xs sm:text-sm md:text-[15px] font-medium text-[#2E241E] leading-snug">
+                      <li className="flex items-center gap-2.5 sm:gap-3 text-xs sm:text-sm md:text-[15px] font-medium text-black leading-snug">
                         <span
-                          className="w-4 h-4 sm:w-4.5 sm:h-4.5 bg-[#5C4A3E] inline-block shrink-0 transition-colors"
+                          className="w-4 h-4 sm:w-4.5 sm:h-4.5 bg-black inline-block shrink-0 transition-colors"
                           style={{
                             maskImage: "url(/quiz.svg)",
                             WebkitMaskImage: "url(/quiz.svg)",
@@ -439,9 +439,9 @@ export default function HomePage() {
                         />
                         <span>Audio Narasi Laporan Cuaca &amp; Alam</span>
                       </li>
-                      <li className="flex items-center gap-2.5 sm:gap-3 text-xs sm:text-sm md:text-[15px] font-medium text-[#2E241E] leading-snug">
+                      <li className="flex items-center gap-2.5 sm:gap-3 text-xs sm:text-sm md:text-[15px] font-medium text-black leading-snug">
                         <span
-                          className="w-4 h-4 sm:w-4.5 sm:h-4.5 bg-[#5C4A3E] inline-block shrink-0 transition-colors"
+                          className="w-4 h-4 sm:w-4.5 sm:h-4.5 bg-black inline-block shrink-0 transition-colors"
                           style={{
                             maskImage: "url(/start-up.svg)",
                             WebkitMaskImage: "url(/start-up.svg)",
@@ -456,9 +456,9 @@ export default function HomePage() {
                         />
                         <span>Diagram Irisan Melintang Geosfer</span>
                       </li>
-                      <li className="flex items-center gap-2.5 sm:gap-3 text-xs sm:text-sm md:text-[15px] font-medium text-[#2E241E] leading-snug">
+                      <li className="flex items-center gap-2.5 sm:gap-3 text-xs sm:text-sm md:text-[15px] font-medium text-black leading-snug">
                         <span
-                          className="w-4 h-4 sm:w-4.5 sm:h-4.5 bg-[#5C4A3E] inline-block shrink-0 transition-colors"
+                          className="w-4 h-4 sm:w-4.5 sm:h-4.5 bg-black inline-block shrink-0 transition-colors"
                           style={{
                             maskImage: "url(/user.svg)",
                             WebkitMaskImage: "url(/user.svg)",
@@ -473,9 +473,9 @@ export default function HomePage() {
                         />
                         <span>Bank Soal Kontekstual Level C4 (HOTS)</span>
                       </li>
-                      <li className="flex items-center gap-2.5 sm:gap-3 text-xs sm:text-sm md:text-[15px] font-medium text-[#2E241E] leading-snug">
+                      <li className="flex items-center gap-2.5 sm:gap-3 text-xs sm:text-sm md:text-[15px] font-medium text-black leading-snug">
                         <span
-                          className="w-4 h-4 sm:w-4.5 sm:h-4.5 bg-[#5C4A3E] inline-block shrink-0 transition-colors"
+                          className="w-4 h-4 sm:w-4.5 sm:h-4.5 bg-black inline-block shrink-0 transition-colors"
                           style={{
                             maskImage: "url(/briefcase.svg)",
                             WebkitMaskImage: "url(/briefcase.svg)",
@@ -495,12 +495,12 @@ export default function HomePage() {
                 </div>
               </div>
 
-              {/* Collaboration CTA Banner */}
-              <div className="w-full relative overflow-hidden rounded-3xl border border-[#2E221A] bg-[#140F0C] p-7 sm:p-9 lg:p-12 shadow-[0_16px_50px_rgba(20,15,12,0.22)] hover:border-[#4A382C] transition-all duration-300">
-                <div className="absolute top-0 left-0 bottom-0 w-full sm:w-4/5 md:w-3/5 lg:w-[55%] pointer-events-none select-none overflow-hidden">
+              {/* Collaboration CTA Banner (Palet Warna Biru) */}
+              <div className="w-full relative overflow-hidden rounded-3xl border border-[#005A8D]/40 bg-[#001F3F] p-7 sm:p-9 lg:p-12 shadow-[0_16px_50px_rgba(0,31,63,0.28)] hover:border-[#7FB3D5]/50 transition-all duration-300">
+                <div className="absolute top-0 left-0 bottom-0 w-full sm:w-4/5 md:w-3/5 lg:w-[58%] pointer-events-none select-none overflow-hidden">
                   <img
                     alt="Kolaborasi Edukasi Geografi SMAN 1 Mejayan dan UNESA"
-                    className="object-cover object-left opacity-75 sm:opacity-85 transition-opacity"
+                    className="object-cover object-left opacity-80 sm:opacity-90 transition-opacity"
                     style={{
                       position: "absolute",
                       height: "100%",
@@ -512,22 +512,22 @@ export default function HomePage() {
                     }}
                     src="/images/cta-geosfer-collab.jpg"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-r from-[#140F0C]/25 via-[#140F0C]/75 via-45% to-[#140F0C]" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#140F0C]/40 via-transparent to-[#140F0C]/40" />
+                  <div className="absolute inset-0 bg-gradient-to-r from-[#001F3F]/20 via-[#001F3F]/75 via-55% to-[#001F3F]" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#001F3F]/40 via-transparent to-[#001F3F]/40" />
                 </div>
 
                 <div className="relative z-10 w-full flex flex-col lg:flex-row lg:items-center justify-between gap-6 lg:gap-8">
-                  <h3 className="font-sans text-2xl sm:text-3xl lg:text-[36px] font-bold text-white tracking-tight leading-tight max-w-xl drop-shadow-[0_3px_14px_rgba(0,0,0,0.9)]">
-                    <span className="font-normal text-[#C8BDB3]">Mari Jelajahi Dinamika Geosfer Bersama </span>
+                  <h3 className="font-sans text-2xl sm:text-3xl lg:text-[36px] font-bold text-white tracking-tight leading-tight max-w-xl drop-shadow-[0_3px_14px_rgba(0,31,63,0.9)]">
+                    <span className="font-normal text-[#7FB3D5]">Mari Jelajahi Dinamika Geosfer Bersama </span>
                     <span className="block sm:inline">{appConfig.targetSchool.name} &amp; UNESA</span>
                   </h3>
                   <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 shrink-0">
                     <Link
-                      className="inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3 sm:py-3.5 rounded-full bg-white text-[#140F0C] font-sans font-semibold text-xs sm:text-sm tracking-wide transition-transform duration-200 hover:scale-105 active:scale-95 shadow-md cursor-pointer whitespace-nowrap"
+                      className="inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3 sm:py-3.5 rounded-full bg-white text-black font-sans font-semibold text-xs sm:text-sm tracking-wide transition-transform duration-200 hover:scale-105 active:scale-95 shadow-md cursor-pointer whitespace-nowrap"
                       href="/ruang-belajar"
                     >
                       <span
-                        className="w-4 h-4 bg-[#140F0C] inline-block shrink-0"
+                        className="w-4 h-4 bg-black inline-block shrink-0"
                         style={{
                           maskImage: "url(/briefcase.svg)",
                           WebkitMaskImage: "url(/briefcase.svg)",
@@ -543,8 +543,8 @@ export default function HomePage() {
                       <span>Mulai Belajar 6 Sfera</span>
                     </Link>
                     <Link
-                      className="inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3 sm:py-3.5 rounded-full bg-white/10 text-white border border-white/25 backdrop-blur-sm font-sans font-medium text-xs sm:text-sm tracking-wide transition-transform duration-200 hover:scale-105 active:scale-95 shadow-sm cursor-pointer whitespace-nowrap"
-                      href="/jelajah-budaya"
+                      className="inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3 sm:py-3.5 rounded-full bg-[#005A8D]/35 text-white border border-[#7FB3D5]/40 backdrop-blur-sm font-sans font-medium text-xs sm:text-sm tracking-wide transition-transform duration-200 hover:bg-[#005A8D]/55 hover:scale-105 active:scale-95 shadow-sm cursor-pointer whitespace-nowrap"
+                      href="/ruang-belajar"
                     >
                       <span
                         className="w-4 h-4 bg-white inline-block shrink-0"
@@ -560,7 +560,7 @@ export default function HomePage() {
                         }}
                         aria-hidden="true"
                       />
-                      <span>Akses Peta Tematik</span>
+                      <span>Akses Ruang Belajar</span>
                     </Link>
                   </div>
                 </div>

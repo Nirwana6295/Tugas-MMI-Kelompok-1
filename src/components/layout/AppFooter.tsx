@@ -15,10 +15,10 @@ export function AppFooter() {
   ];
 
   return (
-    <footer className="relative w-full bg-[#16110E] text-[#EAE3D8] border-t border-[#EAE3D8]/10 pt-16 sm:pt-20 pb-12 px-4 sm:px-6 lg:px-12 select-none">
+    <footer className="relative w-full bg-[#001F3F] text-[#EAEDED] border-t border-[#7FB3D5]/20 pt-16 sm:pt-20 pb-12 px-4 sm:px-6 lg:px-12 select-none">
       {/* Top Ambient Glow */}
       <div
-        className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-24 bg-gradient-to-b from-[#B84A28]/10 to-transparent blur-3xl pointer-events-none"
+        className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-24 bg-gradient-to-b from-[#005A8D]/30 to-transparent blur-3xl pointer-events-none"
         aria-hidden="true"
       />
 
@@ -28,33 +28,33 @@ export function AppFooter() {
           <div className="lg:col-span-2 space-y-4">
             <Link className="inline-block group" href="/">
               <div className="font-sans text-xl sm:text-2xl tracking-wide">
-                <span className="font-normal text-white/80">MMI Geografi </span>
+                <span className="font-normal text-[#7FB3D5]">MMI Geografi </span>
                 <span className="font-bold text-white">Kelas X SMA</span>
               </div>
             </Link>
-            <p className="font-sans text-xs sm:text-sm text-[#C8BDB3] leading-relaxed max-w-sm">
+            <p className="font-sans text-xs sm:text-sm text-[#EAEDED]/85 leading-relaxed max-w-sm">
               Multimedia Interaktif Berbasis Website bertema{" "}
               <strong className="text-white">Dinamika Geosfer</strong> untuk peserta didik{" "}
               <strong className="text-white">{appConfig.targetSchool.name}</strong>. Dikembangkan oleh tim{" "}
               <strong className="text-white">{appConfig.institution}</strong>.
             </p>
-            <div className="pt-2 text-[11px] text-[#A89D93] space-y-1">
-              <p className="font-semibold text-white/90">Tim Penyusun UNESA (2026):</p>
+            <div className="pt-2 text-[11px] text-[#7FB3D5] space-y-1">
+              <p className="font-semibold text-white">Tim Penyusun UNESA (2026):</p>
               <p>{appConfig.teamMembers.map((m) => m.name).join(" • ")}</p>
             </div>
           </div>
 
           {/* 6 Sfera */}
           <div className="space-y-4">
-            <h4 className="font-sans text-sm font-bold tracking-wider uppercase text-white/95">
+            <h4 className="font-sans text-sm font-bold tracking-wider uppercase text-white">
               6 Bab Geosfer
             </h4>
-            <ul className="space-y-2.5 text-xs sm:text-sm text-[#C8BDB3]">
+            <ul className="space-y-2.5 text-xs sm:text-sm text-[#EAEDED]/80">
               {sferas.map((sfera) => (
                 <li key={sfera.name}>
                   <Link
                     href={sfera.href}
-                    className="hover:text-white transition-colors block py-0.5 text-left cursor-pointer active:scale-95"
+                    className="hover:text-[#7FB3D5] transition-colors block py-0.5 text-left cursor-pointer active:scale-95"
                   >
                     {sfera.name}
                   </Link>
@@ -65,13 +65,13 @@ export function AppFooter() {
 
           {/* Fitur Utama */}
           <div className="space-y-4">
-            <h4 className="font-sans text-sm font-bold tracking-wider uppercase text-white/95">
+            <h4 className="font-sans text-sm font-bold tracking-wider uppercase text-white">
               Fitur Utama
             </h4>
-            <ul className="space-y-2.5 text-xs sm:text-sm text-[#C8BDB3]">
+            <ul className="space-y-2.5 text-xs sm:text-sm text-[#EAEDED]/80">
               <li>
                 <Link
-                  className="hover:text-white transition-colors block py-0.5"
+                  className="hover:text-[#7FB3D5] transition-colors block py-0.5"
                   href="/ruang-belajar"
                 >
                   Menu Materi (6 Sfera)
@@ -79,7 +79,7 @@ export function AppFooter() {
               </li>
               <li>
                 <Link
-                  className="hover:text-white transition-colors block py-0.5"
+                  className="hover:text-[#7FB3D5] transition-colors block py-0.5"
                   href="/ruang-belajar"
                 >
                   Kuis Evaluasi Kognitif C4
@@ -87,7 +87,7 @@ export function AppFooter() {
               </li>
               <li>
                 <Link
-                  className="hover:text-white transition-colors block py-0.5"
+                  className="hover:text-[#7FB3D5] transition-colors block py-0.5"
                   href="/tentang"
                 >
                   Profil Mitra &amp; Pengembang
@@ -98,19 +98,19 @@ export function AppFooter() {
 
           {/* Kontak & Sekolah */}
           <div className="space-y-4">
-            <h4 className="font-sans text-sm font-bold tracking-wider uppercase text-white/95">
+            <h4 className="font-sans text-sm font-bold tracking-wider uppercase text-white">
               Mitra &amp; Kontak
             </h4>
-            <div className="space-y-3 text-xs sm:text-sm text-[#C8BDB3]">
+            <div className="space-y-3 text-xs sm:text-sm text-[#EAEDED]/85">
               <p className="leading-relaxed">
                 <strong className="text-white block">{appConfig.targetSchool.name}</strong>
                 {appConfig.targetSchool.address}
               </p>
               <p>
-                <span className="font-bold text-[#C8BDB3]">Email: </span>
+                <span className="font-bold text-[#7FB3D5]">Email: </span>
                 <a
                   href={`mailto:${appConfig.contact.email}`}
-                  className="text-[#C8BDB3] no-underline hover:text-white transition-colors inline-block"
+                  className="text-[#EAEDED]/85 no-underline hover:text-white transition-colors inline-block"
                 >
                   {appConfig.contact.email}
                 </a>
@@ -120,7 +120,7 @@ export function AppFooter() {
                   href={`https://wa.me/62${appConfig.contact.phone.replace(/^0/, "").replace(/\s+/g, "")}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#C8BDB3] text-[#16110E] transition-transform duration-200 hover:scale-105 active:scale-95"
+                  className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#7FB3D5] text-[#001F3F] hover:bg-white transition-all duration-200 hover:scale-105 active:scale-95"
                   aria-label="WhatsApp Bantuan MMI Geografi"
                 >
                   <svg
@@ -138,7 +138,7 @@ export function AppFooter() {
         </div>
 
         {/* Bottom Line */}
-        <div className="border-t border-[#EAE3D8]/10 pt-8 text-center text-xs text-[#A89D93]">
+        <div className="border-t border-[#7FB3D5]/20 pt-8 text-center text-xs text-[#7FB3D5]">
           <p>© 2026 MMI Geografi Kelas X — SMA Negeri 1 Mejayan &amp; S-1 Teknologi Pendidikan UNESA. All Rights Reserved.</p>
         </div>
       </div>
