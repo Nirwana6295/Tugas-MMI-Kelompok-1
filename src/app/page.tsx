@@ -91,36 +91,36 @@ export default function HomePage() {
 
       <main className="relative min-h-screen bg-[#001F3F] flex flex-col">
         {/* ===================== HERO SECTION (Sticky Parallax) ===================== */}
-        <section className="sticky top-16 sm:top-20 z-0 w-full h-[calc(100vh-4rem)] sm:h-[calc(100vh-5rem)] min-h-[640px] max-h-[960px] overflow-hidden bg-[#001F3F] select-none flex flex-col justify-start">
-          {/* Full-bleed Space & Indonesian Archipelago Horizon Background */}
+        <section className="sticky top-16 sm:top-20 z-0 w-full h-[calc(100vh-4rem)] sm:h-[calc(100vh-5rem)] min-h-[640px] max-h-[960px] overflow-hidden bg-gradient-to-b from-[#001F3F] via-[#003B5C] to-[#005A8D] select-none flex flex-col justify-start">
+          {/* Full-bleed Space & Indonesian Archipelago Geography Horizon Background */}
           <div
             className="absolute inset-0 z-0 pointer-events-none overflow-hidden will-change-transform"
             style={{
               transform: `translate3d(0, ${Math.min(scrollY * 0.14, 120)}px, 0) scale(${1 + Math.min(scrollY * 0.00015, 0.08)})`,
             }}
           >
+            {/* Subtle Horizon Atmospheric Light Ray (Matching Image 1) */}
+            <div className="absolute inset-x-0 bottom-[32%] h-[45%] bg-radial-[ellipse_at_68%_100%] from-[#7FB3D5]/25 via-[#005A8D]/10 to-transparent pointer-events-none" />
+            {/* Subtle Stars in Deep Navy Sky */}
+            <div className="absolute inset-x-0 top-0 h-[48%] pointer-events-none overflow-hidden">
+              <span className="absolute top-[16%] left-[15%] w-1 h-1 rounded-full bg-white/75 animate-pulse" />
+              <span className="absolute top-[26%] left-[27%] w-1 h-1 rounded-full bg-[#7FB3D5]/70 animate-pulse [animation-delay:0.7s]" />
+              <span className="absolute top-[14%] left-[48%] w-1 h-1 rounded-full bg-white/65 animate-pulse [animation-delay:1.3s]" />
+              <span className="absolute top-[20%] right-[32%] w-1 h-1 rounded-full bg-white/75 animate-pulse [animation-delay:0.4s]" />
+              <span className="absolute top-[18%] right-[14%] w-1.5 h-1.5 rounded-full bg-[#7FB3D5]/80 animate-pulse [animation-delay:0.9s]" />
+              <span className="absolute top-[34%] right-[8%] w-1 h-1 rounded-full bg-white/60 animate-pulse [animation-delay:1.5s]" />
+            </div>
+            {/* Geography-themed Curved Indonesian Archipelago */}
             <img
               alt="Ilustrasi 2D Kepulauan Geosfer Indonesia"
               src="/images/hero-geosfer-2d-illustrasi.jpg"
-              className="w-full h-full object-cover object-[center_74%] contrast-[1.15] saturate-[1.28] brightness-[0.95] select-none pointer-events-none"
+              className="absolute inset-x-0 bottom-0 w-full h-[320px] sm:h-[380px] md:h-[440px] lg:h-[490px] object-cover object-top contrast-[1.08] saturate-[1.15] select-none pointer-events-none [mask-image:linear-gradient(to_bottom,transparent_0%,black_14%,black_100%)]"
             />
-            {/* Clean Deep-Navy Starry Sky Blend on Upper Half */}
-            <div className="absolute inset-x-0 top-0 h-[44%] bg-gradient-to-b from-[#001F3F] via-[#001F3F]/92 via-60% to-transparent pointer-events-none" />
-            {/* Subtle Twinkling Stars in Deep Navy Sky */}
-            <div className="absolute inset-x-0 top-0 h-[42%] pointer-events-none overflow-hidden">
-              <span className="absolute top-[18%] left-[12%] w-1 h-1 rounded-full bg-white/80 animate-pulse" />
-              <span className="absolute top-[28%] left-[24%] w-1.5 h-1.5 rounded-full bg-[#7FB3D5]/80 animate-pulse [animation-delay:0.6s]" />
-              <span className="absolute top-[14%] left-[42%] w-1 h-1 rounded-full bg-white/70 animate-pulse [animation-delay:1.2s]" />
-              <span className="absolute top-[22%] right-[35%] w-1 h-1 rounded-full bg-white/75 animate-pulse [animation-delay:0.4s]" />
-              <span className="absolute top-[16%] right-[18%] w-1.5 h-1.5 rounded-full bg-[#7FB3D5]/85 animate-pulse [animation-delay:0.9s]" />
-              <span className="absolute top-[32%] right-[10%] w-1 h-1 rounded-full bg-white/70 animate-pulse [animation-delay:1.5s]" />
-              <span className="absolute top-[36%] left-[8%] w-1 h-1 rounded-full bg-[#7FB3D5]/70 animate-pulse [animation-delay:1.1s]" />
-            </div>
             {/* Soft Bottom Transition towards White Sheet */}
-            <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-white/70 via-white/15 to-transparent pointer-events-none" />
+            <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white/75 via-white/15 to-transparent pointer-events-none" />
           </div>
 
-          {/* Centered Typewriter Headline with Smooth Scroll Fade & Parallax */}
+          {/* Centered Typewriter Headline with Smooth Scroll Fade & Wider Line Spacing */}
           <div
             className="relative z-20 w-full flex flex-col items-center justify-start text-center px-6 sm:px-10 lg:px-14 xl:px-16 pt-16 sm:pt-20 md:pt-24 lg:pt-28 pointer-events-none will-change-transform"
             style={{
@@ -128,8 +128,8 @@ export default function HomePage() {
               opacity: Math.max(0, 1 - scrollY / 340),
             }}
           >
-            <div className="w-full max-w-4xl mx-auto flex flex-col items-center justify-center min-h-[100px] sm:min-h-[120px] md:min-h-[135px] text-center pointer-events-auto">
-              <h1 className="font-sans text-2xl sm:text-3xl md:text-4xl lg:text-[44px] xl:text-[48px] font-medium tracking-[-0.02em] text-white leading-[1.24] w-full text-center break-words [text-shadow:0_4px_24px_rgba(0,31,63,0.9)]">
+            <div className="w-full max-w-4xl mx-auto flex flex-col items-center justify-center min-h-[110px] sm:min-h-[130px] md:min-h-[150px] text-center pointer-events-auto">
+              <h1 className="font-sans text-2xl sm:text-3xl md:text-4xl lg:text-[44px] xl:text-[48px] font-medium tracking-[-0.015em] text-white leading-[1.52] w-full text-center break-words [text-shadow:0_4px_24px_rgba(0,31,63,0.9)]">
                 <span translate="no" className="notranslate whitespace-pre-line">
                   {displayText}
                   <span
