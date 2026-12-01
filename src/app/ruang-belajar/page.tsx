@@ -414,7 +414,7 @@ export default function RuangBelajarPage() {
                       </span>
                     </div>
 
-                    <ul className="max-h-[125px] overflow-y-auto pr-1.5 space-y-2">
+                    <ul className="max-h-[125px] overflow-y-auto pr-1.5 space-y-2 thin-scrollbar">
                       {currentChapter.references.map((refItem, rIdx) => (
                         <li
                           key={rIdx}

@@ -41,6 +41,30 @@ body {
   contain: paint;
 }
 
+/* Ultra-thin aesthetic scrollbar for light cards */
+.thin-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #D4C8B8 transparent;
+}
+
+.thin-scrollbar::-webkit-scrollbar {
+  width: 3px;
+  height: 3px;
+}
+
+.thin-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.thin-scrollbar::-webkit-scrollbar-thumb {
+  background: #D4C8B8;
+  border-radius: 9999px;
+}
+
+.thin-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #A89D93;
+}
+
 /* Selection */
 ::selection {
   background-color: #B84A28;
