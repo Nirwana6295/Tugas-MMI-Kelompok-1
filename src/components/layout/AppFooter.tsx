@@ -3,15 +3,17 @@
 import React from "react";
 import Link from "next/link";
 import { appConfig } from "@/data/appConfig";
+import { useLanguage } from "@/context/LanguageContext";
 
 export function AppFooter() {
+  const { t } = useLanguage();
   const sferas = [
-    { name: "1. Dinamika Litosfer", href: "/ruang-belajar" },
-    { name: "2. Dinamika Pedosfer", href: "/ruang-belajar" },
-    { name: "3. Dinamika Atmosfer", href: "/ruang-belajar" },
-    { name: "4. Dinamika Hidrosfer", href: "/ruang-belajar" },
-    { name: "5. Dinamika Biosfer", href: "/ruang-belajar" },
-    { name: "6. Dinamika Antroposfer", href: "/ruang-belajar" },
+    { name: t("1. Dinamika Litosfer", "1. Lithosphere Dynamics"), href: "/ruang-belajar" },
+    { name: t("2. Dinamika Pedosfer", "2. Pedosphere Dynamics"), href: "/ruang-belajar" },
+    { name: t("3. Dinamika Atmosfer", "3. Atmosphere Dynamics"), href: "/ruang-belajar" },
+    { name: t("4. Dinamika Hidrosfer", "4. Hydrosphere Dynamics"), href: "/ruang-belajar" },
+    { name: t("5. Dinamika Biosfer", "5. Biosphere Dynamics"), href: "/ruang-belajar" },
+    { name: t("6. Dinamika Antroposfer", "6. Anthroposphere Dynamics"), href: "/ruang-belajar" },
   ];
 
   return (

@@ -8,27 +8,22 @@ import {
   BookOpen,
   Award,
   Play,
-  Volume2,
-  VolumeX,
   CheckCircle2,
   Lock,
   Unlock,
-  Sparkles,
   ArrowRight,
   ArrowLeft,
-  ChevronRight,
-  RotateCcw,
   Check,
   X,
-  FileText,
   AlertCircle,
   ExternalLink,
   Library,
   LogOut,
   User,
 } from "lucide-react";
-import { geosferChapters, GeosferChapter, SubMaterial } from "@/data/geosferData";
-import { c4QuizBank, QuizQuestion } from "@/data/quizData";
+import { geosferChapters } from "@/data/geosferData";
+import { c4QuizBank } from "@/data/quizData";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface StudentUser {
   name: string;
@@ -38,14 +33,17 @@ interface StudentUser {
   loggedInAt: string;
 }
 
+interface QuizAttemptRecord {
+  score: number;
+  answers: Record<string, "A" | "B" | "C" | "D">;
+  submittedAt: string;
+}
+
 export default function RuangBelajarPage() {
+  const { t } = useLanguage();
   const [activeTab, setActiveTab] = useState<"materi" | "kuis">("materi");
   const [selectedChapterIndex, setSelectedChapterIndex] = useState(0);
   const [selectedSubIndex, setSelectedSubIndex] = useState(0);
-
-  // Audio Player State
-  const [isPlayingAudio, setIsPlayingAudio] = useState(false);
-  const [audioElement, setAudioElement] = useState<HTMLAudioElement | null>(null);
 
   // Progress State (Client-Side Persistence via LocalStorage)
   const [completedSubMaterials, setCompletedSubMaterials] = useState<string[]>([]);
@@ -65,16 +63,19 @@ export default function RuangBelajarPage() {
   const [loginRole, setLoginRole] = useState("Siswa Kelas X");
   const [loginError, setLoginError] = useState("");
 
-  // Quiz State
+  // Quiz State & One-Time Attempt Persistence
   const [quizStarted, setQuizStarted] = useState(false);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [userAnswers, setUserAnswers] = useState<Record<string, "A" | "B" | "C" | "D">>({});
   const [quizSubmitted, setQuizSubmitted] = useState(false);
+  const [quizAttempts, setQuizAttempts] = useState<Record<string, QuizAttemptRecord>>({});
 
   const currentChapter = geosferChapters[selectedChapterIndex];
   const currentSub = currentChapter.subMaterials[selectedSubIndex];
+  const attemptKey = currentUser ? `${currentUser.email.toLowerCase()}_${currentChapter.id}` : currentChapter.id;
+  const existingAttempt = quizAttempts[attemptKey];
 
-  // Load user auth, registered users list & progress from localStorage
+  // Load user auth, registered users list, quiz attempts & progress from localStorage
   useEffect(() => {
     try {
       const savedRegistered = localStorage.getItem("geospatialx_registered_users");
@@ -103,6 +104,11 @@ export default function RuangBelajarPage() {
         if (parsed.student_name && !savedUser) {
           setStudentName(parsed.student_name);
         }
+      }
+
+      const savedAttempts = localStorage.getItem("geospatialx_quiz_attempts");
+      if (savedAttempts) {
+        setQuizAttempts(JSON.parse(savedAttempts));
       }
     } catch (e) {
       console.warn("Could not load from localStorage", e);
@@ -243,41 +249,37 @@ export default function RuangBelajarPage() {
     (q) => q.chapter_id === currentChapter.id
   );
 
-  // Audio Play/Pause Handler
-  const toggleAudio = (url: string) => {
-    if (isPlayingAudio && audioElement) {
-      audioElement.pause();
-      setIsPlayingAudio(false);
-    } else {
-      if (audioElement) {
-        audioElement.pause();
-      }
-      const audio = new Audio(url);
-      audio.play();
-      audio.onended = () => setIsPlayingAudio(false);
-      setAudioElement(audio);
-      setIsPlayingAudio(true);
-    }
-  };
-
-  // Stop audio when changing chapter or tab
-  useEffect(() => {
-    if (audioElement) {
-      audioElement.pause();
-      setIsPlayingAudio(false);
-    }
-  }, [selectedChapterIndex, activeTab]);
-
   // Calculate Quiz Score
-  const calculateScore = () => {
+  const calculateScore = (answersMap: Record<string, "A" | "B" | "C" | "D"> = userAnswers) => {
     if (chapterQuestions.length === 0) return 0;
     let correct = 0;
     chapterQuestions.forEach((q) => {
-      if (userAnswers[q.question_id] === q.correct_option) {
+      if (answersMap[q.question_id] === q.correct_option) {
         correct++;
       }
     });
     return Math.round((correct / chapterQuestions.length) * 100);
+  };
+
+  // Submit Quiz (1-Time Only, Locked After Submission)
+  const handleQuizSubmit = () => {
+    const finalScore = calculateScore(userAnswers);
+    const attempt: QuizAttemptRecord = {
+      score: finalScore,
+      answers: { ...userAnswers },
+      submittedAt: new Date().toISOString(),
+    };
+    const updatedAttempts = {
+      ...quizAttempts,
+      [attemptKey]: attempt,
+    };
+    setQuizAttempts(updatedAttempts);
+    setQuizSubmitted(true);
+    try {
+      localStorage.setItem("geospatialx_quiz_attempts", JSON.stringify(updatedAttempts));
+    } catch (err) {
+      console.warn("Could not save quiz attempt", err);
+    }
   };
 
   if (!authLoaded) {
@@ -587,59 +589,78 @@ export default function RuangBelajarPage() {
     <>
       <AppNavbar />
 
-      <main className="w-full min-h-screen bg-white text-[#1F1713] select-none">
+      <main className="w-full min-h-screen bg-white text-black select-none">
         {/* ================= HEADER HUB (FR-02) ================= */}
-        <section className="w-full bg-[#FAF8F5] border-b border-[#EAE3D8] pt-10 pb-8 px-4 sm:px-6 lg:px-12">
+        <section className="w-full bg-[#EAEDED]/55 border-b border-[#7FB3D5]/40 pt-10 pb-8 px-4 sm:px-6 lg:px-12">
           <div className="w-full max-w-7xl mx-auto space-y-5">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#EAE3D8] text-[11px] font-medium text-[#5C4A3E] mb-2">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#7FB3D5]/50 text-[11px] font-medium text-black/80 mb-2">
                   <User className="w-3.5 h-3.5 text-[#005A8D]" />
                   <span>
-                    <strong className="text-[#1F1713]">{currentUser.name}</strong> • {currentUser.role}
+                    <strong className="text-black">{currentUser.name}</strong> • {currentUser.role}
                   </span>
                   <button
                     type="button"
                     onClick={handleLogout}
-                    className="ml-1.5 inline-flex items-center gap-1 text-[#B84A28] hover:underline font-semibold cursor-pointer"
-                    title="Keluar atau ganti pengguna"
+                    className="ml-1.5 inline-flex items-center gap-1 text-[#005A8D] hover:underline font-semibold cursor-pointer"
+                    title={t("Keluar atau ganti pengguna", "Log out or switch account")}
                   >
                     <LogOut className="w-3 h-3" />
-                    <span>Keluar</span>
+                    <span>{t("Keluar", "Logout")}</span>
                   </button>
                 </div>
-                <h1 className="font-sans text-3xl sm:text-4xl lg:text-[42px] tracking-tight leading-tight text-[#1F1713]">
-                  <span className="font-normal text-[#5C4A3E]">Ruang Belajar </span>
-                  <span className="font-bold text-[#1F1713]">Dinamika Geosfer</span>
+                <h1 className="font-sans text-3xl sm:text-4xl lg:text-[42px] tracking-tight leading-tight text-black">
+                  <span className="font-normal text-black/80">{t("Ruang Belajar ", "Learning Space ")}</span>
+                  <span className="font-bold text-black">{t("Dinamika Geosfer", "Geosphere Dynamics")}</span>
                 </h1>
-                <p className="font-sans text-xs sm:text-sm text-[#5C4A3E] max-w-xl mt-1">
-                  Kajian komprehensif 6 Sfera Kebumian dengan video acuan tersemat, audio narasi, diagram irisan melintang, dan evaluasi kognitif level C4.
+                <p className="font-sans text-xs sm:text-sm text-black/80 max-w-xl mt-1">
+                  {t(
+                    "Kajian komprehensif 6 Sfera Kebumian dengan video acuan tersemat, referensi ilmiah terverifikasi, dan evaluasi kognitif level C4.",
+                    "Comprehensive study of 6 Earth Spheres featuring embedded reference videos, verified scientific literature, and C4 analytical assessment."
+                  )}
                 </p>
               </div>
 
               {/* Mode Switcher Tabs */}
-              <div className="flex items-center p-1.5 rounded-full bg-white border border-[#EAE3D8] shadow-sm self-start md:self-auto">
+              <div className="flex items-center p-1.5 rounded-full bg-white border border-[#7FB3D5]/50 shadow-sm self-start md:self-auto">
                 <button
                   onClick={() => setActiveTab("materi")}
-                  className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold transition-all ${
+                  className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
                     activeTab === "materi"
-                      ? "bg-[#1F1713] text-white shadow-sm"
-                      : "text-[#5C4A3E] hover:text-[#1F1713]"
+                      ? "bg-[#001F3F] text-white shadow-sm"
+                      : "text-black/75 hover:text-black"
                   }`}
                 >
                   <BookOpen className="w-3.5 h-3.5" />
-                  <span>Menu Materi (6 Sfera)</span>
+                  <span>{t("Menu Materi (6 Sfera)", "Materials (6 Spheres)")}</span>
                 </button>
                 <button
-                  onClick={() => setActiveTab("kuis")}
+                  onClick={() => {
+                    if (isChapterCompleted || existingAttempt) {
+                      setActiveTab("kuis");
+                    }
+                  }}
+                  disabled={!isChapterCompleted && !existingAttempt}
+                  title={
+                    !isChapterCompleted && !existingAttempt
+                      ? t("Selesaikan semua sub-materi terlebih dahulu untuk membuka kuis", "Complete all sub-materials first to unlock the quiz")
+                      : t("Buka Kuis Evaluasi (C4)", "Open Evaluation Quiz (C4)")
+                  }
                   className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold transition-all ${
-                    activeTab === "kuis"
-                      ? "bg-[#1F1713] text-white shadow-sm"
-                      : "text-[#5C4A3E] hover:text-[#1F1713]"
+                    !isChapterCompleted && !existingAttempt
+                      ? "text-black/40 cursor-not-allowed"
+                      : activeTab === "kuis"
+                      ? "bg-[#001F3F] text-white shadow-sm cursor-pointer"
+                      : "text-black/75 hover:text-black cursor-pointer"
                   }`}
                 >
-                  <Award className="w-3.5 h-3.5" />
-                  <span>Kuis Evaluasi (C4)</span>
+                  {!isChapterCompleted && !existingAttempt ? (
+                    <Lock className="w-3.5 h-3.5" />
+                  ) : (
+                    <Award className="w-3.5 h-3.5" />
+                  )}
+                  <span>{t("Kuis Evaluasi (C4)", "Evaluation Quiz (C4)")}</span>
                 </button>
               </div>
             </div>
@@ -651,8 +672,8 @@ export default function RuangBelajarPage() {
           <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-10 space-y-8">
             {/* 6 Chapters Selector Cards */}
             <div>
-              <p className="text-xs font-bold text-[#5C4A3E] uppercase tracking-wider mb-3">
-                Pilih Bab Dinamika Geosfer:
+              <p className="text-xs font-bold text-black/75 uppercase tracking-wider mb-3">
+                {t("Pilih Bab Dinamika Geosfer:", "Select Geosphere Chapter:")}
               </p>
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
                 {geosferChapters.map((chap, idx) => {
@@ -669,21 +690,21 @@ export default function RuangBelajarPage() {
                         setQuizStarted(false);
                         setQuizSubmitted(false);
                       }}
-                      className={`p-3 rounded-2xl border text-left transition-all ${
+                      className={`p-3 rounded-2xl border text-left transition-all cursor-pointer ${
                         isSelected
-                          ? "bg-[#FAF8F5] border-[#B84A28] shadow-sm ring-1 ring-[#B84A28]"
-                          : "bg-white border-[#EAE3D8] hover:border-[#D4C8B8]"
+                          ? "bg-[#EAEDED]/75 border-[#005A8D] shadow-sm ring-1 ring-[#005A8D]"
+                          : "bg-white border-[#7FB3D5]/40 hover:border-[#005A8D]/60"
                       }`}
                     >
                       <div className="flex items-center justify-between mb-1">
-                        <span className="text-[10px] font-bold text-[#5C4A3E] uppercase">
+                        <span className="text-[10px] font-bold text-[#005A8D] uppercase">
                           Sfera 0{idx + 1}
                         </span>
                         {chapDone && (
                           <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
                         )}
                       </div>
-                      <span className="font-sans text-sm font-bold text-[#1F1713] block truncate">
+                      <span className="font-sans text-sm font-bold text-black block truncate">
                         {chap.sphereName}
                       </span>
                     </button>
@@ -693,50 +714,28 @@ export default function RuangBelajarPage() {
             </div>
 
             {/* Chapter Header Card with Objectives (FR-03) */}
-            <div className="rounded-3xl border border-[#EAE3D8] bg-[#FAF8F5] p-6 sm:p-8 space-y-4">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div>
-                  <h2 className="font-sans text-2xl sm:text-3xl font-bold text-[#1F1713]">
-                    {currentChapter.title}
-                  </h2>
-                  <p className="text-xs sm:text-sm text-[#5C4A3E] mt-1 font-medium">
-                    {currentChapter.subtitle}
-                  </p>
-                </div>
-
-                {/* Audio Naration Player for Atmosfer & Biosfer (FR-04) */}
-                {currentChapter.audioNarrationUrl && (
-                  <button
-                    onClick={() => toggleAudio(currentChapter.audioNarrationUrl!)}
-                    className="self-start sm:self-center inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-[#EAE3D8] text-xs font-semibold text-[#1F1713] hover:bg-[#F2ECE1] transition-all shadow-sm"
-                  >
-                    {isPlayingAudio ? (
-                      <>
-                        <VolumeX className="w-4 h-4 text-[#B84A28] animate-pulse" />
-                        <span>Hentikan Audio Narasi</span>
-                      </>
-                    ) : (
-                      <>
-                        <Volume2 className="w-4 h-4 text-[#B84A28]" />
-                        <span>Putar Audio Narasi ({currentChapter.sphereName})</span>
-                      </>
-                    )}
-                  </button>
-                )}
+            <div className="rounded-3xl border border-[#7FB3D5]/50 bg-[#EAEDED]/55 p-6 sm:p-8 space-y-4">
+              <div>
+                <h2 className="font-sans text-2xl sm:text-3xl font-bold text-black">
+                  {currentChapter.title}
+                </h2>
+                <p className="text-xs sm:text-sm text-black/80 mt-1 font-medium">
+                  {currentChapter.subtitle}
+                </p>
               </div>
 
               {/* Learning Objective Box */}
-              <div className="p-4 rounded-2xl bg-white border border-[#EAE3D8] text-xs sm:text-sm text-[#5C4A3E] leading-relaxed">
-                <strong className="text-[#1F1713] block mb-1">
-                  Tujuan Pembelajaran Spesifik:
+              <div className="p-4 rounded-2xl bg-white border border-[#7FB3D5]/40 text-xs sm:text-sm text-black/85 leading-relaxed">
+                <strong className="text-black block mb-1">
+                  {t("Tujuan Pembelajaran Spesifik:", "Specific Learning Objective:")}
                 </strong>
                 {currentChapter.learningObjective}
               </div>
 
               {/* Sub-Material Pill Navigation */}
               <div className="flex flex-wrap items-center gap-2 pt-2">
-                <span className="text-xs font-semibold text-[#5C4A3E] mr-1">
-                  Sub-Materi:
+                <span className="text-xs font-semibold text-black/80 mr-1">
+                  {t("Sub-Materi:", "Sub-Materials:")}
                 </span>
                 {currentChapter.subMaterials.map((sub, sIdx) => {
                   const isSubActive = selectedSubIndex === sIdx;
@@ -745,10 +744,10 @@ export default function RuangBelajarPage() {
                     <button
                       key={sub.id}
                       onClick={() => setSelectedSubIndex(sIdx)}
-                      className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium transition-all ${
+                      className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer ${
                         isSubActive
-                          ? "bg-[#1F1713] text-white shadow-sm font-semibold"
-                          : "bg-white border border-[#EAE3D8] text-[#5C4A3E] hover:bg-[#F2ECE1] hover:text-[#1F1713]"
+                          ? "bg-[#001F3F] text-white shadow-sm font-semibold"
+                          : "bg-white border border-[#7FB3D5]/50 text-black/80 hover:bg-[#EAEDED] hover:text-black"
                       }`}
                     >
                       {isDone && <Check className="w-3 h-3 text-emerald-500" />}
@@ -763,22 +762,22 @@ export default function RuangBelajarPage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
               {/* Left Column: Explanatory Paragraphs */}
               <div className="lg:col-span-7 flex flex-col">
-                <div className="flex-1 flex flex-col justify-between rounded-3xl border border-[#EAE3D8] bg-white p-6 sm:p-8 space-y-6 shadow-sm">
+                <div className="flex-1 flex flex-col justify-between rounded-3xl border border-[#7FB3D5]/50 bg-white p-6 sm:p-8 space-y-6 shadow-sm">
                   <div className="space-y-6">
                     <div>
-                      <span className="text-xs font-bold text-[#B84A28] uppercase tracking-wider">
+                      <span className="text-xs font-bold text-[#005A8D] uppercase tracking-wider">
                         Materi Inti {selectedChapterIndex + 1}.{selectedSubIndex + 1}
                       </span>
-                      <h3 className="font-sans text-xl sm:text-2xl font-bold text-[#1F1713] mt-1">
+                      <h3 className="font-sans text-xl sm:text-2xl font-bold text-black mt-1">
                         {currentSub.title}
                       </h3>
-                      <p className="text-xs text-[#5C4A3E] mt-1 italic">
+                      <p className="text-xs text-black/70 mt-1 italic">
                         {currentSub.summary}
                       </p>
                     </div>
 
                     {/* Text Paragraphs */}
-                    <div className="space-y-3.5 text-xs sm:text-sm text-[#5C4A3E] leading-relaxed text-justify">
+                    <div className="space-y-3.5 text-xs sm:text-sm text-black/85 leading-relaxed text-justify">
                       {currentSub.paragraphs.map((para, pIdx) => (
                         <p key={pIdx}>{para}</p>
                       ))}
@@ -786,20 +785,20 @@ export default function RuangBelajarPage() {
                   </div>
 
                   {/* Completion Action */}
-                  <div className="pt-4 border-t border-[#EAE3D8] flex items-center justify-between">
+                  <div className="pt-4 border-t border-[#7FB3D5]/30 flex items-center justify-between">
                     <button
                       onClick={() => markSubMaterialCompleted(currentSub.id)}
-                      className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold transition-all shadow-sm ${
+                      className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold transition-all shadow-sm cursor-pointer ${
                         completedSubMaterials.includes(currentSub.id)
                           ? "bg-emerald-600 text-white"
-                          : "bg-[#1F1713] text-white hover:bg-[#B84A28]"
+                          : "bg-[#001F3F] text-white hover:bg-[#005A8D]"
                       }`}
                     >
                       <CheckCircle2 className="w-4 h-4" />
                       <span>
                         {completedSubMaterials.includes(currentSub.id)
-                          ? "Sub-Materi Selesai Dipelajari"
-                          : "Tandai Selesai Membaca"}
+                          ? t("Sub-Materi Selesai Dipelajari", "Sub-Material Completed")
+                          : t("Tandai Selesai Membaca", "Mark as Completed")}
                       </span>
                     </button>
 
@@ -808,8 +807,8 @@ export default function RuangBelajarPage() {
                       {selectedSubIndex > 0 && (
                         <button
                           onClick={() => setSelectedSubIndex(selectedSubIndex - 1)}
-                          className="p-2 rounded-full border border-[#EAE3D8] hover:bg-[#FAF8F5] text-[#5C4A3E]"
-                          title="Sebelumnya"
+                          className="p-2 rounded-full border border-[#7FB3D5]/50 hover:bg-[#EAEDED] text-black cursor-pointer"
+                          title={t("Sebelumnya", "Previous")}
                         >
                           <ArrowLeft className="w-4 h-4" />
                         </button>
@@ -820,9 +819,9 @@ export default function RuangBelajarPage() {
                             markSubMaterialCompleted(currentSub.id);
                             setSelectedSubIndex(selectedSubIndex + 1);
                           }}
-                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#FAF8F5] border border-[#EAE3D8] text-xs font-medium text-[#1F1713] hover:bg-[#F2ECE1]"
+                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#EAEDED]/70 border border-[#7FB3D5]/50 text-xs font-medium text-black hover:bg-[#EAEDED] cursor-pointer"
                         >
-                          <span>Lanjut</span>
+                          <span>{t("Lanjut", "Next")}</span>
                           <ArrowRight className="w-3.5 h-3.5" />
                         </button>
                       )}
@@ -834,20 +833,20 @@ export default function RuangBelajarPage() {
               {/* Right Column: Video Acuan, Referensi & Daftar Pustaka, dan Status Penyelesaian Bab */}
               <div className="lg:col-span-5 flex flex-col justify-between gap-5">
                 {/* YouTube Video Player (6 Tautan Acuan Utama) */}
-                <div className="rounded-3xl border border-[#EAE3D8] bg-white p-5 space-y-3 shadow-sm">
+                <div className="rounded-3xl border border-[#7FB3D5]/50 bg-white p-5 space-y-3 shadow-sm">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <Play className="w-4 h-4 text-[#B84A28]" />
-                      <span className="font-sans text-sm font-bold text-[#1F1713]">
-                        Video Pembelajaran Acuan
+                      <Play className="w-4 h-4 text-[#005A8D]" />
+                      <span className="font-sans text-sm font-bold text-black">
+                        {t("Video Pembelajaran Acuan", "Reference Learning Video")}
                       </span>
                     </div>
-                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-red-100 text-red-700">
+                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#EAEDED] border border-[#7FB3D5]/40 text-[#003B5C]">
                       YouTube Tersemat
                     </span>
                   </div>
 
-                  <div className="relative aspect-video w-full rounded-2xl overflow-hidden bg-black shadow-inner">
+                  <div className="relative aspect-video w-full rounded-2xl overflow-hidden bg-[#001F3F] shadow-inner">
                     <iframe
                       src={`https://www.youtube.com/embed/${currentChapter.youtubeId}?rel=0&modestbranding=1`}
                       title={`Video Pembelajaran ${currentChapter.title}`}
@@ -857,22 +856,22 @@ export default function RuangBelajarPage() {
                     />
                   </div>
 
-                  <p className="text-[11px] text-[#5C4A3E] leading-relaxed">
-                    ID Acuan: <code className="bg-stone-100 px-1.5 py-0.5 rounded font-mono">{currentChapter.youtubeId}</code>. Video diputar langsung di dalam aplikasi untuk memvisualisasikan fenomena geosfer bab {currentChapter.sphereName}.
+                  <p className="text-[11px] text-black/75 leading-relaxed">
+                    ID Acuan: <code className="bg-[#EAEDED] px-1.5 py-0.5 rounded font-mono text-black">{currentChapter.youtubeId}</code>. Video diputar langsung di dalam aplikasi untuk memvisualisasikan fenomena geosfer bab {currentChapter.sphereName}.
                   </p>
                 </div>
 
                 {/* Referensi, Artikel & Daftar Pustaka Card (Scrollable agar ringkas & sejajar) */}
                 {currentChapter.references && currentChapter.references.length > 0 && (
-                  <div className="rounded-3xl border border-[#EAE3D8] bg-white p-5 space-y-3 shadow-sm">
+                  <div className="rounded-3xl border border-[#7FB3D5]/50 bg-white p-5 space-y-3 shadow-sm">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        <Library className="w-4 h-4 text-[#B84A28]" />
-                        <span className="font-sans text-sm font-bold text-[#1F1713]">
-                          Referensi, Artikel &amp; Daftar Pustaka
+                        <Library className="w-4 h-4 text-[#005A8D]" />
+                        <span className="font-sans text-sm font-bold text-black">
+                          {t("Referensi, Artikel & Daftar Pustaka", "References, Articles & Bibliography")}
                         </span>
                       </div>
-                      <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#FAF8F5] border border-[#EAE3D8] text-[#5C4A3E]">
+                      <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#EAEDED] border border-[#7FB3D5]/40 text-[#003B5C]">
                         Gulir • {currentChapter.sphereName}
                       </span>
                     </div>
@@ -881,32 +880,32 @@ export default function RuangBelajarPage() {
                       {currentChapter.references.map((refItem, rIdx) => (
                         <li
                           key={rIdx}
-                          className="p-2.5 rounded-2xl bg-[#FAF8F5] border border-[#EAE3D8]/80 text-xs space-y-1 transition-colors hover:border-[#D4C8B8]"
+                          className="p-2.5 rounded-2xl bg-[#EAEDED]/55 border border-[#7FB3D5]/40 text-xs space-y-1 transition-colors hover:border-[#005A8D]/60"
                         >
                           <div className="flex items-start justify-between gap-2">
-                            <span className="font-semibold text-[#1F1713] leading-snug">
+                            <span className="font-semibold text-black leading-snug">
                               {refItem.title}
                             </span>
                             <span
                               className={`shrink-0 text-[9px] font-bold px-2 py-0.5 rounded-full ${
                                 refItem.type === "Artikel"
-                                  ? "bg-sky-100 text-sky-800"
-                                  : "bg-amber-100 text-amber-800"
+                                  ? "bg-[#7FB3D5]/30 text-[#001F3F]"
+                                  : "bg-[#001F3F]/10 text-[#003B5C]"
                               }`}
                             >
                               {refItem.type}
                             </span>
                           </div>
-                          <div className="flex items-center justify-between gap-2 text-[11px] text-[#5C4A3E]">
+                          <div className="flex items-center justify-between gap-2 text-[11px] text-black/75">
                             <span className="truncate">{refItem.source}</span>
                             {refItem.url && (
                               <a
                                 href={refItem.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1 font-semibold text-[#B84A28] hover:underline shrink-0"
+                                className="inline-flex items-center gap-1 font-semibold text-[#005A8D] hover:underline shrink-0"
                               >
-                                <span>Buka</span>
+                                <span>{t("Buka", "Open")}</span>
                                 <ExternalLink className="w-3 h-3" />
                               </a>
                             )}
@@ -918,41 +917,50 @@ export default function RuangBelajarPage() {
                 )}
 
                 {/* Gating Status Card (FR-06) */}
-                <div className="rounded-3xl border border-[#EAE3D8] bg-[#FAF8F5] p-5 space-y-3 shadow-sm">
+                <div className="rounded-3xl border border-[#7FB3D5]/50 bg-[#EAEDED]/55 p-5 space-y-3 shadow-sm">
                   <div className="flex items-center justify-between">
-                    <span className="font-sans text-sm font-bold text-[#1F1713]">
+                    <span className="font-sans text-sm font-bold text-black">
                       Status Penyelesaian Bab {selectedChapterIndex + 1}
                     </span>
-                    {isChapterCompleted ? (
-                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-600 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
+                    {existingAttempt ? (
+                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#003B5C] bg-[#7FB3D5]/30 px-2.5 py-0.5 rounded-full border border-[#7FB3D5]">
+                        <CheckCircle2 className="w-3 h-3" />
+                        Selesai (Skor {existingAttempt.score})
+                      </span>
+                    ) : isChapterCompleted ? (
+                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
                         <Unlock className="w-3 h-3" />
                         Kuis Terbuka
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200">
+                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-800 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200">
                         <Lock className="w-3 h-3" />
                         Kuis Terkunci
                       </span>
                     )}
                   </div>
 
-                  <p className="text-xs text-[#5C4A3E] leading-relaxed">
-                    Selesaikan pembacaan seluruh sub-materi pada bab ini ({currentChapter.subMaterials.filter(s => completedSubMaterials.includes(s.id)).length} dari {currentChapter.subMaterials.length} selesai) untuk membuka evaluasi kuis sumatif C4.
+                  <p className="text-xs text-black/80 leading-relaxed">
+                    {existingAttempt
+                      ? `Anda telah menyelesaikan evaluasi bab ${currentChapter.sphereName} dengan skor ${existingAttempt.score} (1x kesempatan, tidak dapat diulang).`
+                      : `Selesaikan pembacaan seluruh sub-materi pada bab ini (${currentChapter.subMaterials.filter((s) => completedSubMaterials.includes(s.id)).length} dari ${currentChapter.subMaterials.length} selesai) untuk membuka evaluasi kuis sumatif C4.`}
                   </p>
 
                   <div className="pt-2">
                     <button
                       onClick={() => setActiveTab("kuis")}
-                      disabled={!isChapterCompleted}
+                      disabled={!isChapterCompleted && !existingAttempt}
                       className={`w-full py-2.5 px-4 rounded-full text-xs font-semibold flex items-center justify-center gap-2 transition-all ${
-                        isChapterCompleted
-                          ? "bg-[#1F1713] text-white hover:bg-[#B84A28] shadow-sm cursor-pointer"
-                          : "bg-stone-200 text-stone-500 cursor-not-allowed"
+                        existingAttempt || isChapterCompleted
+                          ? "bg-[#001F3F] text-white hover:bg-[#005A8D] shadow-sm cursor-pointer"
+                          : "bg-slate-200 text-slate-500 cursor-not-allowed"
                       }`}
                     >
                       <Award className="w-4 h-4" />
                       <span>
-                        {isChapterCompleted
+                        {existingAttempt
+                          ? `Lihat Hasil & Pembahasan ${currentChapter.sphereName}`
+                          : isChapterCompleted
                           ? `Buka Kuis Evaluasi ${currentChapter.sphereName} (C4)`
                           : "Selesaikan Semua Sub-Materi untuk Membuka Kuis"}
                       </span>
@@ -968,248 +976,308 @@ export default function RuangBelajarPage() {
         {activeTab === "kuis" && (
           <section className="w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-12 py-10 space-y-6">
             {/* Header Kuis */}
-            <div className="rounded-3xl border border-[#EAE3D8] bg-[#FAF8F5] p-6 sm:p-8 space-y-3 text-center">
-              <span className="px-3.5 py-1 rounded-full text-xs font-semibold bg-white border border-[#EAE3D8] text-[#B84A28]">
-                Asesmen Sumatif HOTS • Level Kognitif C4
+            <div className="rounded-3xl border border-[#7FB3D5]/50 bg-[#EAEDED] p-6 sm:p-8 space-y-3 text-center">
+              <span className="px-3.5 py-1 rounded-full text-xs font-semibold bg-white border border-[#7FB3D5]/60 text-[#005A8D]">
+                {t("Asesmen Sumatif HOTS • Level Kognitif C4", "HOTS Summative Assessment • Cognitive Level C4")}
               </span>
-              <h2 className="font-sans text-2xl sm:text-3xl font-bold text-[#1F1713]">
-                Kuis Evaluasi Analitis: {currentChapter.title}
+              <h2 className="font-sans text-2xl sm:text-3xl font-bold text-[#001F3F]">
+                {t("Kuis Evaluasi Analitis:", "Analytical Evaluation Quiz:")} {currentChapter.title}
               </h2>
-              <p className="text-xs sm:text-sm text-[#5C4A3E] max-w-xl mx-auto">
-                Soal dirancang berbasis stimulus fenomena geosfer kontekstual (peta, citra, studi kasus nyata) untuk mengukur daya analisis sebab-akibat.
+              <p className="text-xs sm:text-sm text-black max-w-xl mx-auto leading-relaxed">
+                {t(
+                  "Soal dirancang berbasis stimulus fenomena geosfer kontekstual (peta, diagram, studi kasus nyata) untuk mengukur daya analisis sebab-akibat.",
+                  "Questions are designed around contextual geosphere stimuli (maps, diagrams, real case studies) to measure cause-and-effect analytical reasoning."
+                )}
               </p>
             </div>
 
-            {/* Quiz Body */}
-            {!quizStarted && !quizSubmitted && (
-              <div className="rounded-3xl border border-[#EAE3D8] bg-white p-7 sm:p-10 text-center space-y-6 shadow-sm">
-                <div className="w-16 h-16 rounded-full bg-[#FAF8F5] border border-[#EAE3D8] text-[#B84A28] flex items-center justify-center mx-auto">
-                  <Award className="w-8 h-8" />
+            {/* Guard: Kunci Kuis Jika Materi Belum Diselesaikan */}
+            {!isChapterCompleted && !existingAttempt ? (
+              <div className="rounded-3xl border border-[#7FB3D5]/60 bg-white p-7 sm:p-10 text-center space-y-5 shadow-sm">
+                <div className="w-16 h-16 rounded-full bg-[#EAEDED] border border-[#7FB3D5]/60 text-[#003B5C] flex items-center justify-center mx-auto">
+                  <Lock className="w-8 h-8" />
                 </div>
-                <div className="space-y-2">
-                  <h3 className="font-sans text-xl font-bold text-[#1F1713]">
-                    Petunjuk Pengerjaan Asesmen
+                <div className="space-y-2 max-w-lg mx-auto">
+                  <h3 className="font-sans text-xl font-bold text-[#001F3F]">
+                    {t("Kuis Evaluasi Masih Terkunci", "Evaluation Quiz Is Locked")}
                   </h3>
-                  <ul className="text-xs sm:text-sm text-[#5C4A3E] space-y-1.5 max-w-md mx-auto text-left list-disc pl-5">
-                    <li>Jumlah soal: <strong>{chapterQuestions.length} butir soal C4</strong>.</li>
-                    <li>Setiap soal dilengkapi stimulus gambar/peta/studi kasus.</li>
-                    <li>Bacalah stimulus secara seksama sebelum memilih opsi analisis.</li>
-                    <li>Pembahasan analitis mendalam akan ditampilkan setelah kuis selesai.</li>
-                  </ul>
-                </div>
-
-                <div>
-                  <button
-                    onClick={() => {
-                      setQuizStarted(true);
-                      setCurrentQuestionIndex(0);
-                    }}
-                    className="inline-flex items-center gap-2 px-8 py-3 rounded-full bg-[#1F1713] text-white text-xs sm:text-sm font-semibold hover:bg-[#B84A28] transition-all shadow-md cursor-pointer"
-                  >
-                    <span>Mulai Kerjakan Kuis Sekarang</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
-                </div>
-              </div>
-            )}
-
-            {/* Quiz Active Player (FR-07) */}
-            {quizStarted && !quizSubmitted && chapterQuestions.length > 0 && (
-              <div className="rounded-3xl border border-[#EAE3D8] bg-white p-6 sm:p-8 space-y-6 shadow-sm">
-                {/* Progress bar question */}
-                <div className="flex items-center justify-between text-xs font-semibold text-[#5C4A3E] pb-2 border-b border-[#EAE3D8]">
-                  <span>Soal {currentQuestionIndex + 1} dari {chapterQuestions.length}</span>
-                  <span className="px-2.5 py-0.5 rounded-full bg-[#FAF8F5] border border-[#EAE3D8] text-[#B84A28]">
-                    Level Kognitif C4 (Menganalisis)
-                  </span>
-                </div>
-
-                {/* Stimulus Panel */}
-                <div className="p-4 sm:p-5 rounded-2xl bg-[#FAF8F5] border border-[#EAE3D8] space-y-3">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#B84A28] block">
-                    Stimulus Kontekstual ({chapterQuestions[currentQuestionIndex].stimulus_type.toUpperCase()}):
-                  </span>
-                  {chapterQuestions[currentQuestionIndex].stimulus_url && (
-                    <div className="rounded-xl overflow-hidden max-h-[300px] bg-[#FAF8F5] border border-[#EAE3D8] flex items-center justify-center">
-                      <img
-                        src={chapterQuestions[currentQuestionIndex].stimulus_url}
-                        alt="Stimulus Soal C4"
-                        className="w-full h-auto max-h-[300px] object-contain mx-auto"
-                      />
-                    </div>
-                  )}
-                  <p className="text-xs sm:text-sm text-[#1F1713] font-medium leading-relaxed italic">
-                    "{chapterQuestions[currentQuestionIndex].stimulus_text}"
+                  <p className="text-xs sm:text-sm text-black leading-relaxed">
+                    {t(
+                      "Anda harus menandai selesai seluruh sub-materi pada bab ini terlebih dahulu sebelum dapat membuka dan mengerjakan Kuis Evaluasi (C4).",
+                      "You must mark all sub-materials in this chapter as completed before unlocking and taking the Evaluation Quiz (C4)."
+                    )}
                   </p>
                 </div>
+                <button
+                  onClick={() => setActiveTab("materi")}
+                  className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#001F3F] text-white text-xs sm:text-sm font-semibold hover:bg-[#005A8D] transition-all shadow-md cursor-pointer"
+                >
+                  <ArrowLeft className="w-4 h-4" />
+                  <span>{t("Kembali ke Materi Sfera", "Back to Sphere Materials")}</span>
+                </button>
+              </div>
+            ) : (
+              <>
+                {/* Quiz Intro / Instructions */}
+                {!quizStarted && !quizSubmitted && !existingAttempt && (
+                  <div className="rounded-3xl border border-[#7FB3D5]/50 bg-white p-7 sm:p-10 text-center space-y-6 shadow-sm">
+                    <div className="w-16 h-16 rounded-full bg-[#EAEDED] border border-[#7FB3D5]/60 text-[#005A8D] flex items-center justify-center mx-auto">
+                      <Award className="w-8 h-8" />
+                    </div>
+                    <div className="space-y-3">
+                      <h3 className="font-sans text-xl font-bold text-[#001F3F]">
+                        {t("Petunjuk Pengerjaan Asesmen", "Assessment Instructions")}
+                      </h3>
+                      <ul className="text-xs sm:text-sm text-black space-y-2 max-w-md mx-auto text-left list-disc pl-5">
+                        <li>
+                          {t("Jumlah soal:", "Number of questions:")}{" "}
+                          <strong>{chapterQuestions.length} {t("butir soal C4", "C4 analytical items")}</strong>.
+                        </li>
+                        <li>
+                          {t(
+                            "Setiap soal dilengkapi stimulus gambar/peta/diagram yang selaras dengan materi bab.",
+                            "Each question includes an image/map/diagram stimulus aligned with the chapter material."
+                          )}
+                        </li>
+                        <li>
+                          {t(
+                            "Bacalah stimulus secara seksama sebelum memilih opsi analisis.",
+                            "Read the stimulus carefully before selecting your analytical answer."
+                          )}
+                        </li>
+                        <li>
+                          {t(
+                            "Pembahasan analitis mendalam akan ditampilkan setelah kuis selesai.",
+                            "Detailed analytical feedback will be shown after you submit the quiz."
+                          )}
+                        </li>
+                      </ul>
 
-                {/* Question Text */}
-                <div className="space-y-2">
-                  <h4 className="font-sans text-base sm:text-lg font-bold text-[#1F1713] leading-snug">
-                    {chapterQuestions[currentQuestionIndex].question_text}
-                  </h4>
-                </div>
+                      <div className="max-w-md mx-auto rounded-2xl border border-[#005A8D]/40 bg-[#EAEDED] px-4 py-3 text-left text-xs sm:text-sm text-[#001F3F] font-medium leading-relaxed">
+                        <strong>{t("Perhatian (1x Pengerjaan):", "Notice (Single Attempt Only):")}</strong>{" "}
+                        {t(
+                          "Kuis evaluasi pada setiap sfera hanya dapat dikerjakan 1 kali dan tidak dapat diulang setelah jawaban dikirimkan.",
+                          "The evaluation quiz for each sphere can only be taken once and cannot be retaken after submission."
+                        )}
+                      </div>
+                    </div>
 
-                {/* Options List */}
-                <div className="space-y-3 pt-2">
-                  {chapterQuestions[currentQuestionIndex].options.map((opt) => {
-                    const isSelected =
-                      userAnswers[chapterQuestions[currentQuestionIndex].question_id] === opt.id;
-                    return (
+                    <div>
                       <button
-                        key={opt.id}
-                        onClick={() =>
-                          setUserAnswers({
-                            ...userAnswers,
-                            [chapterQuestions[currentQuestionIndex].question_id]: opt.id,
-                          })
-                        }
-                        className={`w-full p-4 rounded-2xl border text-left flex items-start gap-3.5 transition-all cursor-pointer ${
-                          isSelected
-                            ? "bg-[#FAF8F5] border-[#B84A28] ring-1 ring-[#B84A28] shadow-sm"
-                            : "bg-white border-[#EAE3D8] hover:border-[#D4C8B8]"
-                        }`}
+                        onClick={() => {
+                          setQuizStarted(true);
+                          setCurrentQuestionIndex(0);
+                        }}
+                        className="inline-flex items-center gap-2 px-8 py-3 rounded-full bg-[#001F3F] text-white text-xs sm:text-sm font-semibold hover:bg-[#005A8D] transition-all shadow-md cursor-pointer"
                       >
-                        <span
-                          className={`w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs shrink-0 mt-0.5 ${
-                            isSelected
-                              ? "bg-[#B84A28] text-white"
-                              : "bg-[#FAF8F5] border border-[#EAE3D8] text-[#5C4A3E]"
+                        <span>{t("Mulai Kerjakan Kuis Sekarang", "Start Quiz Now")}</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                {/* Quiz Active Player (FR-07) */}
+                {quizStarted && !quizSubmitted && !existingAttempt && chapterQuestions.length > 0 && (
+                  <div className="rounded-3xl border border-[#7FB3D5]/50 bg-white p-6 sm:p-8 space-y-6 shadow-sm">
+                    {/* Progress bar question */}
+                    <div className="flex items-center justify-between text-xs font-semibold text-[#003B5C] pb-2 border-b border-[#7FB3D5]/40">
+                      <span>
+                        {t("Soal", "Question")} {currentQuestionIndex + 1} {t("dari", "of")} {chapterQuestions.length}
+                      </span>
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#EAEDED] border border-[#7FB3D5]/60 text-[#005A8D]">
+                        {t("Level Kognitif C4 (Menganalisis)", "Cognitive Level C4 (Analyzing)")}
+                      </span>
+                    </div>
+
+                    {/* Stimulus Panel */}
+                    <div className="p-4 sm:p-5 rounded-2xl bg-[#EAEDED] border border-[#7FB3D5]/50 space-y-3">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#005A8D] block">
+                        {t("Stimulus Kontekstual", "Contextual Stimulus")} ({chapterQuestions[currentQuestionIndex].stimulus_type.toUpperCase()}):
+                      </span>
+                      {chapterQuestions[currentQuestionIndex].stimulus_url && (
+                        <div className="rounded-xl overflow-hidden max-h-[320px] bg-white border border-[#7FB3D5]/50 flex items-center justify-center">
+                          <img
+                            src={chapterQuestions[currentQuestionIndex].stimulus_url}
+                            alt="Stimulus Soal C4"
+                            className="w-full h-auto max-h-[320px] object-contain mx-auto"
+                          />
+                        </div>
+                      )}
+                      <p className="text-xs sm:text-sm text-black font-medium leading-relaxed italic">
+                        "{chapterQuestions[currentQuestionIndex].stimulus_text}"
+                      </p>
+                    </div>
+
+                    {/* Question Text */}
+                    <div className="space-y-2">
+                      <h4 className="font-sans text-base sm:text-lg font-bold text-[#001F3F] leading-snug">
+                        {chapterQuestions[currentQuestionIndex].question_text}
+                      </h4>
+                    </div>
+
+                    {/* Options List */}
+                    <div className="space-y-3 pt-2">
+                      {chapterQuestions[currentQuestionIndex].options.map((opt) => {
+                        const isSelected =
+                          userAnswers[chapterQuestions[currentQuestionIndex].question_id] === opt.id;
+                        return (
+                          <button
+                            key={opt.id}
+                            onClick={() =>
+                              setUserAnswers({
+                                ...userAnswers,
+                                [chapterQuestions[currentQuestionIndex].question_id]: opt.id,
+                              })
+                            }
+                            className={`w-full p-4 rounded-2xl border text-left flex items-start gap-3.5 transition-all cursor-pointer ${
+                              isSelected
+                                ? "bg-[#EAEDED] border-[#005A8D] ring-1 ring-[#005A8D] shadow-sm"
+                                : "bg-white border-[#7FB3D5]/50 hover:border-[#005A8D]/70"
+                            }`}
+                          >
+                            <span
+                              className={`w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs shrink-0 mt-0.5 ${
+                                isSelected
+                                  ? "bg-[#005A8D] text-white"
+                                  : "bg-[#EAEDED] border border-[#7FB3D5]/60 text-[#003B5C]"
+                              }`}
+                            >
+                              {opt.id}
+                            </span>
+                            <span className="text-xs sm:text-sm text-black leading-relaxed">
+                              {opt.text}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    {/* Question Navigation */}
+                    <div className="pt-4 border-t border-[#7FB3D5]/40 flex items-center justify-between">
+                      {currentQuestionIndex > 0 ? (
+                        <button
+                          onClick={() => setCurrentQuestionIndex(currentQuestionIndex - 1)}
+                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#7FB3D5]/60 text-xs font-semibold text-[#003B5C] hover:bg-[#EAEDED] cursor-pointer"
+                        >
+                          <ArrowLeft className="w-3.5 h-3.5" />
+                          <span>{t("Soal Sebelumnya", "Previous Question")}</span>
+                        </button>
+                      ) : <div />}
+
+                      {currentQuestionIndex < chapterQuestions.length - 1 ? (
+                        <button
+                          onClick={() => setCurrentQuestionIndex(currentQuestionIndex + 1)}
+                          disabled={!userAnswers[chapterQuestions[currentQuestionIndex].question_id]}
+                          className={`inline-flex items-center gap-1.5 px-5 py-2 rounded-full text-xs font-semibold transition-all ${
+                            userAnswers[chapterQuestions[currentQuestionIndex].question_id]
+                              ? "bg-[#001F3F] text-white hover:bg-[#005A8D] cursor-pointer"
+                              : "bg-slate-200 text-slate-400 cursor-not-allowed"
                           }`}
                         >
-                          {opt.id}
-                        </span>
-                        <span className="text-xs sm:text-sm text-[#1F1713] leading-relaxed">
-                          {opt.text}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {/* Question Navigation */}
-                <div className="pt-4 border-t border-[#EAE3D8] flex items-center justify-between">
-                  {currentQuestionIndex > 0 ? (
-                    <button
-                      onClick={() => setCurrentQuestionIndex(currentQuestionIndex - 1)}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#EAE3D8] text-xs font-semibold text-[#5C4A3E] hover:bg-[#FAF8F5]"
-                    >
-                      <ArrowLeft className="w-3.5 h-3.5" />
-                      <span>Soal Sebelumnya</span>
-                    </button>
-                  ) : <div />}
-
-                  {currentQuestionIndex < chapterQuestions.length - 1 ? (
-                    <button
-                      onClick={() => setCurrentQuestionIndex(currentQuestionIndex + 1)}
-                      disabled={!userAnswers[chapterQuestions[currentQuestionIndex].question_id]}
-                      className={`inline-flex items-center gap-1.5 px-5 py-2 rounded-full text-xs font-semibold transition-all ${
-                        userAnswers[chapterQuestions[currentQuestionIndex].question_id]
-                          ? "bg-[#1F1713] text-white hover:bg-[#B84A28]"
-                          : "bg-stone-200 text-stone-400 cursor-not-allowed"
-                      }`}
-                    >
-                      <span>Soal Berikutnya</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
-                  ) : (
-                    <button
-                      onClick={() => setQuizSubmitted(true)}
-                      disabled={!userAnswers[chapterQuestions[currentQuestionIndex].question_id]}
-                      className={`px-6 py-2 rounded-full text-xs font-semibold transition-all ${
-                        userAnswers[chapterQuestions[currentQuestionIndex].question_id]
-                          ? "bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm"
-                          : "bg-stone-200 text-stone-400 cursor-not-allowed"
-                      }`}
-                    >
-                      Selesai &amp; Lihat Pembahasan
-                    </button>
-                  )}
-                </div>
-              </div>
-            )}
-
-            {/* Quiz Results & Feedback (FR-08) */}
-            {quizSubmitted && (
-              <div className="space-y-6">
-                {/* Result Card */}
-                <div className="rounded-3xl border border-[#EAE3D8] bg-white p-7 sm:p-10 text-center space-y-4 shadow-sm">
-                  <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-[#FAF8F5] border border-[#EAE3D8]">
-                    <span className="font-sans text-3xl font-extrabold text-[#1F1713]">
-                      {calculateScore()}
-                    </span>
+                          <span>{t("Soal Berikutnya", "Next Question")}</span>
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </button>
+                      ) : (
+                        <button
+                          onClick={handleQuizSubmit}
+                          disabled={!userAnswers[chapterQuestions[currentQuestionIndex].question_id]}
+                          className={`px-6 py-2 rounded-full text-xs font-semibold transition-all ${
+                            userAnswers[chapterQuestions[currentQuestionIndex].question_id]
+                              ? "bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm cursor-pointer"
+                              : "bg-slate-200 text-slate-400 cursor-not-allowed"
+                          }`}
+                        >
+                          {t("Selesai & Kirim Jawaban (1x)", "Finish & Submit (1x Only)")}
+                        </button>
+                      )}
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="font-sans text-2xl font-bold text-[#1F1713]">
-                      {calculateScore() >= 75
-                        ? "Luar Biasa! Kemampuan Analisis C4 Tercapai"
-                        : "Tetap Semangat! Pelajari Kembali Pembahasan"}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-[#5C4A3E] mt-1">
-                      Peserta Didik: <strong className="text-[#1F1713]">{studentName}</strong> • Evaluasi Bab {currentChapter.sphereName}
-                    </p>
-                  </div>
-                  <div>
-                    <button
-                      onClick={() => {
-                        setQuizSubmitted(false);
-                        setQuizStarted(false);
-                        setUserAnswers({});
-                      }}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#EAE3D8] text-xs font-semibold text-[#5C4A3E] hover:bg-[#FAF8F5]"
-                    >
-                      <RotateCcw className="w-3.5 h-3.5" />
-                      <span>Ulangi Pengerjaan Kuis</span>
-                    </button>
-                  </div>
-                </div>
+                )}
 
-                {/* Detailed Feedback on Every Item (FR-08) */}
-                <div className="space-y-4">
-                  <h4 className="font-sans text-base sm:text-lg font-bold text-[#1F1713]">
-                    Pembahasan Analitis Butir Soal (Feedback):
-                  </h4>
-                  {chapterQuestions.map((q, idx) => {
-                    const chosen = userAnswers[q.question_id];
-                    const isCorrect = chosen === q.correct_option;
-                    return (
-                      <div
-                        key={q.question_id}
-                        className={`rounded-2xl border p-5 space-y-3 bg-white ${
-                          isCorrect ? "border-emerald-300" : "border-rose-300"
-                        }`}
-                      >
-                        <div className="flex items-center justify-between">
-                          <span className="text-xs font-bold text-[#1F1713]">
-                            Soal {idx + 1}
+                {/* Quiz Results & Feedback (FR-08) — 1x Pengerjaan Permanen */}
+                {(quizSubmitted || existingAttempt) && (() => {
+                  const finalScore = existingAttempt ? existingAttempt.score : calculateScore();
+                  const finalAnswers = existingAttempt ? existingAttempt.answers : userAnswers;
+                  return (
+                    <div className="space-y-6">
+                      {/* Result Card */}
+                      <div className="rounded-3xl border border-[#7FB3D5]/50 bg-white p-7 sm:p-10 text-center space-y-4 shadow-sm">
+                        <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-[#EAEDED] border border-[#7FB3D5]/60">
+                          <span className="font-sans text-3xl font-extrabold text-[#001F3F]">
+                            {finalScore}
                           </span>
-                          {isCorrect ? (
-                            <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-600 bg-emerald-50 px-2.5 py-0.5 rounded-full">
-                              <Check className="w-3.5 h-3.5" /> Jawaban Anda Benar (Opsi {chosen})
-                            </span>
-                          ) : (
-                            <span className="inline-flex items-center gap-1 text-[11px] font-bold text-rose-600 bg-rose-50 px-2.5 py-0.5 rounded-full">
-                              <X className="w-3.5 h-3.5" /> Jawaban Anda: Opsi {chosen || "-"} (Kunci: {q.correct_option})
-                            </span>
-                          )}
                         </div>
-
-                        <p className="text-xs sm:text-sm font-semibold text-[#1F1713]">
-                          {q.question_text}
-                        </p>
-
-                        {/* Analytic Explanation */}
-                        <div className="p-3.5 rounded-xl bg-[#FAF8F5] border border-[#EAE3D8] text-xs text-[#5C4A3E] leading-relaxed">
-                          <strong className="text-[#1F1713] block mb-1">
-                            Pembahasan Analitis:
-                          </strong>
-                          {q.feedback_explanation}
+                        <div>
+                          <h3 className="font-sans text-2xl font-bold text-[#001F3F]">
+                            {finalScore >= 75
+                              ? t("Luar Biasa! Kemampuan Analisis C4 Tercapai", "Great Job! C4 Analytical Mastery Achieved")
+                              : t("Tetap Semangat! Pelajari Kembali Pembahasan", "Keep Learning! Review the Analytical Explanations")}
+                          </h3>
+                          <p className="text-xs sm:text-sm text-black mt-1">
+                            {t("Peserta Didik:", "Student:")} <strong className="text-[#001F3F]">{studentName}</strong> • {t("Evaluasi Bab", "Chapter Evaluation")} {currentChapter.sphereName}
+                          </p>
+                        </div>
+                        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#EAEDED] border border-[#7FB3D5]/60 text-xs font-semibold text-[#003B5C]">
+                          <Lock className="w-3.5 h-3.5 text-[#005A8D]" />
+                          <span>
+                            {t(
+                              "Kuis Selesai Dikerjakan (1x Kesempatan — Tidak Dapat Diulang)",
+                              "Quiz Completed (Single Attempt — Cannot Be Retaken)"
+                            )}
+                          </span>
                         </div>
                       </div>
-                    );
-                  })}
-                </div>
-              </div>
+
+                      {/* Detailed Feedback on Every Item (FR-08) */}
+                      <div className="space-y-4">
+                        <h4 className="font-sans text-base sm:text-lg font-bold text-[#001F3F]">
+                          {t("Pembahasan Analitis Butir Soal (Feedback):", "Analytical Item Feedback:")}
+                        </h4>
+                        {chapterQuestions.map((q, idx) => {
+                          const chosen = finalAnswers[q.question_id];
+                          const isCorrect = chosen === q.correct_option;
+                          return (
+                            <div
+                              key={q.question_id}
+                              className={`rounded-2xl border p-5 space-y-3 bg-white ${
+                                isCorrect ? "border-emerald-400" : "border-rose-300"
+                              }`}
+                            >
+                              <div className="flex items-center justify-between gap-2 flex-wrap">
+                                <span className="text-xs font-bold text-[#001F3F]">
+                                  {t("Soal", "Question")} {idx + 1}
+                                </span>
+                                {isCorrect ? (
+                                  <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">
+                                    <Check className="w-3.5 h-3.5" /> {t("Jawaban Anda Benar", "Correct Answer")} ({t("Opsi", "Option")} {chosen})
+                                  </span>
+                                ) : (
+                                  <span className="inline-flex items-center gap-1 text-[11px] font-bold text-rose-700 bg-rose-50 px-2.5 py-0.5 rounded-full">
+                                    <X className="w-3.5 h-3.5" /> {t("Jawaban Anda: Opsi", "Your Answer: Option")} {chosen || "-"} ({t("Kunci:", "Key:")} {q.correct_option})
+                                  </span>
+                                )}
+                              </div>
+
+                              <p className="text-xs sm:text-sm font-semibold text-black">
+                                {q.question_text}
+                              </p>
+
+                              {/* Analytic Explanation */}
+                              <div className="p-3.5 rounded-xl bg-[#EAEDED] border border-[#7FB3D5]/50 text-xs text-black leading-relaxed">
+                                <strong className="text-[#001F3F] block mb-1">
+                                  {t("Pembahasan Analitis:", "Analytical Explanation:")}
+                                </strong>
+                                {q.feedback_explanation}
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  );
+                })()}
+              </>
             )}
           </section>
         )}

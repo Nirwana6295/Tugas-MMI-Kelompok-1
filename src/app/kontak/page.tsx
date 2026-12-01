@@ -4,8 +4,10 @@ import React from "react";
 import { AppNavbar } from "@/components/layout/AppNavbar";
 import { AppFooter } from "@/components/layout/AppFooter";
 import { appConfig } from "@/data/appConfig";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function KontakPage() {
+  const { t } = useLanguage();
   return (
     <>
       <AppNavbar />
@@ -16,8 +18,8 @@ export default function KontakPage() {
             {/* Header */}
             <div className="text-center max-w-4xl mx-auto">
               <h1 className="font-sans text-2xl sm:text-3xl lg:text-[38px] tracking-tight leading-[1.6] text-black">
-                <span className="font-normal text-black/80">Kontak &amp; </span>
-                <span className="font-bold text-black">Layanan Bantuan MMI Geografi</span>
+                <span className="font-normal text-black/80">{t("Kontak & ", "Contact & ")}</span>
+                <span className="font-bold text-black">{t("Layanan Bantuan MMI Geografi", "MMI Geography Helpdesk")}</span>
               </h1>
             </div>
 

@@ -6,8 +6,10 @@ import { AppNavbar } from "@/components/layout/AppNavbar";
 import { AppFooter } from "@/components/layout/AppFooter";
 import { appConfig } from "@/data/appConfig";
 import { Users, School, BookOpen, Compass, Award } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function TentangPage() {
+  const { t } = useLanguage();
   return (
     <>
       <AppNavbar />
@@ -18,8 +20,8 @@ export default function TentangPage() {
           <div className="w-full max-w-7xl mx-auto space-y-8 sm:space-y-10">
             <div className="text-center max-w-3xl mx-auto">
               <h1 className="font-sans text-3xl sm:text-4xl lg:text-[42px] tracking-tight leading-tight text-black">
-                <span className="font-normal text-black/80">Tentang </span>
-                <span className="font-bold text-black">MMI Geografi Kelas X SMA</span>
+                <span className="font-normal text-black/80">{t("Tentang ", "About ")}</span>
+                <span className="font-bold text-black">{t("MMI Geografi Kelas X SMA", "MMI Geography Grade X")}</span>
               </h1>
             </div>
 

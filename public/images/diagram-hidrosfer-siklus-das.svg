@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" font-family="'Plus Jakarta Sans', Arial, sans-serif">
+  <defs>
+    <linearGradient id="skyHidro" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#001F3F"/>
+      <stop offset="60%" stop-color="#003B5C"/>
+      <stop offset="100%" stop-color="#005A8D"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#skyHidro)"/>
+  <!-- Header -->
+  <rect x="30" y="24" width="1140" height="64" rx="14" fill="#001F3F" fill-opacity="0.9" stroke="#7FB3D5" stroke-width="1.5"/>
+  <text x="600" y="54" text-anchor="middle" fill="#FFFFFF" font-size="22" font-weight="700">SIKLUS HIDROLOGI, ZONA DAS &amp; WILAYAH LAUT INDONESIA</text>
+  <text x="600" y="76" text-anchor="middle" fill="#7FB3D5" font-size="13">Evaporasi • Transpirasi • Kondensasi • Presipitasi • Infiltrasi • Limpasan DAS • ZEE 200 Mil</text>
+
+  <!-- Mountain & Land -->
+  <path d="M40,480 L180,220 L340,340 L520,410 L740,460 L740,560 L40,560 Z" fill="#1E5F4B" stroke="#7FB3D5" stroke-width="2"/>
+  <path d="M180,220 L215,280 L145,280 Z" fill="#EAEDED"/>
+  <!-- Sea -->
+  <rect x="740" y="460" width="420" height="100" fill="#0284C7"/>
+  <path d="M740,460 Q845,450 950,460 T1160,460" fill="none" stroke="#EAEDED" stroke-width="2.5"/>
+  <!-- River from Hulu to Hilir -->
+  <path d="M210,290 C280,350 380,410 520,430 C620,445 680,455 740,465" fill="none" stroke="#38BDF8" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Clouds -->
+  <ellipse cx="890" cy="180" rx="110" ry="42" fill="#EAEDED" fill-opacity="0.92"/>
+  <ellipse cx="360" cy="165" rx="130" ry="46" fill="#EAEDED" fill-opacity="0.95"/>
+  <!-- Sun -->
+  <circle cx="1050" cy="155" r="42" fill="#FACC15"/>
+
+  <!-- Arrows -->
+  <path d="M930,440 L930,245" fill="none" stroke="#7FB3D5" stroke-width="3" stroke-dasharray="6,5"/>
+  <text x="945" y="340" fill="#FFFFFF" font-size="14" font-weight="700">Evaporasi Laut</text>
+  <path d="M760,175 L510,165" fill="none" stroke="#FACC15" stroke-width="3.5"/>
+  <text x="635" y="152" text-anchor="middle" fill="#FACC15" font-size="14" font-weight="700">Adveksi Angin</text>
+  <path d="M300,215 L300,320 M335,215 L335,335 M370,215 L370,355" fill="none" stroke="#38BDF8" stroke-width="3" stroke-dasharray="5,4"/>
+  <text x="335" y="205" text-anchor="middle" fill="#38BDF8" font-size="13" font-weight="700">Presipitasi (Hujan)</text>
+
+  <!-- Bottom Boxes -->
+  <rect x="40" y="575" width="350" height="78" rx="12" fill="#001F3F" stroke="#7FB3D5" stroke-width="1.5"/>
+  <text x="215" y="602" text-anchor="middle" fill="#7FB3D5" font-size="14" font-weight="700">HULU &amp; TENGAH DAS (Lereng–Lembah)</text>
+  <text x="215" y="625" text-anchor="middle" fill="#EAEDED" font-size="12">Infiltrasi, perkolasi akuifer &amp; konservasi vegetasi</text>
+
+  <rect x="425" y="575" width="350" height="78" rx="12" fill="#001F3F" stroke="#7FB3D5" stroke-width="1.5"/>
+  <text x="600" y="602" text-anchor="middle" fill="#7FB3D5" font-size="14" font-weight="700">HILIR DAS (Dataran Banjir &amp; Muara)</text>
+  <text x="600" y="625" text-anchor="middle" fill="#EAEDED" font-size="12">Meander, sedimentasi, biopori &amp; kolam retensi</text>
+
+  <rect x="810" y="575" width="350" height="78" rx="12" fill="#001F3F" stroke="#7FB3D5" stroke-width="1.5"/>
+  <text x="985" y="602" text-anchor="middle" fill="#7FB3D5" font-size="14" font-weight="700">ZONASI LAUT (UNCLOS 1982)</text>
+  <text x="985" y="625" text-anchor="middle" fill="#EAEDED" font-size="12">Teritorial 12 mil • Tambahan 24 mil • ZEE 200 mil</text>
+</svg>

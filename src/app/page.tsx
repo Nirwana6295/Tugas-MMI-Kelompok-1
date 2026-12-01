@@ -5,18 +5,29 @@ import Link from "next/link";
 import { AppNavbar } from "@/components/layout/AppNavbar";
 import { AppFooter } from "@/components/layout/AppFooter";
 import { appConfig } from "@/data/appConfig";
+import { useLanguage } from "@/context/LanguageContext";
 
-const typewriterPhrases = [
-  "Penguatan Berpikir Tingkat Tinggi C4\nUntuk Generasi Geograf Masa Depan",
-  "Memahami Dinamika Geosfer,\nMenghubungkan Ruang, Manusia & Alam",
-  "Eksplorasi 6 Sfera Kebumian\nSecara Kontekstual & Multimedia",
-  "Analisis Geospasial Interaktif\nStudi Kasus SMA Negeri 1 Mejayan",
-];
+const typewriterPhrasesByLang = {
+  id: [
+    "Penguatan Berpikir Tingkat Tinggi C4\nUntuk Generasi Geograf Masa Depan",
+    "Memahami Dinamika Geosfer,\nMenghubungkan Ruang, Manusia & Alam",
+    "Eksplorasi 6 Sfera Kebumian\nSecara Kontekstual & Multimedia",
+    "Analisis Geospasial Interaktif\nStudi Kasus SMA Negeri 1 Mejayan",
+  ],
+  en: [
+    "Strengthening C4 Higher-Order Thinking\nFor Future Geographers",
+    "Understanding Geosphere Dynamics,\nConnecting Space, Humans & Nature",
+    "Exploring 6 Earth Spheres\nContextually & Interactively",
+    "Interactive Geospatial Analysis\nSMA Negeri 1 Mejayan Case Study",
+  ],
+};
 
 export default function HomePage() {
+  const { lang, t } = useLanguage();
+  const typewriterPhrases = typewriterPhrasesByLang[lang];
   const [phraseIndex, setPhraseIndex] = useState(0);
   const [displayText, setDisplayText] = useState(
-    "Penguatan Berpikir Tingkat Tinggi C4\nUntuk Generasi Geograf Masa Depan"
+    typewriterPhrasesByLang.id[0]
   );
   const [isDeleting, setIsDeleting] = useState(true);
   const [typingSpeed, setTypingSpeed] = useState(2600);
@@ -39,6 +50,13 @@ export default function HomePage() {
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  useEffect(() => {
+    setDisplayText(typewriterPhrasesByLang[lang][0]);
+    setPhraseIndex(0);
+    setIsDeleting(true);
+    setTypingSpeed(2200);
+  }, [lang]);
 
   // Typewriter effect logic
   useEffect(() => {

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" font-family="'Plus Jakarta Sans', Arial, sans-serif">
+  <defs>
+    <linearGradient id="oceanGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#003B5C"/>
+      <stop offset="100%" stop-color="#005A8D"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#oceanGrad)"/>
+  <!-- Title Header -->
+  <rect x="30" y="24" width="1140" height="64" rx="14" fill="#001F3F" fill-opacity="0.88" stroke="#7FB3D5" stroke-width="1.5"/>
+  <text x="600" y="54" text-anchor="middle" fill="#FFFFFF" font-size="22" font-weight="700">PETA BIOGEOGRAFI: GARIS WALLACE, GARIS WEBER &amp; ZONA FAUNA NUSANTARA</text>
+  <text x="600" y="76" text-anchor="middle" fill="#7FB3D5" font-size="13">Pembagian Fauna Asiatis (Dangkalan Sunda), Peralihan (Wallacea), dan Australis (Dangkalan Sahul)</text>
+
+  <!-- Sumatra -->
+  <path d="M90,230 L170,210 L265,305 L295,380 L255,405 L165,330 L85,260 Z" fill="#2E8B57" stroke="#EAEDED" stroke-width="2"/>
+  <!-- Jawa -->
+  <path d="M295,430 L455,445 L465,480 L300,468 Z" fill="#2E8B57" stroke="#EAEDED" stroke-width="2"/>
+  <!-- Bali & Nusa Tenggara -->
+  <path d="M480,465 L535,465 L535,486 L480,486 Z" fill="#3CB371" stroke="#EAEDED" stroke-width="1.5"/>
+  <path d="M555,468 L740,468 L735,495 L555,495 Z" fill="#D97706" stroke="#EAEDED" stroke-width="2"/>
+  <!-- Kalimantan -->
+  <path d="M350,215 L475,195 L515,250 L495,345 L395,360 L345,305 Z" fill="#2E8B57" stroke="#EAEDED" stroke-width="2"/>
+  <!-- Sulawesi -->
+  <path d="M585,235 L680,230 L675,265 L635,280 L660,340 L635,365 L605,335 L585,375 L560,355 L575,285 Z" fill="#D97706" stroke="#EAEDED" stroke-width="2"/>
+  <!-- Maluku -->
+  <path d="M745,245 L790,245 L780,310 L740,305 Z" fill="#D97706" stroke="#EAEDED" stroke-width="1.5"/>
+  <path d="M765,345 L830,345 L825,375 L765,375 Z" fill="#D97706" stroke="#EAEDED" stroke-width="1.5"/>
+  <!-- Papua -->
+  <path d="M890,260 L965,240 L1030,275 L1120,295 L1125,405 L1035,395 L970,340 L900,310 Z" fill="#0284C7" stroke="#EAEDED" stroke-width="2"/>
+
+  <!-- Garis Wallace -->
+  <path d="M540,125 C548,240 538,370 500,545" fill="none" stroke="#FACC15" stroke-width="4" stroke-dasharray="10,7"/>
+  <rect x="445" y="128" width="165" height="32" rx="8" fill="#001F3F" stroke="#FACC15" stroke-width="1.5"/>
+  <text x="527" y="149" text-anchor="middle" fill="#FACC15" font-size="14" font-weight="700">GARIS WALLACE</text>
+
+  <!-- Garis Weber -->
+  <path d="M830,125 C845,250 855,380 830,545" fill="none" stroke="#38BDF8" stroke-width="4" stroke-dasharray="10,7"/>
+  <rect x="755" y="128" width="155" height="32" rx="8" fill="#001F3F" stroke="#38BDF8" stroke-width="1.5"/>
+  <text x="832" y="149" text-anchor="middle" fill="#38BDF8" font-size="14" font-weight="700">GARIS WEBER</text>
+
+  <!-- Labels Zona -->
+  <rect x="65" y="520" width="320" height="120" rx="14" fill="#001F3F" fill-opacity="0.9" stroke="#4ADE80" stroke-width="1.5"/>
+  <text x="225" y="548" text-anchor="middle" fill="#4ADE80" font-size="16" font-weight="700">1. ZONA ASIATIS (Dangkalan Sunda)</text>
+  <text x="225" y="574" text-anchor="middle" fill="#EAEDED" font-size="13">Sumatera, Jawa, Kalimantan, Bali</text>
+  <text x="225" y="596" text-anchor="middle" fill="#7FB3D5" font-size="12">Fauna: Gajah, Badak, Harimau, Orangutan</text>
+  <text x="225" y="618" text-anchor="middle" fill="#7FB3D5" font-size="12">Mamalia besar &amp; kera (kesamaan Asia)</text>
+
+  <rect x="440" y="520" width="320" height="120" rx="14" fill="#001F3F" fill-opacity="0.9" stroke="#FACC15" stroke-width="1.5"/>
+  <text x="600" y="548" text-anchor="middle" fill="#FACC15" font-size="16" font-weight="700">2. ZONA PERALIHAN (Wallacea)</text>
+  <text x="600" y="574" text-anchor="middle" fill="#EAEDED" font-size="13">Sulawesi, Maluku, Nusa Tenggara</text>
+  <text x="600" y="596" text-anchor="middle" fill="#7FB3D5" font-size="12">Fauna Endemik: Anoa, Babirusa, Komodo, Maleo</text>
+  <text x="600" y="618" text-anchor="middle" fill="#7FB3D5" font-size="12">Terisolasi palung laut dalam Pleistosen</text>
+
+  <rect x="815" y="520" width="320" height="120" rx="14" fill="#001F3F" fill-opacity="0.9" stroke="#38BDF8" stroke-width="1.5"/>
+  <text x="975" y="548" text-anchor="middle" fill="#38BDF8" font-size="16" font-weight="700">3. ZONA AUSTRALIS (Dangkalan Sahul)</text>
+  <text x="975" y="574" text-anchor="middle" fill="#EAEDED" font-size="13">Papua &amp; Kepulauan Sekitarnya</text>
+  <text x="975" y="596" text-anchor="middle" fill="#7FB3D5" font-size="12">Fauna: Kanguru Pohon, Kuskus, Cenderawasih</text>
+  <text x="975" y="618" text-anchor="middle" fill="#7FB3D5" font-size="12">Hewan berkantung &amp; burung berbulu cerah</text>
+</svg>

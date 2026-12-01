@@ -5,13 +5,16 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X, Check, Globe } from "lucide-react";
 import { appConfig } from "@/data/appConfig";
+import { useLanguage, AppLanguage } from "@/context/LanguageContext";
 
 interface AppNavbarProps {
   onSectionClick?: (sectionId: string) => void;
   activeSection?: string;
+  userRole?: string;
+  userName?: string;
 }
 
-const languages = [
+const languages: { code: AppLanguage; name: string; flag: string }[] = [
   { code: "id", name: "Bahasa Indonesia (ID)", flag: "🇮🇩" },
   { code: "en", name: "English (EN)", flag: "🇬🇧" },
 ];
@@ -20,13 +23,13 @@ export function AppNavbar({ onSectionClick, activeSection }: AppNavbarProps) {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [langMenuOpen, setLangMenuOpen] = useState(false);
-  const [currentLang, setCurrentLang] = useState("id");
+  const { lang: currentLang, setLang: setCurrentLang, t } = useLanguage();
 
   const navLinks = [
-    { label: "Beranda", href: "/" },
-    { label: "Materi 6 Sfera", href: "/ruang-belajar" },
-    { label: "Profil & Mitra", href: "/tentang" },
-    { label: "Kontak", href: "/kontak" },
+    { label: t("Beranda", "Home"), href: "/" },
+    { label: t("Materi 6 Sfera", "6 Spheres"), href: "/ruang-belajar" },
+    { label: t("Profil & Mitra", "About & Partners"), href: "/tentang" },
+    { label: t("Kontak", "Contact"), href: "/kontak" },
   ];
 
   return (
@@ -95,7 +98,7 @@ export function AppNavbar({ onSectionClick, activeSection }: AppNavbarProps) {
                   />
                   <div className="absolute right-0 mt-2 w-52 py-2 bg-white rounded-2xl shadow-xl border border-[#EAEDED] z-50 animate-in fade-in zoom-in-95 duration-150">
                     <div className="px-3.5 py-1.5 text-[11px] font-semibold text-black border-b border-[#EAEDED] uppercase tracking-wider">
-                      Bahasa Pengantar
+                      {t("Bahasa Pengantar", "Language")}
                     </div>
                     {languages.map((lang) => (
                       <button
