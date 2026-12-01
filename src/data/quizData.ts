@@ -702,8 +702,8 @@ export const c4QuizBank: QuizQuestion[] = [
     chapter_id: "hidrosfer",
     order: 3,
     cognitive_level: "C4",
-    stimulus_type: "diagram",
-    stimulus_url: "/images/diagram-hidrosfer-siklus-das.svg",
+    stimulus_type: "image",
+    stimulus_url: "/images/quiz-hid-danau-kelimutu.jpg",
     stimulus_text:
       "Buku Siswa IPS Kelas X mengklasifikasikan danau berdasarkan proses pembentukannya: danau tektonik (Danau Singkarak, Poso), danau vulkanik (Danau Kelimutu), danau tekto-vulkanik (Danau Toba), danau karst (dolina), dan danau buatan/waduk.",
     question_text:
