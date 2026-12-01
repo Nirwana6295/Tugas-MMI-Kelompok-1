@@ -11,8 +11,8 @@ export default function KontakPage() {
       <AppNavbar />
 
       <main className="w-full bg-white text-black select-none">
-        <section className="w-full min-h-[calc(100vh-5rem)] px-4 sm:px-6 lg:px-12 pt-10 sm:pt-12 md:pt-14 pb-16 sm:pb-20">
-          <div className="w-full max-w-7xl mx-auto space-y-10 sm:space-y-12">
+        <section className="w-full min-h-[calc(100vh-5rem)] flex flex-col justify-center px-4 sm:px-6 lg:px-12 py-8 sm:py-10">
+          <div className="w-full max-w-7xl mx-auto space-y-8 sm:space-y-10">
             {/* Header */}
             <div className="text-center max-w-3xl mx-auto">
               <h1 className="font-sans text-3xl sm:text-4xl lg:text-[42px] tracking-tight leading-tight text-black">
@@ -22,20 +22,22 @@ export default function KontakPage() {
             </div>
 
             {/* Content Grid */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-              {/* Left Geography Helpdesk Image */}
-              <div className="lg:col-span-6 flex justify-center items-center">
-                <img
-                  alt="Tim Layanan Informasi dan Fasilitasi Pembelajaran MMI Geografi"
-                  width={1467}
-                  height={1072}
-                  className="w-full max-w-lg lg:max-w-none h-auto rounded-3xl object-contain select-none transition-transform duration-500 ease-out hover:scale-105 cursor-pointer shadow-lg"
-                  src="/images/cta-geosfer-collab.jpg"
-                />
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+              {/* Left Geography Helpdesk Image (Full-frame tanpa area kosong) */}
+              <div className="lg:col-span-6 flex items-stretch">
+                <div className="w-full h-full min-h-[320px] rounded-3xl overflow-hidden shadow-lg border border-[#7FB3D5]/30">
+                  <img
+                    alt="Tim Layanan Informasi dan Fasilitasi Pembelajaran MMI Geografi"
+                    width={880}
+                    height={768}
+                    className="w-full h-full object-cover object-center select-none transition-transform duration-500 ease-out hover:scale-105 cursor-pointer"
+                    src="/images/kontak-geosfer-full.jpg"
+                  />
+                </div>
               </div>
 
               {/* Right Contact Cards */}
-              <div className="lg:col-span-6 space-y-6">
+              <div className="lg:col-span-6 flex flex-col justify-between space-y-5">
                 <p className="font-sans text-sm sm:text-base text-black/85 leading-relaxed">
                   Hubungi kami untuk koordinasi kemitraan pembelajaran Geografi, pelaporan kendala teknis media, atau informasi seputar pemanfaatan modul multimedia di sekolah.
                 </p>

@@ -14,8 +14,8 @@ export default function TentangPage() {
 
       <main className="w-full bg-white text-black select-none">
         {/* Hero Section of Tentang */}
-        <section className="w-full min-h-[calc(100vh-5rem)] px-4 sm:px-6 lg:px-12 pt-10 sm:pt-12 md:pt-14 pb-16 sm:pb-20">
-          <div className="w-full max-w-7xl mx-auto space-y-12 sm:space-y-14">
+        <section className="w-full min-h-[calc(100vh-5rem)] flex flex-col justify-center px-4 sm:px-6 lg:px-12 py-8 sm:py-10">
+          <div className="w-full max-w-7xl mx-auto space-y-8 sm:space-y-10">
             <div className="text-center max-w-3xl mx-auto">
               <h1 className="font-sans text-3xl sm:text-4xl lg:text-[42px] tracking-tight leading-tight text-black">
                 <span className="font-normal text-black/80">Tentang </span>
@@ -23,34 +23,54 @@ export default function TentangPage() {
               </h1>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center pt-2 sm:pt-4">
-              <div className="lg:col-span-6 space-y-4 text-sm sm:text-base md:text-[17px] text-black/85 leading-relaxed font-sans text-justify">
-                <p>
-                  <strong className="text-black font-semibold">{appConfig.projectName}</strong> adalah
-                  inovasi media pembelajaran digital terpadu pada mata pelajaran Geografi Fase E (Kelas X SMA),
-                  berfokus pada materi inti <strong className="text-black font-semibold">{appConfig.themeTitle}</strong>.
-                </p>
-                <p>
-                  Sistem ini dikembangkan atas kerja sama kemitraan strategis dengan{" "}
-                  <strong className="text-black font-semibold">{appConfig.targetSchool.name}</strong>, Kabupaten Madiun,
-                  oleh tim peneliti dan pengembang dari program studi{" "}
-                  <strong className="text-black font-semibold">{appConfig.institution}</strong> ({appConfig.academicYear}).
-                </p>
-                <p>
-                  Melalui prinsip <em>Decoupled Content Architecture</em> dan pelestarian tema visual antarmuka pengguna
-                  berstandar tinggi, media ini menyajikan 6 bab dinamika geosfer terstruktur, visualisasi peta tematik
-                  berlisensi sah, video pembelajaran acuan, serta evaluasi sumatif berbasis taksonomi kognitif Bloom level C4 (menganalisis).
-                </p>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+              <div className="lg:col-span-6 flex flex-col justify-between space-y-5">
+                <div className="space-y-4 text-sm sm:text-base md:text-[16.5px] text-black/85 leading-relaxed font-sans text-justify">
+                  <p>
+                    <strong className="text-black font-semibold">{appConfig.projectName}</strong> adalah
+                    inovasi media pembelajaran digital terpadu pada mata pelajaran Geografi Fase E (Kelas X SMA),
+                    berfokus pada materi inti <strong className="text-black font-semibold">{appConfig.themeTitle}</strong>.
+                  </p>
+                  <p>
+                    Sistem ini dikembangkan atas kerja sama kemitraan strategis dengan{" "}
+                    <strong className="text-black font-semibold">{appConfig.targetSchool.name}</strong>, Kabupaten Madiun,
+                    oleh tim peneliti dan pengembang dari program studi{" "}
+                    <strong className="text-black font-semibold">{appConfig.institution}</strong> ({appConfig.academicYear}).
+                  </p>
+                  <p>
+                    Melalui prinsip <em>Decoupled Content Architecture</em> dan pelestarian tema visual antarmuka pengguna
+                    berstandar tinggi, media ini menyajikan 6 bab dinamika geosfer terstruktur, video pembelajaran acuan,
+                    referensi ilmiah terverifikasi, serta evaluasi sumatif berbasis taksonomi kognitif Bloom level C4 (menganalisis).
+                  </p>
+                </div>
+
+                {/* Highlight Bar Sejajar dengan Bagian Bawah Gambar */}
+                <div className="grid grid-cols-3 gap-3 pt-2">
+                  <div className="rounded-2xl bg-[#EAEDED]/65 border border-[#7FB3D5]/50 p-3.5 text-center">
+                    <span className="block font-sans text-lg sm:text-xl font-bold text-[#001F3F]">6 Sfera</span>
+                    <span className="text-[11px] font-medium text-black/75">18 Sub-Materi</span>
+                  </div>
+                  <div className="rounded-2xl bg-[#EAEDED]/65 border border-[#7FB3D5]/50 p-3.5 text-center">
+                    <span className="block font-sans text-lg sm:text-xl font-bold text-[#001F3F]">Terpadu</span>
+                    <span className="text-[11px] font-medium text-black/75">Video &amp; Referensi</span>
+                  </div>
+                  <div className="rounded-2xl bg-[#EAEDED]/65 border border-[#7FB3D5]/50 p-3.5 text-center">
+                    <span className="block font-sans text-lg sm:text-xl font-bold text-[#001F3F]">HOTS C4</span>
+                    <span className="text-[11px] font-medium text-black/75">Asesmen Kognitif</span>
+                  </div>
+                </div>
               </div>
 
-              <div className="lg:col-span-6 flex justify-center lg:justify-end items-center">
-                <img
-                  alt="MMI Geografi Dinamika Geosfer SMA Negeri 1 Mejayan"
-                  width={1438}
-                  height={1094}
-                  className="w-full max-w-lg lg:max-w-none h-auto rounded-3xl object-contain select-none transition-transform duration-500 ease-out hover:scale-105 cursor-pointer shadow-lg"
-                  src="/images/about-geosfer-mmi.jpg"
-                />
+              <div className="lg:col-span-6 flex items-stretch">
+                <div className="w-full h-full min-h-[320px] rounded-3xl overflow-hidden shadow-lg border border-[#7FB3D5]/30">
+                  <img
+                    alt="MMI Geografi Dinamika Geosfer SMA Negeri 1 Mejayan"
+                    width={1438}
+                    height={1094}
+                    className="w-full h-full object-cover select-none transition-transform duration-500 ease-out hover:scale-105 cursor-pointer"
+                    src="/images/about-geosfer-mmi.jpg"
+                  />
+                </div>
               </div>
             </div>
           </div>
