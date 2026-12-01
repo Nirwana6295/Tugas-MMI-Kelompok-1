@@ -369,7 +369,7 @@ export default function RuangBelajarPage() {
               </div>
 
               {/* Right Column: Video Acuan, Referensi & Daftar Pustaka, dan Status Penyelesaian Bab */}
-              <div className="lg:col-span-5 flex flex-col justify-between gap-6">
+              <div className="lg:col-span-5 flex flex-col justify-between gap-5">
                 {/* YouTube Video Player (6 Tautan Acuan Utama) */}
                 <div className="rounded-3xl border border-[#EAE3D8] bg-white p-5 space-y-3 shadow-sm">
                   <div className="flex items-center justify-between">
@@ -399,60 +399,58 @@ export default function RuangBelajarPage() {
                   </p>
                 </div>
 
-                {/* Referensi, Artikel & Daftar Pustaka Card */}
+                {/* Referensi, Artikel & Daftar Pustaka Card (Scrollable agar ringkas & sejajar) */}
                 {currentChapter.references && currentChapter.references.length > 0 && (
-                  <div className="flex-1 flex flex-col justify-between rounded-3xl border border-[#EAE3D8] bg-white p-5 space-y-3 shadow-sm">
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-2">
-                          <Library className="w-4 h-4 text-[#B84A28]" />
-                          <span className="font-sans text-sm font-bold text-[#1F1713]">
-                            Referensi, Artikel &amp; Daftar Pustaka
-                          </span>
-                        </div>
-                        <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#FAF8F5] border border-[#EAE3D8] text-[#5C4A3E]">
-                          {currentChapter.sphereName}
+                  <div className="rounded-3xl border border-[#EAE3D8] bg-white p-5 space-y-3 shadow-sm">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <Library className="w-4 h-4 text-[#B84A28]" />
+                        <span className="font-sans text-sm font-bold text-[#1F1713]">
+                          Referensi, Artikel &amp; Daftar Pustaka
                         </span>
                       </div>
-
-                      <ul className="space-y-2.5">
-                        {currentChapter.references.map((refItem, rIdx) => (
-                          <li
-                            key={rIdx}
-                            className="p-2.5 rounded-2xl bg-[#FAF8F5] border border-[#EAE3D8]/80 text-xs space-y-1 transition-colors hover:border-[#D4C8B8]"
-                          >
-                            <div className="flex items-start justify-between gap-2">
-                              <span className="font-semibold text-[#1F1713] leading-snug">
-                                {refItem.title}
-                              </span>
-                              <span
-                                className={`shrink-0 text-[9px] font-bold px-2 py-0.5 rounded-full ${
-                                  refItem.type === "Artikel"
-                                    ? "bg-sky-100 text-sky-800"
-                                    : "bg-amber-100 text-amber-800"
-                                }`}
-                              >
-                                {refItem.type}
-                              </span>
-                            </div>
-                            <div className="flex items-center justify-between gap-2 text-[11px] text-[#5C4A3E]">
-                              <span>{refItem.source}</span>
-                              {refItem.url && (
-                                <a
-                                  href={refItem.url}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="inline-flex items-center gap-1 font-semibold text-[#B84A28] hover:underline shrink-0"
-                                >
-                                  <span>Buka</span>
-                                  <ExternalLink className="w-3 h-3" />
-                                </a>
-                              )}
-                            </div>
-                          </li>
-                        ))}
-                      </ul>
+                      <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#FAF8F5] border border-[#EAE3D8] text-[#5C4A3E]">
+                        Gulir • {currentChapter.sphereName}
+                      </span>
                     </div>
+
+                    <ul className="max-h-[125px] overflow-y-auto pr-1.5 space-y-2">
+                      {currentChapter.references.map((refItem, rIdx) => (
+                        <li
+                          key={rIdx}
+                          className="p-2.5 rounded-2xl bg-[#FAF8F5] border border-[#EAE3D8]/80 text-xs space-y-1 transition-colors hover:border-[#D4C8B8]"
+                        >
+                          <div className="flex items-start justify-between gap-2">
+                            <span className="font-semibold text-[#1F1713] leading-snug">
+                              {refItem.title}
+                            </span>
+                            <span
+                              className={`shrink-0 text-[9px] font-bold px-2 py-0.5 rounded-full ${
+                                refItem.type === "Artikel"
+                                  ? "bg-sky-100 text-sky-800"
+                                  : "bg-amber-100 text-amber-800"
+                              }`}
+                            >
+                              {refItem.type}
+                            </span>
+                          </div>
+                          <div className="flex items-center justify-between gap-2 text-[11px] text-[#5C4A3E]">
+                            <span className="truncate">{refItem.source}</span>
+                            {refItem.url && (
+                              <a
+                                href={refItem.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1 font-semibold text-[#B84A28] hover:underline shrink-0"
+                              >
+                                <span>Buka</span>
+                                <ExternalLink className="w-3 h-3" />
+                              </a>
+                            )}
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 )}
 
