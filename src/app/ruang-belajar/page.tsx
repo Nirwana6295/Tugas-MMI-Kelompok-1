@@ -295,27 +295,29 @@ export default function RuangBelajarPage() {
             </div>
 
             {/* Sub-Material Content & Embedded Media (FR-04) */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-              {/* Left Column: Explanatory Paragraphs & Diagrams */}
-              <div className="lg:col-span-7 space-y-6">
-                <div className="rounded-3xl border border-[#EAE3D8] bg-white p-6 sm:p-8 space-y-6 shadow-sm">
-                  <div>
-                    <span className="text-xs font-bold text-[#B84A28] uppercase tracking-wider">
-                      Materi Inti {selectedChapterIndex + 1}.{selectedSubIndex + 1}
-                    </span>
-                    <h3 className="font-sans text-xl sm:text-2xl font-bold text-[#1F1713] mt-1">
-                      {currentSub.title}
-                    </h3>
-                    <p className="text-xs text-[#5C4A3E] mt-1 italic">
-                      {currentSub.summary}
-                    </p>
-                  </div>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+              {/* Left Column: Explanatory Paragraphs */}
+              <div className="lg:col-span-7 flex flex-col">
+                <div className="flex-1 flex flex-col justify-between rounded-3xl border border-[#EAE3D8] bg-white p-6 sm:p-8 space-y-6 shadow-sm">
+                  <div className="space-y-6">
+                    <div>
+                      <span className="text-xs font-bold text-[#B84A28] uppercase tracking-wider">
+                        Materi Inti {selectedChapterIndex + 1}.{selectedSubIndex + 1}
+                      </span>
+                      <h3 className="font-sans text-xl sm:text-2xl font-bold text-[#1F1713] mt-1">
+                        {currentSub.title}
+                      </h3>
+                      <p className="text-xs text-[#5C4A3E] mt-1 italic">
+                        {currentSub.summary}
+                      </p>
+                    </div>
 
-                  {/* Text Paragraphs */}
-                  <div className="space-y-4 text-xs sm:text-sm text-[#5C4A3E] leading-relaxed text-justify">
-                    {currentSub.paragraphs.map((para, pIdx) => (
-                      <p key={pIdx}>{para}</p>
-                    ))}
+                    {/* Text Paragraphs */}
+                    <div className="space-y-3.5 text-xs sm:text-sm text-[#5C4A3E] leading-relaxed text-justify">
+                      {currentSub.paragraphs.map((para, pIdx) => (
+                        <p key={pIdx}>{para}</p>
+                      ))}
+                    </div>
                   </div>
 
                   {/* Completion Action */}
