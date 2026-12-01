@@ -11,8 +11,8 @@ export default function KontakPage() {
       <AppNavbar />
 
       <main className="w-full bg-white text-black select-none">
-        <section className="w-full px-4 sm:px-6 lg:px-12 pt-8 sm:pt-10 md:pt-12 pb-12 sm:pb-16">
-          <div className="w-full max-w-7xl mx-auto space-y-8 sm:space-y-10">
+        <section className="w-full min-h-[calc(100vh-5rem)] px-4 sm:px-6 lg:px-12 pt-10 sm:pt-12 md:pt-14 pb-16 sm:pb-20">
+          <div className="w-full max-w-7xl mx-auto space-y-10 sm:space-y-12">
             {/* Header */}
             <div className="text-center max-w-3xl mx-auto">
               <h1 className="font-sans text-3xl sm:text-4xl lg:text-[42px] tracking-tight leading-tight text-black">
