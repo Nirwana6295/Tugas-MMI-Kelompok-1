@@ -567,7 +567,7 @@ export default function HomePage() {
                   <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 shrink-0">
                     <Link
                       className="inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3 sm:py-3.5 rounded-full bg-white text-black font-sans font-semibold text-xs sm:text-sm tracking-wide transition-transform duration-200 hover:scale-105 active:scale-95 shadow-md cursor-pointer whitespace-nowrap"
-                      href="/ruang-belajar"
+                      href="/capaian-pembelajaran"
                     >
                       <span
                         className="w-4 h-4 bg-black inline-block shrink-0"
@@ -583,7 +583,7 @@ export default function HomePage() {
                         }}
                         aria-hidden="true"
                       />
-                      <span>Mulai Belajar 6 Sfera</span>
+                      <span>{t("Capaian Pembelajaran", "Learning Outcomes")}</span>
                     </Link>
                     <Link
                       className="inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3 sm:py-3.5 rounded-full bg-[#005A8D]/35 text-white border border-[#7FB3D5]/40 backdrop-blur-sm font-sans font-medium text-xs sm:text-sm tracking-wide transition-transform duration-200 hover:bg-[#005A8D]/55 hover:scale-105 active:scale-95 shadow-sm cursor-pointer whitespace-nowrap"
