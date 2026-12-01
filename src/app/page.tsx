@@ -170,22 +170,26 @@ export default function HomePage() {
                   {/* Left Narrative */}
                   <div className="lg:col-span-6 space-y-6">
                     <h2 className="font-sans text-3xl sm:text-4xl md:text-5xl tracking-tight leading-tight text-black">
-                      <span className="block font-normal text-black/80">Geografi Kelas X</span>
-                      <span className="block font-bold text-black">Dinamika Geosfer</span>
+                      <span className="block font-normal text-black/80">{t("Geografi Kelas X", "Geography Grade X")}</span>
+                      <span className="block font-bold text-black">{t("Dinamika Geosfer", "Geosphere Dynamics")}</span>
                     </h2>
                     <div className="space-y-4 text-sm sm:text-base md:text-[17px] text-black/85 leading-relaxed font-sans text-justify">
                       <p>
-                        <strong className="text-black font-semibold">Multimedia Interaktif (MMI) Geografi Kelas X SMA</strong> adalah
-                        platform media pembelajaran digital terpadu yang dirancang khusus bagi peserta didik di{" "}
-                        <strong className="text-black font-semibold">{appConfig.targetSchool.name}</strong>. Mengusung tema besar{" "}
-                        <em>Dinamika Geosfer — Manusia, Ruang, dan Lingkungan</em>, platform ini mengintegrasikan penjelasan materi terstruktur,
-                        video YouTube tersemat, narasi audio geospasial, serta peta tematik kontekstual.
+                        <strong className="text-black font-semibold">{t("Multimedia Interaktif (MMI) Geografi Kelas X SMA", "Interactive Multimedia (MMI) Geography Grade X")}</strong>{" "}
+                        {t("adalah platform media pembelajaran digital terpadu yang dirancang khusus bagi peserta didik di", "is an integrated digital learning media platform designed specifically for students at")}{" "}
+                        <strong className="text-black font-semibold">{appConfig.targetSchool.name}</strong>.{" "}
+                        {t(
+                          "Mengusung tema besar Dinamika Geosfer — Manusia, Ruang, dan Lingkungan, platform ini mengintegrasikan penjelasan materi terstruktur, video YouTube tersemat, serta peta tematik kontekstual.",
+                          "Carrying the core theme Geosphere Dynamics — Humans, Space, and Environment, this platform integrates structured material explanations, embedded YouTube videos, and contextual thematic maps."
+                        )}
                       </p>
                       <p>
-                        Dikembangkan oleh tim mahasiswa <strong className="text-black font-semibold">{appConfig.institution}</strong>,
-                        media ini menerapkan alur pembelajaran berurutan dan evaluasi sumatif kognitif level C4 (menganalisis). Siswa tidak hanya
-                        menghafal fakta, melainkan dilatih mengkaji fenomena kebumian nyata—seperti dinamika lempeng tektonik, DAS Madiun,
-                        hingga interaksi ruang desa-kota—secara interaktif dan mandiri.
+                        {t("Dikembangkan oleh tim mahasiswa", "Developed by the student team of")}{" "}
+                        <strong className="text-black font-semibold">{appConfig.institution}</strong>,{" "}
+                        {t(
+                          "media ini menerapkan alur pembelajaran berurutan dan evaluasi sumatif kognitif level C4 (menganalisis). Siswa tidak hanya menghafal fakta, melainkan dilatih mengkaji fenomena kebumian nyata—seperti dinamika lempeng tektonik, DAS Madiun, hingga interaksi ruang desa-kota—secara interaktif dan mandiri.",
+                          "this media applies a sequential learning flow and C4 cognitive level (analyzing) summative evaluation. Students do not merely memorize facts, but are trained to examine real earth phenomena—such as tectonic plate dynamics, the Madiun watershed, and rural-urban spatial interactions—interactively and independently."
+                        )}
                       </p>
                     </div>
                   </div>
@@ -243,10 +247,10 @@ export default function HomePage() {
                       </div>
                       <div className="space-y-1">
                         <p className="text-sm sm:text-base font-semibold text-white tracking-wide drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
-                          Bab Dinamika Geosfer
+                          {t("Bab Dinamika Geosfer", "Geosphere Dynamics Chapters")}
                         </p>
                         <span className="text-xs sm:text-sm text-white/85 block drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
-                          Litosfer, Pedosfer, Atmosfer, Hidrosfer, Biosfer, Antroposfer
+                          {t("Litosfer, Pedosfer, Atmosfer, Hidrosfer, Biosfer, Antroposfer", "Lithosphere, Pedosphere, Atmosphere, Hydrosphere, Biosphere, Anthroposphere")}
                         </span>
                       </div>
                     </div>
@@ -323,16 +327,16 @@ export default function HomePage() {
                     <img
                       alt="Fitur Peta Tematik MMI Geografi"
                       className="w-full h-full object-cover rounded-2xl transition-transform duration-500 ease-out group-hover:scale-105"
-                      src="/images/feature-peta-tematik.jpg"
+                      src="/images/card-peta-tematik-blue.jpg"
                     />
                   </div>
                   <div className="flex-1 min-w-0 space-y-3 sm:space-y-4">
                     <div>
                       <h3 className="font-sans text-xl sm:text-2xl lg:text-[23px] xl:text-[26px] font-bold text-black tracking-tight leading-tight whitespace-nowrap">
-                        Peta Tematik &amp; Spasial
+                        {t("Peta Tematik & Spasial", "Thematic & Spatial Maps")}
                       </h3>
                       <p className="font-sans text-xs sm:text-sm md:text-[14px] text-black/80 mt-1 leading-snug">
-                        Eksplorasi Geospasial Skala Makro, Meso &amp; Mikro
+                        {t("Eksplorasi Geospasial Skala Makro, Meso & Mikro", "Macro, Meso & Micro Scale Geospatial Exploration")}
                       </p>
                     </div>
                     <ul className="space-y-2.5 sm:space-y-3 pt-1">

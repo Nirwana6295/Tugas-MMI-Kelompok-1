@@ -49,7 +49,7 @@ export function AppFooter() {
           {/* 6 Sfera */}
           <div className="space-y-4">
             <h4 className="font-sans text-sm font-bold tracking-wider uppercase text-white">
-              6 Bab Geosfer
+              {t("Sub Bab Geosfer", "Geosphere Sub-Chapters")}
             </h4>
             <ul className="space-y-2.5 text-xs sm:text-sm text-[#EAEDED]/80">
               {sferas.map((sfera) => (
