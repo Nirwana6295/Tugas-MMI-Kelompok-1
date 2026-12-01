@@ -104,6 +104,7 @@ export default function TentangPage() {
                 <div className="pt-2 border-t border-[#7FB3D5]/30 text-xs text-black/80 space-y-1">
                   <p><strong>Alamat:</strong> {appConfig.targetSchool.address}</p>
                   <p><strong>Wilayah:</strong> {appConfig.targetSchool.district}, {appConfig.targetSchool.regency}, {appConfig.targetSchool.province}</p>
+                  <p><strong>Guru Pengampu Geografi Kelas X:</strong> Yasinta Mujiariskasari, S.Pd (NIP. 19930125 202521 2 099)</p>
                 </div>
               </div>
 

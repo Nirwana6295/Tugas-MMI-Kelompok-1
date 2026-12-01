@@ -21,6 +21,10 @@ import {
   LogOut,
   User,
   FileText,
+  Clock,
+  Download,
+  Printer,
+  ClipboardList,
 } from "lucide-react";
 import { geosferChapters } from "@/data/geosferData";
 import { c4QuizBank } from "@/data/quizData";
@@ -39,14 +43,26 @@ interface QuizAttemptRecord {
   score: number;
   answers: Record<string, "A" | "B" | "C" | "D">;
   submittedAt: string;
+  durationSeconds?: number;
+  studentName?: string;
+  studentEmail?: string;
+  chapterId?: string;
+}
+
+function formatDuration(sec: number): string {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
 }
 
 export default function RuangBelajarPage() {
   const { t } = useLanguage();
   const [showArticlePanel, setShowArticlePanel] = useState(false);
-  const [activeTab, setActiveTab] = useState<"materi" | "kuis">("materi");
+  const [activeTab, setActiveTab] = useState<"materi" | "kuis" | "guru">("materi");
   const [selectedChapterIndex, setSelectedChapterIndex] = useState(0);
   const [selectedSubIndex, setSelectedSubIndex] = useState(0);
+  const [showCertificateModal, setShowCertificateModal] = useState(false);
+  const [guruFilterChapter, setGuruFilterChapter] = useState<string>("all");
 
   // Progress State (Client-Side Persistence via LocalStorage)
   const [completedSubMaterials, setCompletedSubMaterials] = useState<string[]>([]);
@@ -72,11 +88,23 @@ export default function RuangBelajarPage() {
   const [userAnswers, setUserAnswers] = useState<Record<string, "A" | "B" | "C" | "D">>({});
   const [quizSubmitted, setQuizSubmitted] = useState(false);
   const [quizAttempts, setQuizAttempts] = useState<Record<string, QuizAttemptRecord>>({});
+  const [quizElapsedSeconds, setQuizElapsedSeconds] = useState(0);
 
   const currentChapter = geosferChapters[selectedChapterIndex];
   const currentSub = currentChapter.subMaterials[selectedSubIndex];
   const attemptKey = currentUser ? `${currentUser.email.toLowerCase()}_${currentChapter.id}` : currentChapter.id;
   const existingAttempt = quizAttempts[attemptKey];
+  const isTeacher = currentUser?.role === "Guru Geografi";
+  const isQuizLocked = activeTab === "kuis" && quizStarted && !quizSubmitted && !existingAttempt;
+
+  // Count-up timer while student is actively taking a quiz
+  useEffect(() => {
+    if (!isQuizLocked) return;
+    const interval = setInterval(() => {
+      setQuizElapsedSeconds((prev) => prev + 1);
+    }, 1000);
+    return () => clearInterval(interval);
+  }, [isQuizLocked]);
 
   // Load user auth, registered users list, quiz attempts & progress from localStorage
   useEffect(() => {
@@ -90,22 +118,26 @@ export default function RuangBelajarPage() {
       }
 
       const savedUser = localStorage.getItem("geospatialx_student_user");
+      let activeEmail = "";
       if (savedUser) {
         const parsedUser: StudentUser = JSON.parse(savedUser);
         if (parsedUser?.name) {
           setCurrentUser(parsedUser);
           setStudentName(parsedUser.name);
+          activeEmail = parsedUser.email.toLowerCase();
+          if (parsedUser.role === "Guru Geografi") {
+            setActiveTab("guru");
+          }
         }
       }
 
-      const saved = localStorage.getItem("geospatialx_student_progress");
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (parsed.completed_submaterials) {
-          setCompletedSubMaterials(parsed.completed_submaterials);
-        }
-        if (parsed.student_name && !savedUser) {
-          setStudentName(parsed.student_name);
+      if (activeEmail) {
+        const savedPerUser = localStorage.getItem(`geospatialx_student_progress_${activeEmail}`);
+        if (savedPerUser) {
+          const parsed = JSON.parse(savedPerUser);
+          if (Array.isArray(parsed.completed_submaterials)) {
+            setCompletedSubMaterials(parsed.completed_submaterials);
+          }
         }
       }
 
@@ -136,22 +168,24 @@ export default function RuangBelajarPage() {
     );
 
     if (existing) {
-      // Returning user: log directly into Ruang Belajar
+      // Returning user: log directly into Ruang Belajar with their own saved progress
+      let userCompleted: string[] = [];
       try {
         localStorage.setItem("geospatialx_student_user", JSON.stringify(existing));
-        localStorage.setItem(
-          "geospatialx_student_progress",
-          JSON.stringify({
-            student_name: existing.name,
-            completed_submaterials: completedSubMaterials,
-            updated_at: new Date().toISOString(),
-          })
-        );
+        const savedPerUser = localStorage.getItem(`geospatialx_student_progress_${cleanEmail}`);
+        if (savedPerUser) {
+          const parsed = JSON.parse(savedPerUser);
+          if (Array.isArray(parsed.completed_submaterials)) {
+            userCompleted = parsed.completed_submaterials;
+          }
+        }
       } catch (err) {
-        console.warn("Could not save user session", err);
+        console.warn("Could not load/save user session", err);
       }
+      setCompletedSubMaterials(userCompleted);
       setCurrentUser(existing);
       setStudentName(existing.name);
+      setActiveTab(existing.role === "Guru Geografi" ? "guru" : "materi");
     } else {
       // First-time user: go to Step 2 (Input Data Pengguna)
       setLoginEmail(cleanEmail);
@@ -191,10 +225,10 @@ export default function RuangBelajarPage() {
       localStorage.setItem("geospatialx_registered_users", JSON.stringify(updatedList));
       localStorage.setItem("geospatialx_student_user", JSON.stringify(user));
       localStorage.setItem(
-        "geospatialx_student_progress",
+        `geospatialx_student_progress_${trimmedEmail.toLowerCase()}`,
         JSON.stringify({
           student_name: trimmedName,
-          completed_submaterials: completedSubMaterials,
+          completed_submaterials: [],
           updated_at: new Date().toISOString(),
         })
       );
@@ -203,9 +237,11 @@ export default function RuangBelajarPage() {
     }
 
     setRegisteredUsers(updatedList);
+    setCompletedSubMaterials([]);
     setLoginError("");
     setCurrentUser(user);
     setStudentName(trimmedName);
+    setActiveTab(user.role === "Guru Geografi" ? "guru" : "materi");
   };
 
   // Logout Handler
@@ -216,20 +252,27 @@ export default function RuangBelajarPage() {
       console.warn("Could not remove user session", err);
     }
     setCurrentUser(null);
+    setCompletedSubMaterials([]);
+    setActiveTab("materi");
+    setQuizStarted(false);
+    setQuizSubmitted(false);
     setLoginStep("google");
     setLoginName("");
     setLoginEmail("");
     setGoogleEmailInput("");
   };
 
-  // Save progress to localStorage
+  // Save progress to localStorage (per-user)
   const markSubMaterialCompleted = (id: string) => {
     if (!completedSubMaterials.includes(id)) {
       const updated = [...completedSubMaterials, id];
       setCompletedSubMaterials(updated);
       try {
+        const key = currentUser
+          ? `geospatialx_student_progress_${currentUser.email.toLowerCase()}`
+          : "geospatialx_student_progress";
         localStorage.setItem(
-          "geospatialx_student_progress",
+          key,
           JSON.stringify({
             student_name: studentName,
             completed_submaterials: updated,
@@ -271,6 +314,10 @@ export default function RuangBelajarPage() {
       score: finalScore,
       answers: { ...userAnswers },
       submittedAt: new Date().toISOString(),
+      durationSeconds: quizElapsedSeconds,
+      studentName: currentUser?.name || studentName,
+      studentEmail: currentUser?.email || "-",
+      chapterId: currentChapter.id,
     };
     const updatedAttempts = {
       ...quizAttempts,
@@ -626,45 +673,80 @@ export default function RuangBelajarPage() {
               </div>
 
               {/* Mode Switcher Tabs */}
-              <div className="flex items-center p-1.5 rounded-full bg-white border border-[#7FB3D5]/50 shadow-sm self-start md:self-auto">
-                <button
-                  onClick={() => setActiveTab("materi")}
-                  className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
-                    activeTab === "materi"
-                      ? "bg-[#001F3F] text-white shadow-sm"
-                      : "text-black/75 hover:text-black"
-                  }`}
-                >
-                  <BookOpen className="w-3.5 h-3.5" />
-                  <span>{t("Menu Materi (6 Sfera)", "Materials (6 Spheres)")}</span>
-                </button>
-                <button
-                  onClick={() => {
-                    if (isChapterCompleted || existingAttempt) {
-                      setActiveTab("kuis");
+              <div className="flex flex-wrap items-center gap-2 self-start md:self-auto">
+                <div className="flex items-center p-1.5 rounded-full bg-white border border-[#7FB3D5]/50 shadow-sm">
+                  <button
+                    onClick={() => {
+                      if (!isQuizLocked) setActiveTab("materi");
+                    }}
+                    disabled={isQuizLocked}
+                    title={isQuizLocked ? t("Selesaikan kuis terlebih dahulu", "Finish the quiz first") : undefined}
+                    className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold transition-all ${
+                      isQuizLocked
+                        ? "text-black/40 cursor-not-allowed"
+                        : activeTab === "materi"
+                        ? "bg-[#001F3F] text-white shadow-sm cursor-pointer"
+                        : "text-black/75 hover:text-black cursor-pointer"
+                    }`}
+                  >
+                    {isQuizLocked ? <Lock className="w-3.5 h-3.5" /> : <BookOpen className="w-3.5 h-3.5" />}
+                    <span>{t("Menu Materi (6 Sfera)", "Materials (6 Spheres)")}</span>
+                  </button>
+                  <button
+                    onClick={() => {
+                      if (isChapterCompleted || existingAttempt || isTeacher) {
+                        setActiveTab("kuis");
+                      }
+                    }}
+                    disabled={!isChapterCompleted && !existingAttempt && !isTeacher}
+                    title={
+                      !isChapterCompleted && !existingAttempt && !isTeacher
+                        ? t("Selesaikan semua sub-materi terlebih dahulu untuk membuka kuis", "Complete all sub-materials first to unlock the quiz")
+                        : t("Buka Kuis Evaluasi (C4)", "Open Evaluation Quiz (C4)")
                     }
-                  }}
-                  disabled={!isChapterCompleted && !existingAttempt}
-                  title={
-                    !isChapterCompleted && !existingAttempt
-                      ? t("Selesaikan semua sub-materi terlebih dahulu untuk membuka kuis", "Complete all sub-materials first to unlock the quiz")
-                      : t("Buka Kuis Evaluasi (C4)", "Open Evaluation Quiz (C4)")
-                  }
-                  className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold transition-all ${
-                    !isChapterCompleted && !existingAttempt
-                      ? "text-black/40 cursor-not-allowed"
-                      : activeTab === "kuis"
-                      ? "bg-[#001F3F] text-white shadow-sm cursor-pointer"
-                      : "text-black/75 hover:text-black cursor-pointer"
-                  }`}
-                >
-                  {!isChapterCompleted && !existingAttempt ? (
-                    <Lock className="w-3.5 h-3.5" />
-                  ) : (
-                    <Award className="w-3.5 h-3.5" />
+                    className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold transition-all ${
+                      !isChapterCompleted && !existingAttempt && !isTeacher
+                        ? "text-black/40 cursor-not-allowed"
+                        : activeTab === "kuis"
+                        ? "bg-[#001F3F] text-white shadow-sm cursor-pointer"
+                        : "text-black/75 hover:text-black cursor-pointer"
+                    }`}
+                  >
+                    {!isChapterCompleted && !existingAttempt && !isTeacher ? (
+                      <Lock className="w-3.5 h-3.5" />
+                    ) : (
+                      <Award className="w-3.5 h-3.5" />
+                    )}
+                    <span>{t("Kuis Evaluasi (C4)", "Evaluation Quiz (C4)")}</span>
+                  </button>
+                  {isTeacher && (
+                    <button
+                      onClick={() => {
+                        if (!isQuizLocked) setActiveTab("guru");
+                      }}
+                      disabled={isQuizLocked}
+                      className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold transition-all ${
+                        activeTab === "guru"
+                          ? "bg-[#005A8D] text-white shadow-sm cursor-pointer"
+                          : "text-[#005A8D] hover:bg-[#EBF5FB] cursor-pointer"
+                      }`}
+                    >
+                      <ClipboardList className="w-3.5 h-3.5" />
+                      <span>{t("Panel Guru Geografi", "Teacher Dashboard")}</span>
+                    </button>
                   )}
-                  <span>{t("Kuis Evaluasi (C4)", "Evaluation Quiz (C4)")}</span>
-                </button>
+                </div>
+
+                {!isTeacher && !isQuizLocked && (
+                  <button
+                    type="button"
+                    onClick={() => setShowCertificateModal(true)}
+                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#005A8D] text-white text-xs font-semibold hover:bg-[#003B5C] transition-all shadow-sm cursor-pointer"
+                  >
+                    <Award className="w-3.5 h-3.5" />
+                    <span>{t("Sertifikat Nilai", "Score Certificate")}</span>
+                  </button>
+                )}
               </div>
             </div>
           </div>
@@ -1058,8 +1140,8 @@ export default function RuangBelajarPage() {
               </p>
             </div>
 
-            {/* Guard: Kunci Kuis Jika Materi Belum Diselesaikan */}
-            {!isChapterCompleted && !existingAttempt ? (
+            {/* Guard: Kunci Kuis Jika Materi Belum Diselesaikan (Siswa) */}
+            {!isChapterCompleted && !existingAttempt && !isTeacher ? (
               <div className="rounded-3xl border border-[#7FB3D5]/60 bg-white p-7 sm:p-10 text-center space-y-5 shadow-sm">
                 <div className="w-16 h-16 rounded-full bg-[#EAEDED] border border-[#7FB3D5]/60 text-[#003B5C] flex items-center justify-center mx-auto">
                   <Lock className="w-8 h-8" />
@@ -1132,6 +1214,7 @@ export default function RuangBelajarPage() {
                     <div>
                       <button
                         onClick={() => {
+                          setQuizElapsedSeconds(0);
                           setQuizStarted(true);
                           setCurrentQuestionIndex(0);
                         }}
@@ -1147,14 +1230,20 @@ export default function RuangBelajarPage() {
                 {/* Quiz Active Player (FR-07) */}
                 {quizStarted && !quizSubmitted && !existingAttempt && chapterQuestions.length > 0 && (
                   <div className="rounded-3xl border border-[#7FB3D5]/50 bg-white p-6 sm:p-8 space-y-6 shadow-sm">
-                    {/* Progress bar question */}
-                    <div className="flex items-center justify-between text-xs font-semibold text-[#003B5C] pb-2 border-b border-[#7FB3D5]/40">
+                    {/* Progress bar question + Count-Up Timer */}
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-[#003B5C] pb-2 border-b border-[#7FB3D5]/40">
                       <span>
                         {t("Soal", "Question")} {currentQuestionIndex + 1} {t("dari", "of")} {chapterQuestions.length}
                       </span>
-                      <span className="px-2.5 py-0.5 rounded-full bg-[#EAEDED] border border-[#7FB3D5]/60 text-[#005A8D]">
-                        {t("Level Kognitif C4 (Menganalisis)", "Cognitive Level C4 (Analyzing)")}
-                      </span>
+                      <div className="flex items-center gap-2">
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#001F3F] text-white font-mono text-xs">
+                          <Clock className="w-3.5 h-3.5 text-[#7FB3D5]" />
+                          <span>{formatDuration(quizElapsedSeconds)}</span>
+                        </span>
+                        <span className="px-2.5 py-1 rounded-full bg-[#EAEDED] border border-[#7FB3D5]/60 text-[#005A8D]">
+                          {t("Level Kognitif C4 (Menganalisis)", "Cognitive Level C4 (Analyzing)")}
+                        </span>
+                      </div>
                     </div>
 
                     {/* Stimulus Panel */}
@@ -1285,14 +1374,31 @@ export default function RuangBelajarPage() {
                             {t("Peserta Didik:", "Student:")} <strong className="text-[#001F3F]">{studentName}</strong> • {t("Evaluasi Bab", "Chapter Evaluation")} {currentChapter.sphereName}
                           </p>
                         </div>
-                        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#EAEDED] border border-[#7FB3D5]/60 text-xs font-semibold text-[#003B5C]">
-                          <Lock className="w-3.5 h-3.5 text-[#005A8D]" />
-                          <span>
-                            {t(
-                              "Kuis Selesai Dikerjakan (1x Kesempatan — Tidak Dapat Diulang)",
-                              "Quiz Completed (Single Attempt — Cannot Be Retaken)"
-                            )}
-                          </span>
+                        <div className="flex flex-wrap items-center justify-center gap-2">
+                          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#EAEDED] border border-[#7FB3D5]/60 text-xs font-semibold text-[#003B5C]">
+                            <Lock className="w-3.5 h-3.5 text-[#005A8D]" />
+                            <span>
+                              {t(
+                                "Kuis Selesai Dikerjakan (1x Kesempatan — Tidak Dapat Diulang)",
+                                "Quiz Completed (Single Attempt — Cannot Be Retaken)"
+                              )}
+                            </span>
+                          </div>
+                          <div className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#EBF5FB] border border-[#7FB3D5]/60 text-xs font-semibold text-[#001F3F]">
+                            <Clock className="w-3.5 h-3.5 text-[#005A8D]" />
+                            <span>
+                              {t("Waktu Pengerjaan:", "Duration:")}{" "}
+                              {formatDuration(existingAttempt?.durationSeconds ?? quizElapsedSeconds)}
+                            </span>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => setShowCertificateModal(true)}
+                            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#001F3F] text-white text-xs font-semibold hover:bg-[#005A8D] transition-colors cursor-pointer"
+                          >
+                            <Award className="w-3.5 h-3.5" />
+                            <span>{t("Lihat Sertifikat Nilai (6 Sfera)", "View Score Certificate (6 Spheres)")}</span>
+                          </button>
                         </div>
                       </div>
 
@@ -1348,7 +1454,343 @@ export default function RuangBelajarPage() {
             )}
           </section>
         )}
+
+        {/* ================= TAB 3: PANEL GURU GEOGRAFI (SEMUA PEMBAHASAN, NILAI, WAKTU, EXPORT SPREADSHEET) ================= */}
+        {activeTab === "guru" && isTeacher && (() => {
+          const allAttemptEntries = Object.entries(quizAttempts).map(([key, rec]) => {
+            const parts = key.split("_");
+            const chapId = rec.chapterId || (parts.length > 1 ? parts[parts.length - 1] : key);
+            const email = rec.studentEmail || (parts.length > 1 ? parts.slice(0, -1).join("_") : "-");
+            const matchedUser = registeredUsers.find((u) => u.email.toLowerCase() === email.toLowerCase());
+            const chap = geosferChapters.find((c) => c.id === chapId);
+            const qs = c4QuizBank.filter((q) => q.chapter_id === chapId);
+            const correctCount = qs.filter((q) => rec.answers?.[q.question_id] === q.correct_option).length;
+            return {
+              key,
+              studentName: rec.studentName || matchedUser?.name || email,
+              email,
+              chapterId: chapId,
+              sphereName: chap?.sphereName || chapId,
+              score: rec.score,
+              correctCount,
+              wrongCount: qs.length - correctCount,
+              questions: qs,
+              answers: rec.answers || {},
+              durationSeconds: rec.durationSeconds ?? 0,
+              submittedAt: rec.submittedAt,
+            };
+          });
+
+          const exportToSpreadsheet = () => {
+            const headers = [
+              "Nama Siswa",
+              "Email / NISN",
+              "Bab Sfera",
+              "Nilai Akhir",
+              "Jumlah Benar",
+              "Jumlah Salah",
+              "Waktu Pengerjaan (MM:SS)",
+              "Detail Benar/Salah (Soal 1-10)",
+              "Waktu Submit",
+            ];
+            const rows = allAttemptEntries.map((row) => {
+              const detail = row.questions
+                .map((q, idx) => `S${idx + 1}:${row.answers[q.question_id] === q.correct_option ? "Benar" : "Salah"}`)
+                .join(" | ");
+              return [
+                `"${row.studentName.replace(/"/g, '""')}"`,
+                `"${row.email}"`,
+                `"${row.sphereName}"`,
+                row.score,
+                row.correctCount,
+                row.wrongCount,
+                `"${formatDuration(row.durationSeconds)}"`,
+                `"${detail}"`,
+                `"${new Date(row.submittedAt).toLocaleString("id-ID")}"`,
+              ].join(",");
+            });
+            const csv = "\uFEFF" + [headers.join(","), ...rows].join("\n");
+            const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "Rekap_Nilai_Geografi_SMAN1Mejayan.csv";
+            a.click();
+            URL.revokeObjectURL(url);
+          };
+
+          const filteredQuestions =
+            guruFilterChapter === "all"
+              ? c4QuizBank
+              : c4QuizBank.filter((q) => q.chapter_id === guruFilterChapter);
+
+          return (
+            <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-10 space-y-10">
+              {/* Banner Guru */}
+              <div className="rounded-3xl bg-[#001F3F] text-white p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-md">
+                <div className="space-y-1">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#7FB3D5]">
+                    {t("Mode Khusus Guru Pengampu Geografi Kelas X", "Geography Teacher Special Mode")}
+                  </span>
+                  <h2 className="text-2xl sm:text-3xl font-bold">
+                    {t("Rekap Nilai Siswa, Waktu Pengerjaan & Pembahasan Lengkap", "Student Scores, Completion Time & Full Answer Keys")}
+                  </h2>
+                </div>
+                <button
+                  type="button"
+                  onClick={exportToSpreadsheet}
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white text-xs sm:text-sm font-bold shadow-md transition-colors cursor-pointer shrink-0"
+                >
+                  <Download className="w-4 h-4" />
+                  <span>{t("Konversi ke Spreadsheet (.CSV)", "Export to Spreadsheet (.CSV)")}</span>
+                </button>
+              </div>
+
+              {/* Output Nilai Siswa (Benar/Salah Terlihat + Waktu Pengerjaan) */}
+              <div className="rounded-3xl bg-white border border-[#7FB3D5]/50 p-6 sm:p-8 shadow-sm space-y-4">
+                <div className="flex items-center justify-between flex-wrap gap-2">
+                  <h3 className="text-lg font-bold text-[#001F3F]">
+                    {t("1. Output Nilai Siswa & Waktu Pengerjaan", "1. Student Scores & Completion Times")}
+                  </h3>
+                  <span className="text-xs font-semibold px-3 py-1 rounded-full bg-[#EBF5FB] text-[#005A8D]">
+                    {allAttemptEntries.length} {t("Rekaman Pengerjaan", "Attempt Records")}
+                  </span>
+                </div>
+
+                {allAttemptEntries.length === 0 ? (
+                  <div className="p-6 rounded-2xl bg-[#F4F9FC] border border-[#7FB3D5]/40 text-center text-xs sm:text-sm text-black/70">
+                    {t(
+                      "Belum ada data pengerjaan kuis siswa di perangkat ini. Saat siswa mengerjakan kuis, nilai, detail benar/salah tiap soal, dan waktu pengerjaan akan tampil otomatis di sini.",
+                      "No student quiz attempts recorded on this browser yet. Once students submit quizzes, scores, per-item results, and completion times will appear here."
+                    )}
+                  </div>
+                ) : (
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                      <thead>
+                        <tr className="border-b border-[#7FB3D5]/50 text-[#001F3F] bg-[#F4F9FC]">
+                          <th className="py-3 px-3 font-bold">Nama Siswa</th>
+                          <th className="py-3 px-3 font-bold">Bab Sfera</th>
+                          <th className="py-3 px-3 font-bold">Nilai</th>
+                          <th className="py-3 px-3 font-bold">Benar / Salah</th>
+                          <th className="py-3 px-3 font-bold">Waktu</th>
+                          <th className="py-3 px-3 font-bold">Rincian Nomor 1–10</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-[#7FB3D5]/30">
+                        {allAttemptEntries.map((row) => (
+                          <tr key={row.key} className="hover:bg-[#F8FBFD]">
+                            <td className="py-3 px-3 font-semibold text-black">
+                              <div>{row.studentName}</div>
+                              <div className="text-[11px] text-black/60 font-normal">{row.email}</div>
+                            </td>
+                            <td className="py-3 px-3 font-medium text-[#005A8D]">{row.sphereName}</td>
+                            <td className="py-3 px-3 font-extrabold text-[#001F3F]">{row.score}</td>
+                            <td className="py-3 px-3">
+                              <span className="text-emerald-700 font-bold">{row.correctCount} Benar</span>
+                              {" / "}
+                              <span className="text-rose-600 font-bold">{row.wrongCount} Salah</span>
+                            </td>
+                            <td className="py-3 px-3 font-mono font-semibold text-[#001F3F]">
+                              {formatDuration(row.durationSeconds)}
+                            </td>
+                            <td className="py-3 px-3">
+                              <div className="flex flex-wrap gap-1">
+                                {row.questions.map((q, i) => {
+                                  const ok = row.answers[q.question_id] === q.correct_option;
+                                  return (
+                                    <span
+                                      key={q.question_id}
+                                      className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${
+                                        ok ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800"
+                                      }`}
+                                    >
+                                      {i + 1}:{ok ? "✓" : "✗"}
+                                    </span>
+                                  );
+                                })}
+                              </div>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </div>
+
+              {/* Semua Pembahasan Materi & Kunci Soal (6 Sfera) */}
+              <div className="rounded-3xl bg-white border border-[#7FB3D5]/50 p-6 sm:p-8 shadow-sm space-y-5">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <h3 className="text-lg font-bold text-[#001F3F]">
+                    {t("2. Semua Pembahasan Materi & Kunci Evaluasi C4 (60 Soal)", "2. All Material Explanations & C4 Answer Keys (60 Questions)")}
+                  </h3>
+                  <select
+                    value={guruFilterChapter}
+                    onChange={(e) => setGuruFilterChapter(e.target.value)}
+                    className="px-3.5 py-2 rounded-xl border border-[#7FB3D5]/60 bg-[#F4F9FC] text-xs font-semibold text-[#001F3F]"
+                  >
+                    <option value="all">{t("Semua 6 Sfera (60 Soal)", "All 6 Spheres (60 Questions)")}</option>
+                    {geosferChapters.map((c) => (
+                      <option key={c.id} value={c.id}>
+                        {c.sphereName} (10 Soal)
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {filteredQuestions.map((q) => (
+                    <div
+                      key={q.question_id}
+                      className="rounded-2xl border border-[#7FB3D5]/40 bg-[#F8FBFD] p-4 space-y-2"
+                    >
+                      <div className="flex items-center justify-between text-[11px] font-bold">
+                        <span className="text-[#005A8D] uppercase">{q.question_id} • {q.chapter_id}</span>
+                        <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+                          Kunci: {q.correct_option}
+                        </span>
+                      </div>
+                      <p className="text-xs font-bold text-[#001F3F] leading-snug">{q.question_text}</p>
+                      <p className="text-[11px] text-black/80 leading-relaxed">
+                        <strong>Pembahasan:</strong> {q.feedback_explanation}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+          );
+        })()}
       </main>
+
+      {/* Modal Sertifikat Nilai Evaluasi Geosfer (Bertandatangan Guru Pengampu) */}
+      {showCertificateModal && (() => {
+        const sphereScores = geosferChapters.map((chap) => {
+          const k = currentUser ? `${currentUser.email.toLowerCase()}_${chap.id}` : chap.id;
+          const rec = quizAttempts[k];
+          return {
+            id: chap.id,
+            name: chap.sphereName,
+            score: rec ? rec.score : null,
+            duration: rec?.durationSeconds ?? 0,
+          };
+        });
+        const completedScores = sphereScores.filter((s) => s.score !== null) as {
+          id: string;
+          name: string;
+          score: number;
+          duration: number;
+        }[];
+        const avgScore =
+          completedScores.length > 0
+            ? Math.round(completedScores.reduce((acc, s) => acc + s.score, 0) / geosferChapters.length)
+            : 0;
+        const allSixDone = completedScores.length === geosferChapters.length;
+
+        return (
+          <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+            <div className="bg-white rounded-3xl max-w-3xl w-full p-6 sm:p-10 border-4 border-[#001F3F] shadow-2xl space-y-6 relative my-8">
+              <button
+                type="button"
+                onClick={() => setShowCertificateModal(false)}
+                className="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#EAEDED] hover:bg-slate-200 flex items-center justify-center text-black cursor-pointer print:hidden"
+                aria-label="Tutup sertifikat"
+              >
+                <X className="w-4 h-4" />
+              </button>
+
+              <div className="text-center space-y-1.5 border-b-2 border-[#7FB3D5]/40 pb-5">
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#005A8D]">
+                  SMA NEGERI 1 MEJAYAN • GEOGRAFI FASE E (KELAS X)
+                </p>
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-[#001F3F]">
+                  SERTIFIKAT HASIL EVALUASI DINAMIKA GEOSFER
+                </h2>
+                <p className="text-xs text-black/70">
+                  Diberikan kepada peserta didik yang telah menyelesaikan asesmen kognitif level C4
+                </p>
+              </div>
+
+              <div className="text-center space-y-1">
+                <p className="text-xs uppercase tracking-wider text-black/60 font-semibold">Nama Peserta Didik</p>
+                <p className="text-xl sm:text-2xl font-extrabold text-[#001F3F]">{studentName}</p>
+                <p className="text-xs text-black/70">{currentUser?.email || "-"}</p>
+              </div>
+
+              {/* Rincian Nilai 6 Sfera */}
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                {sphereScores.map((s) => (
+                  <div
+                    key={s.id}
+                    className="rounded-2xl border border-[#7FB3D5]/50 bg-[#F4F9FC] p-3 text-center"
+                  >
+                    <p className="text-[11px] font-bold text-[#005A8D] uppercase">{s.name}</p>
+                    <p className="text-xl font-extrabold text-[#001F3F] mt-0.5">
+                      {s.score !== null ? s.score : "-"}
+                    </p>
+                    <p className="text-[10px] text-black/60">
+                      {s.score !== null ? `Waktu ${formatDuration(s.duration)}` : "Belum Dikerjakan"}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              {/* Rata-rata & Status */}
+              <div className="rounded-2xl bg-[#001F3F] text-white p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div>
+                  <p className="text-xs text-[#7FB3D5] font-semibold">
+                    Nilai Rata-Rata Keseluruhan ({completedScores.length}/6 Sfera Selesai)
+                  </p>
+                  <p className="text-sm font-bold">
+                    {allSixDone
+                      ? avgScore >= 75
+                        ? "Predikat: Sangat Baik (Tuntas C4)"
+                        : "Predikat: Baik (Selesai)"
+                      : "Selesaikan seluruh 6 sfera untuk nilai akhir penuh"}
+                  </p>
+                </div>
+                <div className="text-3xl font-extrabold px-5 py-2 rounded-xl bg-white text-[#001F3F]">
+                  {avgScore}
+                </div>
+              </div>
+
+              {/* Tanda Tangan Resmi Guru Pengampu */}
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-6 pt-3">
+                <div className="text-xs text-black/70 text-center sm:text-left">
+                  <p>Madiun, {new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })}</p>
+                  <p className="mt-1">Validasi Digital MMI Geografi UNESA × SMAN 1 Mejayan</p>
+                </div>
+                <div className="text-center space-y-1">
+                  <p className="text-xs font-semibold text-black">Guru Pengampu Geografi Kelas X</p>
+                  <svg viewBox="0 0 180 50" className="w-40 h-12 mx-auto" aria-label="Tanda Tangan Guru Pengampu">
+                    <path
+                      d="M 15 38 Q 35 10 48 34 T 78 24 Q 95 14 105 32 Q 120 42 145 20 Q 158 14 168 28"
+                      fill="none"
+                      stroke="#001F3F"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                  <p className="text-xs font-bold text-[#001F3F] underline">Yasinta Mujiariskasari, S.Pd</p>
+                  <p className="text-[11px] text-black/75">NIP. 19930125 202521 2 099</p>
+                </div>
+              </div>
+
+              <div className="flex justify-center gap-3 pt-2 print:hidden">
+                <button
+                  type="button"
+                  onClick={() => window.print()}
+                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#001F3F] text-white text-xs font-bold hover:bg-[#005A8D] cursor-pointer"
+                >
+                  <Printer className="w-4 h-4" />
+                  <span>{t("Cetak / Simpan PDF Sertifikat", "Print / Save Certificate PDF")}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
 
       <AppFooter />
     </>

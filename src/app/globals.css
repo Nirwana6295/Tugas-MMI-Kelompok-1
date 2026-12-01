@@ -58,6 +58,21 @@ body {
 
 .thin-scrollbar::-webkit-scrollbar-thumb {
   background: #D4C8B8;
+  border-radius: 3px;
+}
+
+/* Global Dark Mode (Preserves media, charts, maps & SVGs in true color) */
+html.dark {
+  filter: invert(0.92) hue-rotate(180deg);
+  background-color: #020611;
+}
+
+html.dark img,
+html.dark video,
+html.dark iframe,
+html.dark .no-dark-invert {
+  filter: invert(1) hue-rotate(180deg);
+}
   border-radius: 9999px;
 }
 

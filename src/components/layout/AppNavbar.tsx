@@ -3,9 +3,10 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, Check, Globe } from "lucide-react";
+import { Menu, X, Check, Globe, Moon, Sun, Volume2, VolumeX } from "lucide-react";
 import { appConfig } from "@/data/appConfig";
 import { useLanguage, AppLanguage } from "@/context/LanguageContext";
+import { useThemeAndAudio } from "@/context/ThemeAndAudioContext";
 
 interface AppNavbarProps {
   onSectionClick?: (sectionId: string) => void;
@@ -24,6 +25,7 @@ export function AppNavbar({ onSectionClick, activeSection }: AppNavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [langMenuOpen, setLangMenuOpen] = useState(false);
   const { lang: currentLang, setLang: setCurrentLang, t } = useLanguage();
+  const { theme, toggleTheme, isMusicPlaying, toggleMusic } = useThemeAndAudio();
 
   const navLinks = [
     { label: t("Beranda", "Home"), href: "/" },
@@ -70,6 +72,32 @@ export function AppNavbar({ onSectionClick, activeSection }: AppNavbarProps) {
                 );
               })}
             </nav>
+
+            {/* Study Music Toggle (Slow Ambient) */}
+            <button
+              type="button"
+              onClick={toggleMusic}
+              className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full border flex items-center justify-center transition-all duration-200 cursor-pointer shadow-sm select-none hover:scale-105 active:scale-95 ${
+                isMusicPlaying
+                  ? "bg-[#005A8D] text-white border-[#005A8D]"
+                  : "bg-[#EAEDED]/60 hover:bg-[#EAEDED] text-black border-black/15"
+              }`}
+              aria-label={isMusicPlaying ? t("Matikan Musik Belajar", "Mute Study Music") : t("Putar Musik Belajar", "Play Study Music")}
+              title={isMusicPlaying ? t("Musik Belajar Aktif (Klik untuk Jeda)", "Study Music On (Click to Pause)") : t("Putar Musik Belajar Santai", "Play Relaxing Study Music")}
+            >
+              {isMusicPlaying ? <Volume2 className="w-4 h-4 sm:w-5 sm:h-5" /> : <VolumeX className="w-4 h-4 sm:w-5 sm:h-5" />}
+            </button>
+
+            {/* Dark / Light Mode Toggle */}
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border flex items-center justify-center transition-all duration-200 cursor-pointer shadow-sm select-none hover:scale-105 active:scale-95 bg-[#EAEDED]/60 hover:bg-[#EAEDED] text-black border-black/15"
+              aria-label={theme === "dark" ? t("Mode Terang", "Light Mode") : t("Mode Gelap", "Dark Mode")}
+              title={theme === "dark" ? t("Beralih ke Mode Terang", "Switch to Light Mode") : t("Beralih ke Mode Gelap", "Switch to Dark Mode")}
+            >
+              {theme === "dark" ? <Sun className="w-4 h-4 sm:w-5 sm:h-5 text-amber-600" /> : <Moon className="w-4 h-4 sm:w-5 sm:h-5" />}
+            </button>
 
             {/* Language / Region Badge */}
             <div className="relative notranslate inline-block">

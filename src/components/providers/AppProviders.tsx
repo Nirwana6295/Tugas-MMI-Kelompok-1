@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { APIProvider } from "@vis.gl/react-google-maps";
 import { LanguageProvider } from "@/context/LanguageContext";
+import { ThemeAndAudioProvider } from "@/context/ThemeAndAudioContext";
 
 interface AppProvidersProps {
   children: React.ReactNode;
@@ -28,7 +29,9 @@ export function AppProviders({ children }: AppProvidersProps) {
   return (
     <QueryClientProvider client={queryClient}>
       <APIProvider apiKey={googleMapsApiKey} libraries={["geometry", "places"]}>
-        <LanguageProvider>{children}</LanguageProvider>
+        <ThemeAndAudioProvider>
+          <LanguageProvider>{children}</LanguageProvider>
+        </ThemeAndAudioProvider>
       </APIProvider>
     </QueryClientProvider>
   );
