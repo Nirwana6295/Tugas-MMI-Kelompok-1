@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { Search } from "lucide-react";
 import { AppNavbar } from "@/components/layout/AppNavbar";
 import { AppFooter } from "@/components/layout/AppFooter";
 import { appConfig } from "@/data/appConfig";
@@ -86,18 +85,18 @@ export default function HomePage() {
             <img
               alt="Ilustrasi 2D Kepulauan Geosfer Indonesia"
               src="/images/hero-geosfer-2d-illustrasi.jpg"
-              className="w-full h-full object-cover object-[center_72%] select-none pointer-events-none"
+              className="w-full h-full object-cover object-[center_72%] contrast-[1.18] saturate-[1.35] brightness-[0.92] select-none pointer-events-none"
             />
-            {/* Top Vignette for Navbar Readability */}
-            <div className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-[#001F3F]/85 via-[#001F3F]/30 to-transparent pointer-events-none" />
+            {/* Deep Navy Vignette for Rich Contrast & Navbar Readability */}
+            <div className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-[#001F3F]/90 via-[#001F3F]/45 to-transparent pointer-events-none" />
             {/* Soft Bottom Transition towards White Sheet */}
             <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-white/90 via-white/25 to-transparent pointer-events-none" />
           </div>
 
-          {/* Centered Typewriter Headline & Action Pill */}
-          <div className="relative z-20 w-full flex flex-col items-center justify-start text-center px-6 sm:px-10 lg:px-14 xl:px-16 pt-20 sm:pt-24 md:pt-28 lg:pt-32 pointer-events-none">
-            <div className="w-full max-w-4xl mx-auto flex flex-col items-center justify-center min-h-[85px] sm:min-h-[105px] md:min-h-[120px] text-center pointer-events-auto">
-              <h1 className="font-sans text-2xl sm:text-3xl md:text-4xl lg:text-[44px] font-medium tracking-tight text-white leading-[1.26] w-full text-center break-words [text-shadow:0_4px_24px_rgba(0,31,63,0.85)]">
+          {/* Centered Typewriter Headline */}
+          <div className="relative z-20 w-full flex flex-col items-center justify-start text-center px-6 sm:px-10 lg:px-14 xl:px-16 pt-24 sm:pt-28 md:pt-32 lg:pt-36 pointer-events-none">
+            <div className="w-full max-w-5xl mx-auto flex flex-col items-center justify-center min-h-[110px] sm:min-h-[130px] md:min-h-[150px] text-center pointer-events-auto">
+              <h1 className="font-sans text-3xl sm:text-4xl md:text-5xl lg:text-[50px] xl:text-[54px] font-bold tracking-tight text-white leading-[1.5] w-full text-center break-words [text-shadow:0_4px_24px_rgba(0,31,63,0.9)]">
                 <span translate="no" className="notranslate whitespace-pre-line">
                   {displayText}
                   <span
@@ -106,17 +105,6 @@ export default function HomePage() {
                   />
                 </span>
               </h1>
-            </div>
-
-            {/* Pill Button */}
-            <div className="mt-6 sm:mt-7 flex justify-center pointer-events-auto">
-              <Link
-                href="/ruang-belajar"
-                className="inline-flex items-center gap-2.5 px-6 sm:px-7 py-2.5 sm:py-3 rounded-full bg-white text-black text-xs sm:text-sm font-semibold shadow-[0_8px_24px_rgba(0,0,0,0.2)] hover:shadow-[0_12px_32px_rgba(0,0,0,0.3)] hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer"
-              >
-                <Search className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-black" />
-                <span>Eksplorasi Sekarang</span>
-              </Link>
             </div>
           </div>
         </section>
