@@ -51,9 +51,14 @@ export default function RuangBelajarPage() {
   const [completedSubMaterials, setCompletedSubMaterials] = useState<string[]>([]);
   const [studentName, setStudentName] = useState("Peserta Didik");
 
-  // Student Login / Auth Gate State
+  // Student Login / Auth Gate State (2-Step Google Flow like sanggar-sinau-budaya)
   const [authLoaded, setAuthLoaded] = useState(false);
   const [currentUser, setCurrentUser] = useState<StudentUser | null>(null);
+  const [loginStep, setLoginStep] = useState<"google" | "profile">("google");
+  const [showGoogleModal, setShowGoogleModal] = useState(false);
+  const [registeredUsers, setRegisteredUsers] = useState<StudentUser[]>([]);
+  const [googleEmailInput, setGoogleEmailInput] = useState("");
+  const [googleModalError, setGoogleModalError] = useState("");
   const [loginName, setLoginName] = useState("");
   const [loginEmail, setLoginEmail] = useState("");
   const [loginGender, setLoginGender] = useState<"Laki-laki" | "Perempuan">("Laki-laki");
@@ -69,9 +74,17 @@ export default function RuangBelajarPage() {
   const currentChapter = geosferChapters[selectedChapterIndex];
   const currentSub = currentChapter.subMaterials[selectedSubIndex];
 
-  // Load user auth & progress from localStorage
+  // Load user auth, registered users list & progress from localStorage
   useEffect(() => {
     try {
+      const savedRegistered = localStorage.getItem("geospatialx_registered_users");
+      if (savedRegistered) {
+        const parsedList: StudentUser[] = JSON.parse(savedRegistered);
+        if (Array.isArray(parsedList)) {
+          setRegisteredUsers(parsedList);
+        }
+      }
+
       const savedUser = localStorage.getItem("geospatialx_student_user");
       if (savedUser) {
         const parsedUser: StudentUser = JSON.parse(savedUser);
@@ -98,7 +111,46 @@ export default function RuangBelajarPage() {
     }
   }, []);
 
-  // Login Submit Handler
+  // Select or submit Google Email in Step 1 Modal
+  const handleGoogleAccountSelect = (email: string) => {
+    const cleanEmail = email.trim().toLowerCase();
+    if (!cleanEmail || !cleanEmail.includes("@")) {
+      setGoogleModalError("Masukkan alamat email Google yang valid (contoh: nama@gmail.com).");
+      return;
+    }
+
+    setGoogleModalError("");
+    setShowGoogleModal(false);
+
+    const existing = registeredUsers.find(
+      (u) => u.email.toLowerCase() === cleanEmail
+    );
+
+    if (existing) {
+      // Returning user: log directly into Ruang Belajar
+      try {
+        localStorage.setItem("geospatialx_student_user", JSON.stringify(existing));
+        localStorage.setItem(
+          "geospatialx_student_progress",
+          JSON.stringify({
+            student_name: existing.name,
+            completed_submaterials: completedSubMaterials,
+            updated_at: new Date().toISOString(),
+          })
+        );
+      } catch (err) {
+        console.warn("Could not save user session", err);
+      }
+      setCurrentUser(existing);
+      setStudentName(existing.name);
+    } else {
+      // First-time user: go to Step 2 (Input Data Pengguna)
+      setLoginEmail(cleanEmail);
+      setLoginStep("profile");
+    }
+  };
+
+  // Profile Submit Handler (Step 2)
   const handleLoginSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const trimmedName = loginName.trim();
@@ -109,7 +161,7 @@ export default function RuangBelajarPage() {
       return;
     }
     if (!trimmedEmail) {
-      setLoginError("Alamat Email atau NISN wajib diisi.");
+      setLoginError("Alamat Email (Google) wajib diisi.");
       return;
     }
 
@@ -121,7 +173,13 @@ export default function RuangBelajarPage() {
       loggedInAt: new Date().toISOString(),
     };
 
+    const updatedList = [
+      ...registeredUsers.filter((u) => u.email.toLowerCase() !== trimmedEmail.toLowerCase()),
+      user,
+    ];
+
     try {
+      localStorage.setItem("geospatialx_registered_users", JSON.stringify(updatedList));
       localStorage.setItem("geospatialx_student_user", JSON.stringify(user));
       localStorage.setItem(
         "geospatialx_student_progress",
@@ -135,6 +193,7 @@ export default function RuangBelajarPage() {
       console.warn("Could not save user session", err);
     }
 
+    setRegisteredUsers(updatedList);
     setLoginError("");
     setCurrentUser(user);
     setStudentName(trimmedName);
@@ -148,8 +207,10 @@ export default function RuangBelajarPage() {
       console.warn("Could not remove user session", err);
     }
     setCurrentUser(null);
+    setLoginStep("google");
     setLoginName("");
     setLoginEmail("");
+    setGoogleEmailInput("");
   };
 
   // Save progress to localStorage
@@ -260,119 +321,262 @@ export default function RuangBelajarPage() {
                   </div>
                 </div>
 
-                {/* Right Input Data Pengguna Form */}
+                {/* Right Auth Panel (2-Step: Login atau Register -> Input Data Pengguna) */}
                 <div className="lg:col-span-6">
-                  <form
-                    onSubmit={handleLoginSubmit}
-                    className="space-y-4 sm:space-y-5"
-                  >
-                    <div>
-                      <h2 className="font-sans text-2xl sm:text-3xl font-bold text-black tracking-tight">
-                        Input Data Pengguna
-                      </h2>
-                      <p className="text-xs sm:text-sm text-black/75 mt-1">
-                        Lengkapi identitas belajar untuk mencatat progres 6 sfera dan sertifikat evaluasi C4 Anda.
-                      </p>
-                    </div>
-
-                    {loginError && (
-                      <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 font-medium flex items-center gap-2">
-                        <AlertCircle className="w-4 h-4 shrink-0" />
-                        <span>{loginError}</span>
+                  {loginStep === "google" ? (
+                    <div className="space-y-6">
+                      <div className="space-y-3">
+                        <h2 className="font-sans text-2xl sm:text-3xl font-bold text-black tracking-tight">
+                          Login atau Register
+                        </h2>
+                        <p className="text-xs sm:text-sm md:text-[15px] text-black/80 leading-relaxed">
+                          Belum punya akun atau sudah pernah mendaftar? Anda tidak perlu membuat akun terpisah atau mengingat kata sandi. Cukup gunakan akun Google aktif untuk langsung masuk atau mendaftar otomatis dalam satu langkah.
+                        </p>
                       </div>
-                    )}
 
-                    {/* Nama Lengkap */}
-                    <div className="space-y-1.5">
-                      <label className="block text-xs font-semibold text-black">
-                        Nama Lengkap <span className="text-[#B84A28]">*</span>
-                      </label>
-                      <input
-                        type="text"
-                        value={loginName}
-                        onChange={(e) => setLoginName(e.target.value)}
-                        placeholder="Contoh: Ridwan Putra Jaya Nirwana"
-                        className="w-full px-4 py-2.5 rounded-xl border border-[#7FB3D5]/60 bg-white text-sm text-black placeholder:text-black/40 focus:outline-none focus:ring-2 focus:ring-[#005A8D] focus:border-transparent transition-all"
-                      />
-                    </div>
-
-                    {/* Alamat Email / NISN */}
-                    <div className="space-y-1.5">
-                      <label className="block text-xs font-semibold text-black">
-                        Alamat Email / NISN <span className="text-[#B84A28]">*</span>
-                      </label>
-                      <input
-                        type="text"
-                        value={loginEmail}
-                        onChange={(e) => setLoginEmail(e.target.value)}
-                        placeholder="Contoh: siswa@sman1mejayan.sch.id"
-                        className="w-full px-4 py-2.5 rounded-xl border border-[#7FB3D5]/60 bg-white text-sm text-black placeholder:text-black/40 focus:outline-none focus:ring-2 focus:ring-[#005A8D] focus:border-transparent transition-all"
-                      />
-                    </div>
-
-                    {/* Jenis Kelamin */}
-                    <div className="space-y-1.5">
-                      <label className="block text-xs font-semibold text-black">
-                        Jenis Kelamin <span className="text-[#B84A28]">*</span>
-                      </label>
-                      <div className="grid grid-cols-2 gap-3">
+                      <div>
                         <button
                           type="button"
-                          onClick={() => setLoginGender("Laki-laki")}
-                          className={`py-2.5 px-4 rounded-xl border text-xs sm:text-sm font-medium transition-all cursor-pointer ${
-                            loginGender === "Laki-laki"
-                              ? "bg-[#001F3F] text-white border-[#001F3F] shadow-sm"
-                              : "bg-white text-black border-[#7FB3D5]/60 hover:bg-[#EAEDED]/60"
-                          }`}
+                          onClick={() => {
+                            setGoogleModalError("");
+                            setShowGoogleModal(true);
+                          }}
+                          className="inline-flex items-center justify-center gap-3 px-7 py-3.5 rounded-full bg-black hover:bg-[#001F3F] text-white font-sans font-semibold text-sm tracking-wide shadow-md hover:shadow-lg transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
                         >
-                          ♂ Laki-laki
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setLoginGender("Perempuan")}
-                          className={`py-2.5 px-4 rounded-xl border text-xs sm:text-sm font-medium transition-all cursor-pointer ${
-                            loginGender === "Perempuan"
-                              ? "bg-[#001F3F] text-white border-[#001F3F] shadow-sm"
-                              : "bg-white text-black border-[#7FB3D5]/60 hover:bg-[#EAEDED]/60"
-                          }`}
-                        >
-                          ♀ Perempuan
+                          <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                              fill="#4285F4"
+                              d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"
+                            />
+                            <path
+                              fill="#34A853"
+                              d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"
+                            />
+                            <path
+                              fill="#FBBC05"
+                              d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"
+                            />
+                            <path
+                              fill="#EA4335"
+                              d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"
+                            />
+                          </svg>
+                          <span>Masuk dengan Google</span>
                         </button>
                       </div>
-                    </div>
 
-                    {/* Peran Pengguna */}
-                    <div className="space-y-1.5">
-                      <label className="block text-xs font-semibold text-black">
-                        Peran Pengguna <span className="text-[#B84A28]">*</span>
-                      </label>
-                      <select
-                        value={loginRole}
-                        onChange={(e) => setLoginRole(e.target.value)}
-                        className="w-full px-4 py-2.5 rounded-xl border border-[#7FB3D5]/60 bg-white text-sm text-black focus:outline-none focus:ring-2 focus:ring-[#005A8D] focus:border-transparent transition-all cursor-pointer"
-                      >
-                        <option value="Siswa Kelas X">Siswa Kelas X</option>
-                        <option value="Guru Geografi">Guru Geografi</option>
-                        <option value="Pengunjung Umum">Pengunjung Umum</option>
-                      </select>
+                      <div className="pt-5 border-t border-[#7FB3D5]/35">
+                        <ul className="space-y-2 text-xs sm:text-sm text-black/75 list-disc pl-5">
+                          <li>Akun otomatis terdaftar saat pertama kali masuk</li>
+                          <li>Data pengguna langsung tersimpan aman di sistem</li>
+                          <li>Akses langsung materi 6 sfera, referensi ilmiah, dan evaluasi C4</li>
+                        </ul>
+                      </div>
                     </div>
+                  ) : (
+                    <form
+                      onSubmit={handleLoginSubmit}
+                      className="space-y-4 sm:space-y-4"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <h2 className="font-sans text-2xl sm:text-3xl font-bold text-black tracking-tight">
+                          Input Data Pengguna
+                        </h2>
+                        <button
+                          type="button"
+                          onClick={() => setLoginStep("google")}
+                          className="text-xs font-semibold text-[#005A8D] hover:underline cursor-pointer"
+                        >
+                          Ganti Akun
+                        </button>
+                      </div>
 
-                    {/* Submit Button */}
-                    <div className="pt-2">
-                      <button
-                        type="submit"
-                        className="w-full py-3 px-6 rounded-full bg-black hover:bg-[#001F3F] text-white font-sans font-semibold text-xs sm:text-sm tracking-wide flex items-center justify-center gap-2 shadow-md hover:shadow-lg transition-all duration-200 cursor-pointer active:scale-[0.99]"
-                      >
-                        <span>Simpan &amp; Masuk ke Ruang Belajar</span>
-                        <ArrowRight className="w-4 h-4" />
-                      </button>
-                    </div>
-                  </form>
+                      {loginError && (
+                        <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 font-medium flex items-center gap-2">
+                          <AlertCircle className="w-4 h-4 shrink-0" />
+                          <span>{loginError}</span>
+                        </div>
+                      )}
+
+                      {/* Nama Lengkap */}
+                      <div className="space-y-1.5">
+                        <label className="block text-xs font-semibold text-black">
+                          Nama Lengkap <span className="text-[#B84A28]">*</span>
+                        </label>
+                        <input
+                          type="text"
+                          value={loginName}
+                          onChange={(e) => setLoginName(e.target.value)}
+                          placeholder="Contoh: Ridwan Putra Jaya Nirwana"
+                          className="w-full px-4 py-2.5 rounded-xl border border-[#7FB3D5]/60 bg-white text-sm text-black placeholder:text-black/40 focus:outline-none focus:ring-2 focus:ring-[#005A8D] focus:border-transparent transition-all"
+                        />
+                      </div>
+
+                      {/* Alamat Email (Google) - Pre-filled & Read-Only */}
+                      <div className="space-y-1.5">
+                        <label className="block text-xs font-semibold text-black">
+                          Alamat Email (Google)
+                        </label>
+                        <input
+                          type="email"
+                          value={loginEmail}
+                          readOnly
+                          className="w-full px-4 py-2.5 rounded-xl border border-[#7FB3D5]/40 bg-[#EAEDED]/70 text-sm text-black/70 cursor-not-allowed"
+                        />
+                      </div>
+
+                      {/* Jenis Kelamin */}
+                      <div className="space-y-1.5">
+                        <label className="block text-xs font-semibold text-black">
+                          Jenis Kelamin <span className="text-[#B84A28]">*</span>
+                        </label>
+                        <div className="grid grid-cols-2 gap-3">
+                          <button
+                            type="button"
+                            onClick={() => setLoginGender("Laki-laki")}
+                            className={`py-2.5 px-4 rounded-xl border text-xs sm:text-sm font-medium transition-all cursor-pointer ${
+                              loginGender === "Laki-laki"
+                                ? "bg-[#001F3F] text-white border-[#001F3F] shadow-sm"
+                                : "bg-white text-black border-[#7FB3D5]/60 hover:bg-[#EAEDED]/60"
+                            }`}
+                          >
+                            ♂ Laki-laki
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setLoginGender("Perempuan")}
+                            className={`py-2.5 px-4 rounded-xl border text-xs sm:text-sm font-medium transition-all cursor-pointer ${
+                              loginGender === "Perempuan"
+                                ? "bg-[#001F3F] text-white border-[#001F3F] shadow-sm"
+                                : "bg-white text-black border-[#7FB3D5]/60 hover:bg-[#EAEDED]/60"
+                            }`}
+                          >
+                            ♀ Perempuan
+                          </button>
+                        </div>
+                      </div>
+
+                      {/* Peran Pengguna */}
+                      <div className="space-y-1.5">
+                        <label className="block text-xs font-semibold text-black">
+                          Peran Pengguna <span className="text-[#B84A28]">*</span>
+                        </label>
+                        <select
+                          value={loginRole}
+                          onChange={(e) => setLoginRole(e.target.value)}
+                          className="w-full px-4 py-2.5 rounded-xl border border-[#7FB3D5]/60 bg-white text-sm text-black focus:outline-none focus:ring-2 focus:ring-[#005A8D] focus:border-transparent transition-all cursor-pointer"
+                        >
+                          <option value="Siswa Kelas X">Siswa Kelas X</option>
+                          <option value="Guru Geografi">Guru Geografi</option>
+                          <option value="Pengunjung Umum">Pengunjung Umum</option>
+                        </select>
+                      </div>
+
+                      {/* Submit Button */}
+                      <div className="pt-2">
+                        <button
+                          type="submit"
+                          className="w-full py-3 px-6 rounded-full bg-black hover:bg-[#001F3F] text-white font-sans font-semibold text-xs sm:text-sm tracking-wide flex items-center justify-center gap-2 shadow-md hover:shadow-lg transition-all duration-200 cursor-pointer active:scale-[0.99]"
+                        >
+                          <span>Simpan &amp; Masuk ke Ruang Belajar</span>
+                          <ArrowRight className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </form>
+                  )}
                 </div>
               </div>
             </div>
           </section>
         </main>
+
+        {/* Google Account Picker Modal */}
+        {showGoogleModal && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+            <div className="w-full max-w-md rounded-3xl bg-white border border-[#7FB3D5]/40 shadow-2xl p-6 sm:p-7 space-y-5 animate-in fade-in zoom-in-95 duration-150">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2.5">
+                  <svg className="w-5 h-5" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z" />
+                    <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z" />
+                    <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z" />
+                    <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z" />
+                  </svg>
+                  <h3 className="font-sans text-base font-bold text-black">
+                    Pilih Akun Google
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowGoogleModal(false)}
+                  className="p-1.5 rounded-full hover:bg-[#EAEDED] text-black/60 hover:text-black cursor-pointer"
+                  aria-label="Tutup"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              <p className="text-xs text-black/75">
+                Pilih akun Google yang sudah terdaftar atau masukkan email Google Anda untuk melanjutkan ke <strong>MMI Geografi Kelas X</strong>.
+              </p>
+
+              {/* Previously Registered Accounts */}
+              {registeredUsers.length > 0 && (
+                <div className="space-y-2 max-h-40 overflow-y-auto thin-scrollbar pr-1">
+                  {registeredUsers.map((acc) => (
+                    <button
+                      key={acc.email}
+                      type="button"
+                      onClick={() => handleGoogleAccountSelect(acc.email)}
+                      className="w-full p-3 rounded-2xl border border-[#7FB3D5]/40 bg-[#EAEDED]/40 hover:bg-[#EAEDED] flex items-center gap-3 text-left transition-colors cursor-pointer"
+                    >
+                      <div className="w-9 h-9 rounded-full bg-[#001F3F] text-white flex items-center justify-center font-bold text-xs shrink-0">
+                        {acc.name.charAt(0).toUpperCase()}
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <p className="text-xs font-bold text-black truncate">{acc.name}</p>
+                        <p className="text-[11px] text-black/70 truncate">{acc.email}</p>
+                      </div>
+                      <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white border border-[#7FB3D5]/40 text-[#005A8D]">
+                        {acc.role}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              {/* Use another Google email */}
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  handleGoogleAccountSelect(googleEmailInput);
+                }}
+                className="space-y-3 pt-2 border-t border-[#EAEDED]"
+              >
+                <label className="block text-xs font-semibold text-black">
+                  Gunakan akun Google lain
+                </label>
+                {googleModalError && (
+                  <p className="text-xs text-red-600 font-medium">{googleModalError}</p>
+                )}
+                <input
+                  type="email"
+                  value={googleEmailInput}
+                  onChange={(e) => setGoogleEmailInput(e.target.value)}
+                  placeholder="nama@gmail.com atau @mhs.unesa.ac.id"
+                  autoFocus
+                  className="w-full px-4 py-2.5 rounded-xl border border-[#7FB3D5]/60 bg-white text-sm text-black placeholder:text-black/40 focus:outline-none focus:ring-2 focus:ring-[#005A8D]"
+                />
+                <button
+                  type="submit"
+                  className="w-full py-2.5 px-5 rounded-full bg-[#001F3F] hover:bg-[#003B5C] text-white text-xs sm:text-sm font-semibold transition-all cursor-pointer"
+                >
+                  Lanjutkan dengan Akun Ini
+                </button>
+              </form>
+            </div>
+          </div>
+        )}
 
         <AppFooter />
       </>
