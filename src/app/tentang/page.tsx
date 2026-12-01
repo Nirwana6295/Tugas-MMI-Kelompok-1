@@ -14,8 +14,8 @@ export default function TentangPage() {
 
       <main className="w-full bg-white text-[#1F1713] select-none">
         {/* Hero Section of Tentang */}
-        <section className="w-full min-h-screen min-h-[100dvh] px-4 sm:px-6 lg:px-12 pt-20 sm:pt-24 md:pt-28 pb-12 sm:pb-16 flex flex-col justify-center">
-          <div className="w-full max-w-7xl mx-auto space-y-8 sm:space-y-10 my-auto">
+        <section className="w-full px-4 sm:px-6 lg:px-12 pt-8 sm:pt-10 md:pt-12 pb-12 sm:pb-16">
+          <div className="w-full max-w-7xl mx-auto space-y-8 sm:space-y-10">
             <div className="text-center max-w-3xl mx-auto">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAF8F5] border border-[#EAE3D8] text-xs font-semibold text-[#5C4A3E] mb-2">
                 <GraduationCap className="w-3.5 h-3.5 text-[#B84A28]" />
