@@ -28,6 +28,18 @@ export default function HomePage() {
     hots: 0,
   });
 
+  // Scroll parallax state for sticky Hero & sliding sheet effect
+  const [scrollY, setScrollY] = useState(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrollY(window.scrollY || 0);
+    };
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   // Typewriter effect logic
   useEffect(() => {
     const currentPhrase = typewriterPhrases[phraseIndex];
@@ -77,24 +89,45 @@ export default function HomePage() {
     <>
       <AppNavbar />
 
-      <main className="min-h-screen bg-[#001F3F] flex flex-col">
-        {/* ===================== HERO SECTION ===================== */}
-        <section className="relative w-full h-[calc(100vh+60px)] min-h-[740px] max-h-[1050px] overflow-hidden bg-[#001F3F] select-none contain-paint flex flex-col justify-start">
+      <main className="relative min-h-screen bg-[#001F3F] flex flex-col">
+        {/* ===================== HERO SECTION (Sticky Parallax) ===================== */}
+        <section className="sticky top-16 sm:top-20 z-0 w-full h-[calc(100vh-4rem)] sm:h-[calc(100vh-5rem)] min-h-[640px] max-h-[960px] overflow-hidden bg-[#001F3F] select-none flex flex-col justify-start">
           {/* Full-bleed Space & Indonesian Archipelago Horizon Background */}
-          <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+          <div
+            className="absolute inset-0 z-0 pointer-events-none overflow-hidden will-change-transform"
+            style={{
+              transform: `translate3d(0, ${Math.min(scrollY * 0.14, 120)}px, 0) scale(${1 + Math.min(scrollY * 0.00015, 0.08)})`,
+            }}
+          >
             <img
               alt="Ilustrasi 2D Kepulauan Geosfer Indonesia"
               src="/images/hero-geosfer-2d-illustrasi.jpg"
-              className="w-full h-full object-cover object-[center_72%] contrast-[1.18] saturate-[1.35] brightness-[0.92] select-none pointer-events-none"
+              className="w-full h-full object-cover object-[center_74%] contrast-[1.15] saturate-[1.28] brightness-[0.95] select-none pointer-events-none"
             />
-            {/* Deep Navy Vignette for Rich Contrast & Navbar Readability */}
-            <div className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-[#001F3F]/90 via-[#001F3F]/45 to-transparent pointer-events-none" />
+            {/* Clean Deep-Navy Starry Sky Blend on Upper Half */}
+            <div className="absolute inset-x-0 top-0 h-[44%] bg-gradient-to-b from-[#001F3F] via-[#001F3F]/92 via-60% to-transparent pointer-events-none" />
+            {/* Subtle Twinkling Stars in Deep Navy Sky */}
+            <div className="absolute inset-x-0 top-0 h-[42%] pointer-events-none overflow-hidden">
+              <span className="absolute top-[18%] left-[12%] w-1 h-1 rounded-full bg-white/80 animate-pulse" />
+              <span className="absolute top-[28%] left-[24%] w-1.5 h-1.5 rounded-full bg-[#7FB3D5]/80 animate-pulse [animation-delay:0.6s]" />
+              <span className="absolute top-[14%] left-[42%] w-1 h-1 rounded-full bg-white/70 animate-pulse [animation-delay:1.2s]" />
+              <span className="absolute top-[22%] right-[35%] w-1 h-1 rounded-full bg-white/75 animate-pulse [animation-delay:0.4s]" />
+              <span className="absolute top-[16%] right-[18%] w-1.5 h-1.5 rounded-full bg-[#7FB3D5]/85 animate-pulse [animation-delay:0.9s]" />
+              <span className="absolute top-[32%] right-[10%] w-1 h-1 rounded-full bg-white/70 animate-pulse [animation-delay:1.5s]" />
+              <span className="absolute top-[36%] left-[8%] w-1 h-1 rounded-full bg-[#7FB3D5]/70 animate-pulse [animation-delay:1.1s]" />
+            </div>
             {/* Soft Bottom Transition towards White Sheet */}
-            <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-white/90 via-white/25 to-transparent pointer-events-none" />
+            <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-white/70 via-white/15 to-transparent pointer-events-none" />
           </div>
 
-          {/* Centered Typewriter Headline */}
-          <div className="relative z-20 w-full flex flex-col items-center justify-start text-center px-6 sm:px-10 lg:px-14 xl:px-16 pt-24 sm:pt-28 md:pt-32 lg:pt-36 pointer-events-none">
+          {/* Centered Typewriter Headline with Smooth Scroll Fade & Parallax */}
+          <div
+            className="relative z-20 w-full flex flex-col items-center justify-start text-center px-6 sm:px-10 lg:px-14 xl:px-16 pt-16 sm:pt-20 md:pt-24 lg:pt-28 pointer-events-none will-change-transform"
+            style={{
+              transform: `translate3d(0, ${-scrollY * 0.28}px, 0)`,
+              opacity: Math.max(0, 1 - scrollY / 340),
+            }}
+          >
             <div className="w-full max-w-5xl mx-auto flex flex-col items-center justify-center min-h-[110px] sm:min-h-[130px] md:min-h-[150px] text-center pointer-events-auto">
               <h1 className="font-sans text-3xl sm:text-4xl md:text-5xl lg:text-[50px] xl:text-[54px] font-bold tracking-tight text-white leading-[1.5] w-full text-center break-words [text-shadow:0_4px_24px_rgba(0,31,63,0.9)]">
                 <span translate="no" className="notranslate whitespace-pre-line">
@@ -110,7 +143,7 @@ export default function HomePage() {
         </section>
 
         {/* ===================== OVERLAPPING WHITE CONTENT SHEET ===================== */}
-        <div className="relative z-20 -mt-12 sm:-mt-16 md:-mt-20 bg-white rounded-t-[36px] sm:rounded-t-[48px] md:rounded-t-[60px] lg:rounded-t-[72px] overflow-hidden">
+        <div className="relative z-20 -mt-12 sm:-mt-16 md:-mt-20 bg-white rounded-t-[36px] sm:rounded-t-[48px] md:rounded-t-[60px] lg:rounded-t-[72px] shadow-[0_-18px_50px_rgba(0,31,63,0.3)] overflow-hidden">
           {/* ===================== SECTION 1: ABOUT MMI GEOGRAFI ===================== */}
           <section id="about-us" className="relative w-full bg-white text-black pt-16 sm:pt-20 pb-0 select-none">
             <div className="w-full px-4 sm:px-6 lg:px-12">
