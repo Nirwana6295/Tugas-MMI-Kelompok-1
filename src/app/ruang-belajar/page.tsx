@@ -24,9 +24,19 @@ import {
   AlertCircle,
   ExternalLink,
   Library,
+  LogOut,
+  User,
 } from "lucide-react";
 import { geosferChapters, GeosferChapter, SubMaterial } from "@/data/geosferData";
 import { c4QuizBank, QuizQuestion } from "@/data/quizData";
+
+interface StudentUser {
+  name: string;
+  email: string;
+  gender: "Laki-laki" | "Perempuan";
+  role: string;
+  loggedInAt: string;
+}
 
 export default function RuangBelajarPage() {
   const [activeTab, setActiveTab] = useState<"materi" | "kuis">("materi");
@@ -41,6 +51,15 @@ export default function RuangBelajarPage() {
   const [completedSubMaterials, setCompletedSubMaterials] = useState<string[]>([]);
   const [studentName, setStudentName] = useState("Peserta Didik");
 
+  // Student Login / Auth Gate State
+  const [authLoaded, setAuthLoaded] = useState(false);
+  const [currentUser, setCurrentUser] = useState<StudentUser | null>(null);
+  const [loginName, setLoginName] = useState("");
+  const [loginEmail, setLoginEmail] = useState("");
+  const [loginGender, setLoginGender] = useState<"Laki-laki" | "Perempuan">("Laki-laki");
+  const [loginRole, setLoginRole] = useState("Siswa Kelas X");
+  const [loginError, setLoginError] = useState("");
+
   // Quiz State
   const [quizStarted, setQuizStarted] = useState(false);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
@@ -50,23 +69,88 @@ export default function RuangBelajarPage() {
   const currentChapter = geosferChapters[selectedChapterIndex];
   const currentSub = currentChapter.subMaterials[selectedSubIndex];
 
-  // Load progress from localStorage
+  // Load user auth & progress from localStorage
   useEffect(() => {
     try {
+      const savedUser = localStorage.getItem("geospatialx_student_user");
+      if (savedUser) {
+        const parsedUser: StudentUser = JSON.parse(savedUser);
+        if (parsedUser?.name) {
+          setCurrentUser(parsedUser);
+          setStudentName(parsedUser.name);
+        }
+      }
+
       const saved = localStorage.getItem("geospatialx_student_progress");
       if (saved) {
         const parsed = JSON.parse(saved);
         if (parsed.completed_submaterials) {
           setCompletedSubMaterials(parsed.completed_submaterials);
         }
-        if (parsed.student_name) {
+        if (parsed.student_name && !savedUser) {
           setStudentName(parsed.student_name);
         }
       }
     } catch (e) {
       console.warn("Could not load from localStorage", e);
+    } finally {
+      setAuthLoaded(true);
     }
   }, []);
+
+  // Login Submit Handler
+  const handleLoginSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmedName = loginName.trim();
+    const trimmedEmail = loginEmail.trim();
+
+    if (!trimmedName) {
+      setLoginError("Nama lengkap wajib diisi sebelum masuk ke Ruang Belajar.");
+      return;
+    }
+    if (!trimmedEmail) {
+      setLoginError("Alamat Email atau NISN wajib diisi.");
+      return;
+    }
+
+    const user: StudentUser = {
+      name: trimmedName,
+      email: trimmedEmail,
+      gender: loginGender,
+      role: loginRole,
+      loggedInAt: new Date().toISOString(),
+    };
+
+    try {
+      localStorage.setItem("geospatialx_student_user", JSON.stringify(user));
+      localStorage.setItem(
+        "geospatialx_student_progress",
+        JSON.stringify({
+          student_name: trimmedName,
+          completed_submaterials: completedSubMaterials,
+          updated_at: new Date().toISOString(),
+        })
+      );
+    } catch (err) {
+      console.warn("Could not save user session", err);
+    }
+
+    setLoginError("");
+    setCurrentUser(user);
+    setStudentName(trimmedName);
+  };
+
+  // Logout Handler
+  const handleLogout = () => {
+    try {
+      localStorage.removeItem("geospatialx_student_user");
+    } catch (err) {
+      console.warn("Could not remove user session", err);
+    }
+    setCurrentUser(null);
+    setLoginName("");
+    setLoginEmail("");
+  };
 
   // Save progress to localStorage
   const markSubMaterialCompleted = (id: string) => {
@@ -135,16 +219,191 @@ export default function RuangBelajarPage() {
     return Math.round((correct / chapterQuestions.length) * 100);
   };
 
+  if (!authLoaded) {
+    return (
+      <>
+        <AppNavbar />
+        <main className="w-full min-h-[calc(100vh-5rem)] bg-white" />
+        <AppFooter />
+      </>
+    );
+  }
+
+  if (!currentUser) {
+    return (
+      <>
+        <AppNavbar />
+
+        <main className="w-full bg-white text-black select-none">
+          <section className="w-full min-h-[calc(100vh-5rem)] flex flex-col justify-center px-4 sm:px-6 lg:px-12 py-8 sm:py-10">
+            <div className="w-full max-w-6xl mx-auto space-y-8 sm:space-y-10">
+              {/* Header */}
+              <div className="text-center max-w-3xl mx-auto">
+                <h1 className="font-sans text-3xl sm:text-4xl lg:text-[42px] tracking-tight leading-tight text-black">
+                  <span className="font-normal text-black/80">Masuk ke </span>
+                  <span className="font-bold text-black">Ruang Belajar</span>
+                </h1>
+              </div>
+
+              {/* Login Grid (Kiri Ilustrasi Geografi, Kanan Form Input Data Pengguna) */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                {/* Left Geography Login Illustration */}
+                <div className="lg:col-span-6 flex items-center">
+                  <div className="w-full aspect-[4/3] rounded-3xl overflow-hidden shadow-lg border border-[#7FB3D5]/35">
+                    <img
+                      alt="Ilustrasi Siswa Login Ruang Belajar Geografi"
+                      width={1438}
+                      height={1094}
+                      className="w-full h-full object-cover object-center select-none"
+                      src="/images/login-geosfer-siswa.jpg"
+                    />
+                  </div>
+                </div>
+
+                {/* Right Input Data Pengguna Form */}
+                <div className="lg:col-span-6">
+                  <form
+                    onSubmit={handleLoginSubmit}
+                    className="space-y-4 sm:space-y-5"
+                  >
+                    <div>
+                      <h2 className="font-sans text-2xl sm:text-3xl font-bold text-black tracking-tight">
+                        Input Data Pengguna
+                      </h2>
+                      <p className="text-xs sm:text-sm text-black/75 mt-1">
+                        Lengkapi identitas belajar untuk mencatat progres 6 sfera dan sertifikat evaluasi C4 Anda.
+                      </p>
+                    </div>
+
+                    {loginError && (
+                      <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 font-medium flex items-center gap-2">
+                        <AlertCircle className="w-4 h-4 shrink-0" />
+                        <span>{loginError}</span>
+                      </div>
+                    )}
+
+                    {/* Nama Lengkap */}
+                    <div className="space-y-1.5">
+                      <label className="block text-xs font-semibold text-black">
+                        Nama Lengkap <span className="text-[#B84A28]">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        value={loginName}
+                        onChange={(e) => setLoginName(e.target.value)}
+                        placeholder="Contoh: Ridwan Putra Jaya Nirwana"
+                        className="w-full px-4 py-2.5 rounded-xl border border-[#7FB3D5]/60 bg-white text-sm text-black placeholder:text-black/40 focus:outline-none focus:ring-2 focus:ring-[#005A8D] focus:border-transparent transition-all"
+                      />
+                    </div>
+
+                    {/* Alamat Email / NISN */}
+                    <div className="space-y-1.5">
+                      <label className="block text-xs font-semibold text-black">
+                        Alamat Email / NISN <span className="text-[#B84A28]">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        value={loginEmail}
+                        onChange={(e) => setLoginEmail(e.target.value)}
+                        placeholder="Contoh: siswa@sman1mejayan.sch.id"
+                        className="w-full px-4 py-2.5 rounded-xl border border-[#7FB3D5]/60 bg-white text-sm text-black placeholder:text-black/40 focus:outline-none focus:ring-2 focus:ring-[#005A8D] focus:border-transparent transition-all"
+                      />
+                    </div>
+
+                    {/* Jenis Kelamin */}
+                    <div className="space-y-1.5">
+                      <label className="block text-xs font-semibold text-black">
+                        Jenis Kelamin <span className="text-[#B84A28]">*</span>
+                      </label>
+                      <div className="grid grid-cols-2 gap-3">
+                        <button
+                          type="button"
+                          onClick={() => setLoginGender("Laki-laki")}
+                          className={`py-2.5 px-4 rounded-xl border text-xs sm:text-sm font-medium transition-all cursor-pointer ${
+                            loginGender === "Laki-laki"
+                              ? "bg-[#001F3F] text-white border-[#001F3F] shadow-sm"
+                              : "bg-white text-black border-[#7FB3D5]/60 hover:bg-[#EAEDED]/60"
+                          }`}
+                        >
+                          ♂ Laki-laki
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setLoginGender("Perempuan")}
+                          className={`py-2.5 px-4 rounded-xl border text-xs sm:text-sm font-medium transition-all cursor-pointer ${
+                            loginGender === "Perempuan"
+                              ? "bg-[#001F3F] text-white border-[#001F3F] shadow-sm"
+                              : "bg-white text-black border-[#7FB3D5]/60 hover:bg-[#EAEDED]/60"
+                          }`}
+                        >
+                          ♀ Perempuan
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Peran Pengguna */}
+                    <div className="space-y-1.5">
+                      <label className="block text-xs font-semibold text-black">
+                        Peran Pengguna <span className="text-[#B84A28]">*</span>
+                      </label>
+                      <select
+                        value={loginRole}
+                        onChange={(e) => setLoginRole(e.target.value)}
+                        className="w-full px-4 py-2.5 rounded-xl border border-[#7FB3D5]/60 bg-white text-sm text-black focus:outline-none focus:ring-2 focus:ring-[#005A8D] focus:border-transparent transition-all cursor-pointer"
+                      >
+                        <option value="Siswa Kelas X">Siswa Kelas X</option>
+                        <option value="Guru Geografi">Guru Geografi</option>
+                        <option value="Pengunjung Umum">Pengunjung Umum</option>
+                      </select>
+                    </div>
+
+                    {/* Submit Button */}
+                    <div className="pt-2">
+                      <button
+                        type="submit"
+                        className="w-full py-3 px-6 rounded-full bg-black hover:bg-[#001F3F] text-white font-sans font-semibold text-xs sm:text-sm tracking-wide flex items-center justify-center gap-2 shadow-md hover:shadow-lg transition-all duration-200 cursor-pointer active:scale-[0.99]"
+                      >
+                        <span>Simpan &amp; Masuk ke Ruang Belajar</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <AppFooter />
+      </>
+    );
+  }
+
   return (
     <>
       <AppNavbar />
 
       <main className="w-full min-h-screen bg-white text-[#1F1713] select-none">
         {/* ================= HEADER HUB (FR-02) ================= */}
-        <section className="w-full bg-[#FAF8F5] border-b border-[#EAE3D8] pt-14 pb-10 px-4 sm:px-6 lg:px-12">
-          <div className="w-full max-w-7xl mx-auto space-y-6">
+        <section className="w-full bg-[#FAF8F5] border-b border-[#EAE3D8] pt-10 pb-8 px-4 sm:px-6 lg:px-12">
+          <div className="w-full max-w-7xl mx-auto space-y-5">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#EAE3D8] text-[11px] font-medium text-[#5C4A3E] mb-2">
+                  <User className="w-3.5 h-3.5 text-[#005A8D]" />
+                  <span>
+                    <strong className="text-[#1F1713]">{currentUser.name}</strong> • {currentUser.role}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="ml-1.5 inline-flex items-center gap-1 text-[#B84A28] hover:underline font-semibold cursor-pointer"
+                    title="Keluar atau ganti pengguna"
+                  >
+                    <LogOut className="w-3 h-3" />
+                    <span>Keluar</span>
+                  </button>
+                </div>
                 <h1 className="font-sans text-3xl sm:text-4xl lg:text-[42px] tracking-tight leading-tight text-[#1F1713]">
                   <span className="font-normal text-[#5C4A3E]">Ruang Belajar </span>
                   <span className="font-bold text-[#1F1713]">Dinamika Geosfer</span>
