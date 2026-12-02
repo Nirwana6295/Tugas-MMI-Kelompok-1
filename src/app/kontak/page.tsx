@@ -29,12 +29,25 @@ export default function KontakPage() {
               <div className="lg:col-span-6 flex flex-col justify-between space-y-4">
                 <div className="space-y-3 text-sm sm:text-base text-black/85 leading-relaxed text-justify">
                   <p>
-                    Hubungi tim fasilitasi kami untuk koordinasi kemitraan pembelajaran Geografi Kelas X di{" "}
-                    <strong className="text-black font-semibold">{appConfig.targetSchool.name}</strong>,
-                    pelaporan kendala teknis pemutaran video atau akses referensi ilmiah, maupun konsultasi pemanfaatan modul multimedia interaktif di kelas.
+                    {t(
+                      "Hubungi tim fasilitasi kami untuk koordinasi kemitraan pembelajaran Geografi Kelas X di",
+                      "Contact our facilitation team to coordinate Grade X Geography learning partnerships at"
+                    )}{" "}
+                    <strong className="text-black font-semibold">{appConfig.targetSchool.name}</strong>
+                    {t(
+                      ", pelaporan kendala teknis pemutaran video atau akses referensi ilmiah, maupun konsultasi pemanfaatan modul multimedia interaktif di kelas.",
+                      ", report technical issues with video playback or scientific reference access, or consult on utilizing interactive multimedia modules in class."
+                    )}
                   </p>
                   <p>
-                    Tim pengembang dari <strong className="text-black font-semibold">{appConfig.institution}</strong> siap melayani pertanyaan guru dan peserta didik pada hari kerja (Senin–Jumat, 07.30–16.00 WIB) melalui kanal resmi di bawah ini.
+                    {t("Tim pengembang dari", "The development team from")}{" "}
+                    <strong className="text-black font-semibold">
+                      {t(appConfig.institution, "Bachelor of Educational Technology — State University of Surabaya (UNESA)")}
+                    </strong>{" "}
+                    {t(
+                      "siap melayani pertanyaan guru dan peserta didik pada hari kerja (Senin–Jumat, 07.30–16.00 WIB) melalui kanal resmi di bawah ini.",
+                      "is ready to assist teachers and students on weekdays (Monday–Friday, 07:30–16:00 WIB) through the official channels below."
+                    )}
                   </p>
                 </div>
 
@@ -42,7 +55,7 @@ export default function KontakPage() {
                   {/* Card 1: Alamat Mitra Sekolah */}
                   <div className="rounded-2xl bg-[#EAEDED]/55 border border-[#7FB3D5]/50 p-3 sm:p-3.5 flex items-center gap-3.5 shadow-[0_2px_12px_rgba(0,31,63,0.03)] transition-transform duration-200 hover:scale-[1.02]">
                     <img
-                      alt="Ikon Lokasi"
+                      alt={t("Ikon Lokasi", "Location Icon")}
                       width={20}
                       height={20}
                       className="w-5 h-5 object-contain shrink-0 brightness-0"
@@ -50,7 +63,7 @@ export default function KontakPage() {
                     />
                     <div className="min-w-0">
                       <h3 className="font-sans text-xs sm:text-sm font-bold text-black leading-tight">
-                        Lokasi Mitra Sekolah
+                        {t("Lokasi Mitra Sekolah", "Partner School Location")}
                       </h3>
                       <p className="font-sans text-[11px] sm:text-xs text-black/80 leading-snug mt-0.5">
                         {appConfig.targetSchool.name} — {appConfig.targetSchool.address}
@@ -61,7 +74,7 @@ export default function KontakPage() {
                   {/* Card 2: WhatsApp Bantuan */}
                   <div className="rounded-2xl bg-[#EAEDED]/55 border border-[#7FB3D5]/50 p-3 sm:p-3.5 flex items-center gap-3.5 shadow-[0_2px_12px_rgba(0,31,63,0.03)] transition-transform duration-200 hover:scale-[1.02]">
                     <img
-                      alt="Ikon WhatsApp"
+                      alt="WhatsApp"
                       width={20}
                       height={20}
                       className="w-5 h-5 object-contain shrink-0 brightness-0"
@@ -69,7 +82,7 @@ export default function KontakPage() {
                     />
                     <div className="min-w-0">
                       <h3 className="font-sans text-xs sm:text-sm font-bold text-black leading-tight">
-                        WhatsApp Layanan Bantuan
+                        {t("WhatsApp Layanan Bantuan", "WhatsApp Helpdesk")}
                       </h3>
                       <a
                         href={`https://wa.me/62${appConfig.contact.phone.replace(/^0/, "").replace(/\s+/g, "")}`}
@@ -85,7 +98,7 @@ export default function KontakPage() {
                   {/* Card 3: Email Institusi */}
                   <div className="rounded-2xl bg-[#EAEDED]/55 border border-[#7FB3D5]/50 p-3 sm:p-3.5 flex items-center gap-3.5 shadow-[0_2px_12px_rgba(0,31,63,0.03)] transition-transform duration-200 hover:scale-[1.02]">
                     <img
-                      alt="Ikon Email"
+                      alt="Email"
                       width={20}
                       height={20}
                       className="w-5 h-5 object-contain shrink-0 brightness-0"
@@ -93,7 +106,7 @@ export default function KontakPage() {
                     />
                     <div className="min-w-0">
                       <h3 className="font-sans text-xs sm:text-sm font-bold text-black leading-tight">
-                        Email Resmi
+                        {t("Email Resmi", "Official Email")}
                       </h3>
                       <a
                         href={`mailto:${appConfig.contact.email}`}

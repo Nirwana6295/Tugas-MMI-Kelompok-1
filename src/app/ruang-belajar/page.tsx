@@ -27,6 +27,7 @@ import {
   ClipboardList,
 } from "lucide-react";
 import { geosferChapters } from "@/data/geosferData";
+import { geosferChaptersEn } from "@/data/geosferDataEn";
 import { c4QuizBank } from "@/data/quizData";
 import { subchapterArticles } from "@/data/subchapterArticles";
 import { useLanguage } from "@/context/LanguageContext";
@@ -56,7 +57,7 @@ function formatDuration(sec: number): string {
 }
 
 export default function RuangBelajarPage() {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
   const [showArticlePanel, setShowArticlePanel] = useState(false);
   const [activeTab, setActiveTab] = useState<"materi" | "kuis" | "guru">("materi");
   const [selectedChapterIndex, setSelectedChapterIndex] = useState(0);
@@ -92,7 +93,16 @@ export default function RuangBelajarPage() {
   const [quizRemainingSeconds, setQuizRemainingSeconds] = useState(QUIZ_DURATION_SECONDS);
 
   const currentChapter = geosferChapters[selectedChapterIndex];
+  const currentChapterEn = geosferChaptersEn[currentChapter.id];
   const currentSub = currentChapter.subMaterials[selectedSubIndex];
+  const currentSubEn = currentChapterEn?.subMaterials?.[currentSub.id];
+  const chapterSphereLabel = lang === "en" ? (currentChapterEn?.sphereName || currentChapter.sphereName) : currentChapter.sphereName;
+  const chapterTitleLabel = lang === "en" ? (currentChapterEn?.title || currentChapter.title) : currentChapter.title;
+  const chapterSubtitleLabel = lang === "en" ? (currentChapterEn?.subtitle || currentChapter.subtitle) : currentChapter.subtitle;
+  const chapterObjectiveLabel = lang === "en" ? (currentChapterEn?.learningObjective || currentChapter.learningObjective) : currentChapter.learningObjective;
+  const subTitleLabel = lang === "en" ? (currentSubEn?.title || currentSub.title) : currentSub.title;
+  const subSummaryLabel = lang === "en" ? (currentSubEn?.summary || currentSub.summary) : currentSub.summary;
+  const subParagraphs = lang === "en" ? (currentSubEn?.paragraphs || currentSub.paragraphs) : currentSub.paragraphs;
   const attemptKey = currentUser ? `${currentUser.email.toLowerCase()}_${currentChapter.id}` : currentChapter.id;
   const existingAttempt = quizAttempts[attemptKey];
   const isTeacher = currentUser?.role === "Guru Geografi";
@@ -171,7 +181,7 @@ export default function RuangBelajarPage() {
   const handleGoogleAccountSelect = (email: string) => {
     const cleanEmail = email.trim().toLowerCase();
     if (!cleanEmail || !cleanEmail.includes("@")) {
-      setGoogleModalError("Masukkan alamat email Google yang valid (contoh: nama@gmail.com).");
+      setGoogleModalError(t("Masukkan alamat email Google yang valid (contoh: nama@gmail.com).", "Please enter a valid Google email address (e.g., name@gmail.com)."));
       return;
     }
 
@@ -215,11 +225,11 @@ export default function RuangBelajarPage() {
     const trimmedEmail = loginEmail.trim();
 
     if (!trimmedName) {
-      setLoginError("Nama lengkap wajib diisi sebelum masuk ke Ruang Belajar.");
+      setLoginError(t("Nama lengkap wajib diisi sebelum masuk ke Ruang Belajar.", "Full name is required before entering the Learning Space."));
       return;
     }
     if (!trimmedEmail) {
-      setLoginError("Alamat Email (Google) wajib diisi.");
+      setLoginError(t("Alamat Email (Google) wajib diisi.", "Google Email address is required."));
       return;
     }
 
@@ -368,8 +378,8 @@ export default function RuangBelajarPage() {
               {/* Header */}
               <div className="text-center max-w-3xl mx-auto">
                 <h1 className="font-sans text-3xl sm:text-4xl lg:text-[42px] tracking-tight leading-tight text-black">
-                  <span className="font-normal text-black/80">Masuk ke </span>
-                  <span className="font-bold text-black">Ruang Belajar</span>
+                  <span className="font-normal text-black/80">{t("Masuk ke ", "Enter the ")}</span>
+                  <span className="font-bold text-black">{t("Ruang Belajar", "Learning Space")}</span>
                 </h1>
               </div>
 
@@ -379,7 +389,7 @@ export default function RuangBelajarPage() {
                 <div className="lg:col-span-6 flex items-center">
                   <div className="w-full aspect-[4/3] rounded-3xl overflow-hidden shadow-lg border border-[#7FB3D5]/35">
                     <img
-                      alt="Ilustrasi Siswa Login Ruang Belajar Geografi"
+                      alt={t("Ilustrasi Siswa Login Ruang Belajar Geografi", "Geography Learning Space Student Login Illustration")}
                       width={1438}
                       height={1094}
                       className="w-full h-full object-cover object-center select-none"
@@ -394,10 +404,13 @@ export default function RuangBelajarPage() {
                     <div className="space-y-6">
                       <div className="space-y-3">
                         <h2 className="font-sans text-2xl sm:text-3xl font-bold text-black tracking-tight">
-                          Login atau Register
+                          {t("Login atau Register", "Sign In or Register")}
                         </h2>
                         <p className="text-xs sm:text-sm md:text-[15px] text-black/80 leading-relaxed">
-                          Belum punya akun atau sudah pernah mendaftar? Anda tidak perlu membuat akun terpisah atau mengingat kata sandi. Cukup gunakan akun Google aktif untuk langsung masuk atau mendaftar otomatis dalam satu langkah.
+                          {t(
+                            "Belum punya akun atau sudah pernah mendaftar? Anda tidak perlu membuat akun terpisah atau mengingat kata sandi. Cukup gunakan akun Google aktif untuk langsung masuk atau mendaftar otomatis dalam satu langkah.",
+                            "New user or already registered? You do not need to create a separate account or remember a password. Simply use an active Google account to sign in or register automatically in one step."
+                          )}
                         </p>
                       </div>
 
@@ -428,15 +441,15 @@ export default function RuangBelajarPage() {
                               d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"
                             />
                           </svg>
-                          <span>Masuk dengan Google</span>
+                          <span>{t("Masuk dengan Google", "Sign in with Google")}</span>
                         </button>
                       </div>
 
                       <div className="pt-5 border-t border-[#7FB3D5]/35">
                         <ul className="space-y-2 text-xs sm:text-sm text-black/75 list-disc pl-5">
-                          <li>Akun otomatis terdaftar saat pertama kali masuk</li>
-                          <li>Data pengguna langsung tersimpan aman di sistem</li>
-                          <li>Akses langsung materi 6 sfera, referensi ilmiah, dan evaluasi C4</li>
+                          <li>{t("Akun otomatis terdaftar saat pertama kali masuk", "Account automatically registered on first sign-in")}</li>
+                          <li>{t("Data pengguna langsung tersimpan aman di sistem", "User progress is saved securely in the system")}</li>
+                          <li>{t("Akses langsung materi 6 sfera, referensi ilmiah, dan evaluasi C4", "Direct access to 6-sphere materials, scientific references, and C4 evaluation")}</li>
                         </ul>
                       </div>
                     </div>
@@ -447,14 +460,14 @@ export default function RuangBelajarPage() {
                     >
                       <div className="flex items-center justify-between gap-2">
                         <h2 className="font-sans text-2xl sm:text-3xl font-bold text-black tracking-tight">
-                          Input Data Pengguna
+                          {t("Input Data Pengguna", "User Profile Setup")}
                         </h2>
                         <button
                           type="button"
                           onClick={() => setLoginStep("google")}
                           className="text-xs font-semibold text-[#005A8D] hover:underline cursor-pointer"
                         >
-                          Ganti Akun
+                          {t("Ganti Akun", "Switch Account")}
                         </button>
                       </div>
 
@@ -468,13 +481,13 @@ export default function RuangBelajarPage() {
                       {/* Nama Lengkap */}
                       <div className="space-y-1.5">
                         <label className="block text-xs font-semibold text-black">
-                          Nama Lengkap <span className="text-[#B84A28]">*</span>
+                          {t("Nama Lengkap", "Full Name")} <span className="text-[#B84A28]">*</span>
                         </label>
                         <input
                           type="text"
                           value={loginName}
                           onChange={(e) => setLoginName(e.target.value)}
-                          placeholder="Contoh: Ridwan Putra Jaya Nirwana"
+                          placeholder={t("Contoh: Ridwan Putra Jaya Nirwana", "e.g., Ridwan Putra Jaya Nirwana")}
                           className="w-full px-4 py-2.5 rounded-xl border border-[#7FB3D5]/60 bg-white text-sm text-black placeholder:text-black/40 focus:outline-none focus:ring-2 focus:ring-[#005A8D] focus:border-transparent transition-all"
                         />
                       </div>
@@ -482,7 +495,7 @@ export default function RuangBelajarPage() {
                       {/* Alamat Email (Google) - Pre-filled & Read-Only */}
                       <div className="space-y-1.5">
                         <label className="block text-xs font-semibold text-black">
-                          Alamat Email (Google)
+                          {t("Alamat Email (Google)", "Google Email Address")}
                         </label>
                         <input
                           type="email"
@@ -495,7 +508,7 @@ export default function RuangBelajarPage() {
                       {/* Jenis Kelamin */}
                       <div className="space-y-1.5">
                         <label className="block text-xs font-semibold text-black">
-                          Jenis Kelamin <span className="text-[#B84A28]">*</span>
+                          {t("Jenis Kelamin", "Gender")} <span className="text-[#B84A28]">*</span>
                         </label>
                         <div className="grid grid-cols-2 gap-3">
                           <button
@@ -507,7 +520,7 @@ export default function RuangBelajarPage() {
                                 : "bg-white text-black border-[#7FB3D5]/60 hover:bg-[#EAEDED]/60"
                             }`}
                           >
-                            ♂ Laki-laki
+                            ♂ {t("Laki-laki", "Male")}
                           </button>
                           <button
                             type="button"
@@ -518,7 +531,7 @@ export default function RuangBelajarPage() {
                                 : "bg-white text-black border-[#7FB3D5]/60 hover:bg-[#EAEDED]/60"
                             }`}
                           >
-                            ♀ Perempuan
+                            ♀ {t("Perempuan", "Female")}
                           </button>
                         </div>
                       </div>
@@ -526,16 +539,16 @@ export default function RuangBelajarPage() {
                       {/* Peran Pengguna */}
                       <div className="space-y-1.5">
                         <label className="block text-xs font-semibold text-black">
-                          Peran Pengguna <span className="text-[#B84A28]">*</span>
+                          {t("Peran Pengguna", "User Role")} <span className="text-[#B84A28]">*</span>
                         </label>
                         <select
                           value={loginRole}
                           onChange={(e) => setLoginRole(e.target.value)}
                           className="w-full px-4 py-2.5 rounded-xl border border-[#7FB3D5]/60 bg-white text-sm text-black focus:outline-none focus:ring-2 focus:ring-[#005A8D] focus:border-transparent transition-all cursor-pointer"
                         >
-                          <option value="Siswa Kelas X">Siswa Kelas X</option>
-                          <option value="Guru Geografi">Guru Geografi</option>
-                          <option value="Pengunjung Umum">Pengunjung Umum</option>
+                          <option value="Siswa Kelas X">{t("Siswa Kelas X", "Grade X Student")}</option>
+                          <option value="Guru Geografi">{t("Guru Geografi", "Geography Teacher")}</option>
+                          <option value="Pengunjung Umum">{t("Pengunjung Umum", "General Visitor")}</option>
                         </select>
                       </div>
 
@@ -545,7 +558,7 @@ export default function RuangBelajarPage() {
                           type="submit"
                           className="w-full py-3 px-6 rounded-full bg-black hover:bg-[#001F3F] text-white font-sans font-semibold text-xs sm:text-sm tracking-wide flex items-center justify-center gap-2 shadow-md hover:shadow-lg transition-all duration-200 cursor-pointer active:scale-[0.99]"
                         >
-                          <span>Simpan &amp; Masuk ke Ruang Belajar</span>
+                          <span>{t("Simpan & Masuk ke Ruang Belajar", "Save & Enter Learning Space")}</span>
                           <ArrowRight className="w-4 h-4" />
                         </button>
                       </div>
@@ -570,21 +583,22 @@ export default function RuangBelajarPage() {
                     <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z" />
                   </svg>
                   <h3 className="font-sans text-base font-bold text-black">
-                    Pilih Akun Google
+                    {t("Pilih Akun Google", "Choose a Google Account")}
                   </h3>
                 </div>
                 <button
                   type="button"
                   onClick={() => setShowGoogleModal(false)}
                   className="p-1.5 rounded-full hover:bg-[#EAEDED] text-black/60 hover:text-black cursor-pointer"
-                  aria-label="Tutup"
+                  aria-label={t("Tutup", "Close")}
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
 
               <p className="text-xs text-black/75">
-                Pilih akun Google yang sudah terdaftar atau masukkan email Google Anda untuk melanjutkan ke <strong>MMI Geografi Kelas X</strong>.
+                {t("Pilih akun Google yang sudah terdaftar atau masukkan email Google Anda untuk melanjutkan ke", "Select a registered Google account or enter your Google email to continue to")}{" "}
+                <strong>{t("MMI Geografi Kelas X", "MMI Geography Grade X")}</strong>.
               </p>
 
               {/* Previously Registered Accounts */}
@@ -621,7 +635,7 @@ export default function RuangBelajarPage() {
                 className="space-y-3 pt-2 border-t border-[#EAEDED]"
               >
                 <label className="block text-xs font-semibold text-black">
-                  Gunakan akun Google lain
+                  {t("Gunakan akun Google lain", "Use another Google account")}
                 </label>
                 {googleModalError && (
                   <p className="text-xs text-red-600 font-medium">{googleModalError}</p>
@@ -630,7 +644,7 @@ export default function RuangBelajarPage() {
                   type="email"
                   value={googleEmailInput}
                   onChange={(e) => setGoogleEmailInput(e.target.value)}
-                  placeholder="nama@gmail.com atau @mhs.unesa.ac.id"
+                  placeholder={t("nama@gmail.com atau @mhs.unesa.ac.id", "name@gmail.com or school email")}
                   autoFocus
                   className="w-full px-4 py-2.5 rounded-xl border border-[#7FB3D5]/60 bg-white text-sm text-black placeholder:text-black/40 focus:outline-none focus:ring-2 focus:ring-[#005A8D]"
                 />
@@ -638,7 +652,7 @@ export default function RuangBelajarPage() {
                   type="submit"
                   className="w-full py-2.5 px-5 rounded-full bg-[#001F3F] hover:bg-[#003B5C] text-white text-xs sm:text-sm font-semibold transition-all cursor-pointer"
                 >
-                  Lanjutkan dengan Akun Ini
+                  {t("Lanjutkan dengan Akun Ini", "Continue with This Account")}
                 </button>
               </form>
             </div>
@@ -798,14 +812,14 @@ export default function RuangBelajarPage() {
                     >
                       <div className="flex items-center justify-between mb-1">
                         <span className="text-[10px] font-bold text-[#005A8D] uppercase">
-                          Sfera 0{idx + 1}
+                          {t("Sfera", "Sphere")} 0{idx + 1}
                         </span>
                         {chapDone && (
                           <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
                         )}
                       </div>
                       <span className="font-sans text-sm font-bold text-black block truncate">
-                        {chap.sphereName}
+                        {lang === "en" ? (geosferChaptersEn[chap.id]?.sphereName || chap.sphereName) : chap.sphereName}
                       </span>
                     </button>
                   );
@@ -817,10 +831,10 @@ export default function RuangBelajarPage() {
             <div className="rounded-3xl border border-[#7FB3D5]/50 bg-[#EAEDED]/55 p-6 sm:p-8 space-y-4">
               <div>
                 <h2 className="font-sans text-2xl sm:text-3xl font-bold text-black">
-                  {currentChapter.title}
+                  {chapterTitleLabel}
                 </h2>
                 <p className="text-xs sm:text-sm text-black/80 mt-1 font-medium">
-                  {currentChapter.subtitle}
+                  {chapterSubtitleLabel}
                 </p>
               </div>
 
@@ -829,7 +843,7 @@ export default function RuangBelajarPage() {
                 <strong className="text-black block mb-1">
                   {t("Tujuan Pembelajaran Spesifik:", "Specific Learning Objective:")}
                 </strong>
-                {currentChapter.learningObjective}
+                {chapterObjectiveLabel}
               </div>
 
               {/* Sub-Material Pill Navigation */}
@@ -840,6 +854,7 @@ export default function RuangBelajarPage() {
                 {currentChapter.subMaterials.map((sub, sIdx) => {
                   const isSubActive = selectedSubIndex === sIdx;
                   const isDone = completedSubMaterials.includes(sub.id);
+                  const pillTitle = lang === "en" ? (currentChapterEn?.subMaterials?.[sub.id]?.title || sub.title) : sub.title;
                   return (
                     <button
                       key={sub.id}
@@ -851,7 +866,7 @@ export default function RuangBelajarPage() {
                       }`}
                     >
                       {isDone && <Check className="w-3 h-3 text-emerald-500" />}
-                      <span>{sIdx + 1}. {sub.title}</span>
+                      <span>{sIdx + 1}. {pillTitle}</span>
                     </button>
                   );
                 })}
@@ -866,19 +881,19 @@ export default function RuangBelajarPage() {
                   <div className="space-y-6">
                     <div>
                       <span className="text-xs font-bold text-[#005A8D] uppercase tracking-wider">
-                        Materi Inti {selectedChapterIndex + 1}.{selectedSubIndex + 1}
+                        {t("Materi Inti", "Core Material")} {selectedChapterIndex + 1}.{selectedSubIndex + 1}
                       </span>
                       <h3 className="font-sans text-xl sm:text-2xl font-bold text-black mt-1">
-                        {currentSub.title}
+                        {subTitleLabel}
                       </h3>
                       <p className="text-xs text-black/70 mt-1 italic">
-                        {currentSub.summary}
+                        {subSummaryLabel}
                       </p>
                     </div>
 
                     {/* Text Paragraphs */}
                     <div className="space-y-3.5 text-xs sm:text-sm text-black/85 leading-relaxed text-justify">
-                      {currentSub.paragraphs.map((para, pIdx) => (
+                      {subParagraphs.map((para, pIdx) => (
                         <p key={pIdx}>{para}</p>
                       ))}
                     </div>
@@ -942,14 +957,14 @@ export default function RuangBelajarPage() {
                       </span>
                     </div>
                     <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#EAEDED] border border-[#7FB3D5]/40 text-[#003B5C]">
-                      YouTube Tersemat
+                      {t("YouTube Tersemat", "Embedded YouTube")}
                     </span>
                   </div>
 
                   <div className="relative aspect-video w-full rounded-2xl overflow-hidden bg-[#001F3F] shadow-inner">
                     <iframe
                       src={`https://www.youtube.com/embed/${currentChapter.youtubeId}?rel=0&modestbranding=1`}
-                      title={`Video Pembelajaran ${currentChapter.title}`}
+                      title={`${t("Video Pembelajaran", "Learning Video")} ${chapterTitleLabel}`}
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                       allowFullScreen
                       className="w-full h-full border-0"
@@ -957,7 +972,12 @@ export default function RuangBelajarPage() {
                   </div>
 
                   <p className="text-[11px] text-black/75 leading-relaxed">
-                    ID Acuan: <code className="bg-[#EAEDED] px-1.5 py-0.5 rounded font-mono text-black">{currentChapter.youtubeId}</code>. Video diputar langsung di dalam aplikasi untuk memvisualisasikan fenomena geosfer bab {currentChapter.sphereName}.
+                    {t("ID Acuan:", "Reference ID:")}{" "}
+                    <code className="bg-[#EAEDED] px-1.5 py-0.5 rounded font-mono text-black">{currentChapter.youtubeId}</code>.{" "}
+                    {t(
+                      `Video diputar langsung di dalam aplikasi untuk memvisualisasikan fenomena geosfer bab ${chapterSphereLabel}.`,
+                      `Video plays directly inside the app to visualize geosphere phenomena for the ${chapterSphereLabel} chapter.`
+                    )}
                   </p>
 
                   {/* Artikel Kontekstual Sub-Bab (Dapat Dibuka Sesuai Sub-Bab Aktif) */}
@@ -1036,7 +1056,7 @@ export default function RuangBelajarPage() {
                         </span>
                       </div>
                       <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#EAEDED] border border-[#7FB3D5]/40 text-[#003B5C]">
-                        Gulir • {currentChapter.sphereName}
+                        {t("Gulir", "Scroll")} • {chapterSphereLabel}
                       </span>
                     </div>
 
@@ -1057,7 +1077,7 @@ export default function RuangBelajarPage() {
                                   : "bg-[#001F3F]/10 text-[#003B5C]"
                               }`}
                             >
-                              {refItem.type}
+                              {refItem.type === "Artikel" ? t("Artikel", "Article") : t("Daftar Pustaka", "Bibliography")}
                             </span>
                           </div>
                           <div className="flex items-center justify-between gap-2 text-[11px] text-black/75">
@@ -1084,30 +1104,36 @@ export default function RuangBelajarPage() {
                 <div className="rounded-3xl border border-[#7FB3D5]/50 bg-[#EAEDED]/55 p-5 space-y-3 shadow-sm">
                   <div className="flex items-center justify-between">
                     <span className="font-sans text-sm font-bold text-black">
-                      Status Penyelesaian Bab {selectedChapterIndex + 1}
+                      {t(`Status Penyelesaian Bab ${selectedChapterIndex + 1}`, `Chapter ${selectedChapterIndex + 1} Completion Status`)}
                     </span>
                     {existingAttempt ? (
                       <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#003B5C] bg-[#7FB3D5]/30 px-2.5 py-0.5 rounded-full border border-[#7FB3D5]">
                         <CheckCircle2 className="w-3 h-3" />
-                        Selesai (Skor {existingAttempt.score})
+                        {t(`Selesai (Skor ${existingAttempt.score})`, `Completed (Score ${existingAttempt.score})`)}
                       </span>
                     ) : isChapterCompleted ? (
                       <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
                         <Unlock className="w-3 h-3" />
-                        Kuis Terbuka
+                        {t("Kuis Terbuka", "Quiz Unlocked")}
                       </span>
                     ) : (
                       <span className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-800 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200">
                         <Lock className="w-3 h-3" />
-                        Kuis Terkunci
+                        {t("Kuis Terkunci", "Quiz Locked")}
                       </span>
                     )}
                   </div>
 
                   <p className="text-xs text-black/80 leading-relaxed">
                     {existingAttempt
-                      ? `Anda telah menyelesaikan evaluasi bab ${currentChapter.sphereName} dengan skor ${existingAttempt.score} (1x kesempatan, tidak dapat diulang).`
-                      : `Selesaikan pembacaan seluruh sub-materi pada bab ini (${currentChapter.subMaterials.filter((s) => completedSubMaterials.includes(s.id)).length} dari ${currentChapter.subMaterials.length} selesai) untuk membuka evaluasi kuis sumatif C4.`}
+                      ? t(
+                          `Anda telah menyelesaikan evaluasi bab ${chapterSphereLabel} dengan skor ${existingAttempt.score} (1x kesempatan, tidak dapat diulang).`,
+                          `You have completed the ${chapterSphereLabel} chapter evaluation with a score of ${existingAttempt.score} (single attempt, cannot be retaken).`
+                        )
+                      : t(
+                          `Selesaikan pembacaan seluruh sub-materi pada bab ini (${currentChapter.subMaterials.filter((s) => completedSubMaterials.includes(s.id)).length} dari ${currentChapter.subMaterials.length} selesai) untuk membuka evaluasi kuis sumatif C4.`,
+                          `Complete all sub-materials in this chapter (${currentChapter.subMaterials.filter((s) => completedSubMaterials.includes(s.id)).length} of ${currentChapter.subMaterials.length} completed) to unlock the C4 summative quiz.`
+                        )}
                   </p>
 
                   <div className="pt-2">
@@ -1123,10 +1149,10 @@ export default function RuangBelajarPage() {
                       <Award className="w-4 h-4" />
                       <span>
                         {existingAttempt
-                          ? `Lihat Hasil & Pembahasan ${currentChapter.sphereName}`
+                          ? t(`Lihat Hasil & Pembahasan ${chapterSphereLabel}`, `View Results & Review ${chapterSphereLabel}`)
                           : isChapterCompleted
-                          ? `Buka Kuis Evaluasi ${currentChapter.sphereName} (C4)`
-                          : "Selesaikan Semua Sub-Materi untuk Membuka Kuis"}
+                          ? t(`Buka Kuis Evaluasi ${chapterSphereLabel} (C4)`, `Open ${chapterSphereLabel} Evaluation Quiz (C4)`)
+                          : t("Selesaikan Semua Sub-Materi untuk Membuka Kuis", "Complete All Sub-Materials to Unlock Quiz")}
                       </span>
                     </button>
                   </div>
@@ -1145,7 +1171,7 @@ export default function RuangBelajarPage() {
                 {t("Asesmen Sumatif HOTS • Level Kognitif C4", "HOTS Summative Assessment • Cognitive Level C4")}
               </span>
               <h2 className="font-sans text-2xl sm:text-3xl font-bold text-[#001F3F]">
-                {t("Kuis Evaluasi Analitis:", "Analytical Evaluation Quiz:")} {currentChapter.title}
+                {t("Kuis Evaluasi Analitis:", "Analytical Evaluation Quiz:")} {chapterTitleLabel}
               </h2>
               <p className="text-xs sm:text-sm text-black max-w-xl mx-auto leading-relaxed">
                 {t(
@@ -1393,7 +1419,7 @@ export default function RuangBelajarPage() {
                               : t("Tetap Semangat! Pelajari Kembali Pembahasan", "Keep Learning! Review the Analytical Explanations")}
                           </h3>
                           <p className="text-xs sm:text-sm text-black mt-1">
-                            {t("Peserta Didik:", "Student:")} <strong className="text-[#001F3F]">{studentName}</strong> • {t("Evaluasi Bab", "Chapter Evaluation")} {currentChapter.sphereName}
+                            {t("Peserta Didik:", "Student:")} <strong className="text-[#001F3F]">{studentName}</strong> • {t("Evaluasi Bab", "Chapter Evaluation")} {chapterSphereLabel}
                           </p>
                         </div>
                         <div className="flex flex-wrap items-center justify-center gap-2">
@@ -1591,12 +1617,12 @@ export default function RuangBelajarPage() {
                     <table className="w-full text-left border-collapse text-xs sm:text-sm">
                       <thead>
                         <tr className="border-b border-[#7FB3D5]/50 text-[#001F3F] bg-[#F4F9FC]">
-                          <th className="py-3 px-3 font-bold">Nama Siswa</th>
-                          <th className="py-3 px-3 font-bold">Bab Sfera</th>
-                          <th className="py-3 px-3 font-bold">Nilai</th>
-                          <th className="py-3 px-3 font-bold">Benar / Salah</th>
-                          <th className="py-3 px-3 font-bold">Waktu</th>
-                          <th className="py-3 px-3 font-bold">Rincian Nomor 1–10</th>
+                          <th className="py-3 px-3 font-bold">{t("Nama Siswa", "Student Name")}</th>
+                          <th className="py-3 px-3 font-bold">{t("Bab Sfera", "Sphere Chapter")}</th>
+                          <th className="py-3 px-3 font-bold">{t("Nilai", "Score")}</th>
+                          <th className="py-3 px-3 font-bold">{t("Benar / Salah", "Correct / Wrong")}</th>
+                          <th className="py-3 px-3 font-bold">{t("Waktu", "Duration")}</th>
+                          <th className="py-3 px-3 font-bold">{t("Rincian Nomor 1–10", "Items 1–10 Breakdown")}</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-[#7FB3D5]/30">
@@ -1606,12 +1632,14 @@ export default function RuangBelajarPage() {
                               <div>{row.studentName}</div>
                               <div className="text-[11px] text-black/60 font-normal">{row.email}</div>
                             </td>
-                            <td className="py-3 px-3 font-medium text-[#005A8D]">{row.sphereName}</td>
+                            <td className="py-3 px-3 font-medium text-[#005A8D]">
+                              {lang === "en" ? (geosferChaptersEn[row.chapterId]?.sphereName || row.sphereName) : row.sphereName}
+                            </td>
                             <td className="py-3 px-3 font-extrabold text-[#001F3F]">{row.score}</td>
                             <td className="py-3 px-3">
-                              <span className="text-emerald-700 font-bold">{row.correctCount} Benar</span>
+                              <span className="text-emerald-700 font-bold">{row.correctCount} {t("Benar", "Correct")}</span>
                               {" / "}
-                              <span className="text-rose-600 font-bold">{row.wrongCount} Salah</span>
+                              <span className="text-rose-600 font-bold">{row.wrongCount} {t("Salah", "Wrong")}</span>
                             </td>
                             <td className="py-3 px-3 font-mono font-semibold text-[#001F3F]">
                               {formatDuration(row.durationSeconds)}
@@ -1655,7 +1683,7 @@ export default function RuangBelajarPage() {
                     <option value="all">{t("Semua 6 Sfera (60 Soal)", "All 6 Spheres (60 Questions)")}</option>
                     {geosferChapters.map((c) => (
                       <option key={c.id} value={c.id}>
-                        {c.sphereName} (10 Soal)
+                        {lang === "en" ? (geosferChaptersEn[c.id]?.sphereName || c.sphereName) : c.sphereName} ({t("10 Soal", "10 Questions")})
                       </option>
                     ))}
                   </select>
@@ -1670,12 +1698,12 @@ export default function RuangBelajarPage() {
                       <div className="flex items-center justify-between text-[11px] font-bold">
                         <span className="text-[#005A8D] uppercase">{q.question_id} • {q.chapter_id}</span>
                         <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
-                          Kunci: {q.correct_option}
+                          {t("Kunci:", "Key:")} {q.correct_option}
                         </span>
                       </div>
                       <p className="text-xs font-bold text-[#001F3F] leading-snug">{q.question_text}</p>
                       <p className="text-[11px] text-black/80 leading-relaxed">
-                        <strong>Pembahasan:</strong> {q.feedback_explanation}
+                        <strong>{t("Pembahasan:", "Explanation:")}</strong> {q.feedback_explanation}
                       </p>
                     </div>
                   ))}
@@ -1790,10 +1818,10 @@ export default function RuangBelajarPage() {
                 <div className="relative flex items-center justify-center pt-1">
                   <div className="text-center space-y-1.5">
                     <h2 className="font-serif text-2xl sm:text-3xl font-bold tracking-[0.12em] text-[#0B2347] uppercase">
-                      SERTIFIKAT PENCAPAIAN
+                      {t("SERTIFIKAT PENCAPAIAN", "CERTIFICATE OF ACHIEVEMENT")}
                     </h2>
                     <div className="inline-block border-2 border-[#0B2347] px-5 py-0.5 text-[11px] font-bold tracking-[0.18em] text-[#0B2347] uppercase bg-[#FDFBF5]">
-                      EVALUASI DINAMIKA GEOSFER • LEVEL KOGNITIF C4
+                      {t("EVALUASI DINAMIKA GEOSFER • LEVEL KOGNITIF C4", "GEOSPHERE DYNAMICS EVALUATION • COGNITIVE LEVEL C4")}
                     </div>
                   </div>
                 </div>
@@ -1801,16 +1829,16 @@ export default function RuangBelajarPage() {
                 {/* Penerima Sertifikat */}
                 <div className="text-center space-y-2">
                   <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-[#0B2347]/75">
-                    SERTIFIKAT INI DIBERIKAN DENGAN BANGGA KEPADA
+                    {t("SERTIFIKAT INI DIBERIKAN DENGAN BANGGA KEPADA", "THIS CERTIFICATE IS PROUDLY PRESENTED TO")}
                   </p>
                   <p className="font-serif italic text-3xl sm:text-4xl font-bold text-[#0B2347] border-b-2 border-[#0B2347]/70 inline-block px-10 pb-1">
                     {studentName}
                   </p>
                   <p className="text-xs text-[#0B2347]/80 max-w-2xl mx-auto leading-relaxed">
-                    Peserta didik SMA Negeri 1 Mejayan ({currentUser?.email || "-"}) yang telah menyelesaikan{" "}
-                    <strong>{completedScores.length} dari 6 Sfera</strong> asesmen kognitif level C4 Geografi Fase E (Kelas X) dengan predikat{" "}
+                    {t("Peserta didik SMA Negeri 1 Mejayan", "Student of SMA Negeri 1 Mejayan")} ({currentUser?.email || "-"}) {t("yang telah menyelesaikan", "who has completed")}{" "}
+                    <strong>{completedScores.length} {t("dari 6 Sfera", "of 6 Spheres")}</strong> {t("asesmen kognitif level C4 Geografi Fase E (Kelas X) dengan predikat", "of Phase E (Grade X) Geography Level C4 cognitive assessments with predicate")}{" "}
                     <strong>
-                      {allSixDone ? (avgScore >= 75 ? "Sangat Baik" : "Baik") : "Dalam Proses"}
+                      {allSixDone ? (avgScore >= 75 ? t("Sangat Baik", "Excellent") : t("Baik", "Good")) : t("Dalam Proses", "In Progress")}
                     </strong>.
                   </p>
                 </div>
@@ -1822,12 +1850,14 @@ export default function RuangBelajarPage() {
                       key={s.id}
                       className="rounded-lg border border-[#C9A227]/60 bg-white/90 p-2.5 text-center shadow-sm"
                     >
-                      <p className="text-[10px] font-bold text-[#005A8D] uppercase truncate">{s.name}</p>
+                      <p className="text-[10px] font-bold text-[#005A8D] uppercase truncate">
+                        {lang === "en" ? (geosferChaptersEn[s.id]?.sphereName || s.name) : s.name}
+                      </p>
                       <p className="text-xl font-extrabold text-[#0B2347] mt-0.5">
                         {s.score !== null ? s.score : "-"}
                       </p>
                       <p className="text-[10px] text-black/60">
-                        {s.score !== null ? `${formatDuration(s.duration)}` : "Belum"}
+                        {s.score !== null ? `${formatDuration(s.duration)}` : t("Belum", "Pending")}
                       </p>
                     </div>
                   ))}

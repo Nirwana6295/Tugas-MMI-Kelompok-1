@@ -19,22 +19,32 @@ type SphereKey = "Litosfer" | "Pedosfer" | "Atmosfer" | "Hidrosfer" | "Biosfer" 
 interface SortItem {
   id: string;
   label: string;
+  labelEn: string;
   sphere: SphereKey;
 }
 
+const sphereLabelsEn: Record<SphereKey, string> = {
+  Litosfer: "Lithosphere",
+  Pedosfer: "Pedosphere",
+  Atmosfer: "Atmosphere",
+  Hidrosfer: "Hydrosphere",
+  Biosfer: "Biosphere",
+  Antroposfer: "Anthroposphere",
+};
+
 const sortItemsData: SortItem[] = [
-  { id: "s1", label: "Subduksi Lempeng Indo-Australia & Palung Jawa", sphere: "Litosfer" },
-  { id: "s2", label: "Patahan Aktif Sesar Semangko & Sesar Lembang", sphere: "Litosfer" },
-  { id: "s3", label: "Tanah Vulkanik Andosol di Lereng Merapi", sphere: "Pedosfer" },
-  { id: "s4", label: "Konservasi Terasering & Rumput Vetiver", sphere: "Pedosfer" },
-  { id: "s5", label: "Angin Muson Timur Pemicu Kemarau Jawa Timur", sphere: "Atmosfer" },
-  { id: "s6", label: "Lapisan Ozon (O₃) Penyerap Sinar UV Stratosfer", sphere: "Atmosfer" },
-  { id: "s7", label: "Batas ZEE 200 Mil Laut Menurut UNCLOS 1982", sphere: "Hidrosfer" },
-  { id: "s8", label: "Danau Kawah Tiga Warna Kelimutu, Flores", sphere: "Hidrosfer" },
-  { id: "s9", label: "Garis Wallace & Weber Pembatas Fauna Nusantara", sphere: "Biosfer" },
-  { id: "s10", label: "Rehabilitasi Mangrove Desa Lalombi, Donggala", sphere: "Biosfer" },
-  { id: "s11", label: "Aglomerasi Kawasan Industri Rungkut (SIER)", sphere: "Antroposfer" },
-  { id: "s12", label: "Kewajiban Ruang Terbuka Hijau 30% (UU 26/2007)", sphere: "Antroposfer" },
+  { id: "s1", label: "Subduksi Lempeng Indo-Australia & Palung Jawa", labelEn: "Indo-Australian Plate Subduction & Java Trench", sphere: "Litosfer" },
+  { id: "s2", label: "Patahan Aktif Sesar Semangko & Sesar Lembang", labelEn: "Active Semangko & Lembang Fault Lines", sphere: "Litosfer" },
+  { id: "s3", label: "Tanah Vulkanik Andosol di Lereng Merapi", labelEn: "Volcanic Andosol Soil on Mount Merapi Slopes", sphere: "Pedosfer" },
+  { id: "s4", label: "Konservasi Terasering & Rumput Vetiver", labelEn: "Terracing Conservation & Vetiver Grass", sphere: "Pedosfer" },
+  { id: "s5", label: "Angin Muson Timur Pemicu Kemarau Jawa Timur", labelEn: "East Monsoon Wind Triggering East Java Dry Season", sphere: "Atmosfer" },
+  { id: "s6", label: "Lapisan Ozon (O₃) Penyerap Sinar UV Stratosfer", labelEn: "Stratospheric Ozone Layer (O₃) Absorbing UV Rays", sphere: "Atmosfer" },
+  { id: "s7", label: "Batas ZEE 200 Mil Laut Menurut UNCLOS 1982", labelEn: "200-Nautical-Mile EEZ Boundary under UNCLOS 1982", sphere: "Hidrosfer" },
+  { id: "s8", label: "Danau Kawah Tiga Warna Kelimutu, Flores", labelEn: "Tri-Colored Kelimutu Crater Lake, Flores", sphere: "Hidrosfer" },
+  { id: "s9", label: "Garis Wallace & Weber Pembatas Fauna Nusantara", labelEn: "Wallace & Weber Biogeographic Lines in Indonesia", sphere: "Biosfer" },
+  { id: "s10", label: "Rehabilitasi Mangrove Desa Lalombi, Donggala", labelEn: "Mangrove Rehabilitation in Lalombi, Donggala", sphere: "Biosfer" },
+  { id: "s11", label: "Aglomerasi Kawasan Industri Rungkut (SIER)", labelEn: "Rungkut Industrial Estate Agglomeration (SIER)", sphere: "Antroposfer" },
+  { id: "s12", label: "Kewajiban Ruang Terbuka Hijau 30% (UU 26/2007)", labelEn: "Mandatory 30% Urban Green Open Space (Law 26/2007)", sphere: "Antroposfer" },
 ];
 
 const sphereBuckets: SphereKey[] = [
@@ -50,20 +60,21 @@ interface MemoryCard {
   uid: string;
   pairId: string;
   text: string;
+  textEn: string;
   kind: "fenomena" | "konsep";
 }
 
 const memoryPairs = [
-  { pairId: "m1", fenomena: "Gumuk Pasir Parangtritis", konsep: "Sedimentasi Aeolis (Litosfer)" },
-  { pairId: "m2", fenomena: "Horizon O & A Tanah", konsep: "Lapisan Humus Subur (Pedosfer)" },
-  { pairId: "m3", fenomena: "PLTH Pantai Pandansimo", konsep: "Energi Angin Pesisir (Atmosfer)" },
-  { pairId: "m4", fenomena: "Banjir Koridor Bogor–Jakarta", konsep: "Dinamika DAS Ciliwung (Hidrosfer)" },
-  { pairId: "m5", fenomena: "Zonasi Ketinggian Junghuhn", konsep: "Kopi–Teh 600–1.500 m (Biosfer)" },
-  { pairId: "m6", fenomena: "Penglaju Caruban–Madiun", konsep: "Mobilitas Komuter (Antroposfer)" },
+  { pairId: "m1", fenomena: "Gumuk Pasir Parangtritis", fenomenaEn: "Parangtritis Sand Dunes", konsep: "Sedimentasi Aeolis (Litosfer)", konsepEn: "Aeolian Sedimentation (Lithosphere)" },
+  { pairId: "m2", fenomena: "Horizon O & A Tanah", fenomenaEn: "Soil Horizons O & A", konsep: "Lapisan Humus Subur (Pedosfer)", konsepEn: "Fertile Humus Layer (Pedosphere)" },
+  { pairId: "m3", fenomena: "PLTH Pantai Pandansimo", fenomenaEn: "Pandansimo Coastal Wind Power", konsep: "Energi Angin Pesisir (Atmosfer)", konsepEn: "Coastal Wind Energy (Atmosphere)" },
+  { pairId: "m4", fenomena: "Banjir Koridor Bogor–Jakarta", fenomenaEn: "Bogor–Jakarta Corridor Flooding", konsep: "Dinamika DAS Ciliwung (Hidrosfer)", konsepEn: "Ciliwung Watershed Dynamics (Hydrosphere)" },
+  { pairId: "m5", fenomena: "Zonasi Ketinggian Junghuhn", fenomenaEn: "Junghuhn Altitude Zonation", konsep: "Kopi–Teh 600–1.500 m (Biosfer)", konsepEn: "Coffee–Tea 600–1,500 m (Biosphere)" },
+  { pairId: "m6", fenomena: "Penglaju Caruban–Madiun", fenomenaEn: "Caruban–Madiun Commuters", konsep: "Mobilitas Komuter (Antroposfer)", konsepEn: "Commuter Mobility (Anthroposphere)" },
 ];
 
 export default function GameGeografiPage() {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
   const [gameMode, setGameMode] = useState<"sort" | "memory">("sort");
 
   // Mode 1: Klasifikasi 6 Sfera (Adil: 12 kartu, 10 poin per kartu benar, maks 120 poin)
@@ -91,8 +102,8 @@ export default function GameGeografiPage() {
   const initMemoryGame = () => {
     const raw: MemoryCard[] = [];
     memoryPairs.forEach((p) => {
-      raw.push({ uid: `${p.pairId}-a`, pairId: p.pairId, text: p.fenomena, kind: "fenomena" });
-      raw.push({ uid: `${p.pairId}-b`, pairId: p.pairId, text: p.konsep, kind: "konsep" });
+      raw.push({ uid: `${p.pairId}-a`, pairId: p.pairId, text: p.fenomena, textEn: p.fenomenaEn, kind: "fenomena" });
+      raw.push({ uid: `${p.pairId}-b`, pairId: p.pairId, text: p.konsep, textEn: p.konsepEn, kind: "konsep" });
     });
     setCards(raw.sort(() => Math.random() - 0.5));
     setFlippedUids([]);
@@ -116,12 +127,14 @@ export default function GameGeografiPage() {
     const current = deck[deckIndex];
     const isRight = current.sphere === bucket;
     const nextScore = isRight ? sortScore + 10 : sortScore;
+    const itemLabel = lang === "en" ? current.labelEn : current.label;
+    const sphereLabel = lang === "en" ? sphereLabelsEn[current.sphere] : current.sphere;
     if (isRight) {
       setSortScore(nextScore);
       setSortCorrect((prev) => prev + 1);
-      setSortFeedback(`Benar! "${current.label}" termasuk ${current.sphere}.`);
+      setSortFeedback(t(`Benar! "${itemLabel}" termasuk ${sphereLabel}.`, `Correct! "${itemLabel}" belongs to ${sphereLabel}.`));
     } else {
-      setSortFeedback(`Kurang tepat. "${current.label}" seharusnya masuk ${current.sphere}.`);
+      setSortFeedback(t(`Kurang tepat. "${itemLabel}" seharusnya masuk ${sphereLabel}.`, `Not quite. "${itemLabel}" belongs to ${sphereLabel}.`));
     }
 
     setTimeout(() => {
@@ -234,7 +247,7 @@ export default function GameGeografiPage() {
                   )}
                 </p>
                 <div className="inline-block px-6 py-3 rounded-2xl bg-[#001F3F] text-white text-2xl font-extrabold">
-                  Skor Akhir: {sortScore} / 120
+                  {t("Skor Akhir:", "Final Score:")} {sortScore} / 120
                 </div>
                 <div>
                   <button
@@ -254,7 +267,7 @@ export default function GameGeografiPage() {
                     {t("Kartu", "Card")} {deckIndex + 1} / {deck.length}
                   </span>
                   <span className="px-3.5 py-1 rounded-full bg-[#001F3F] text-white">
-                    Skor: {sortScore} / 120
+                    {t("Skor:", "Score:")} {sortScore} / 120
                   </span>
                 </div>
 
@@ -264,7 +277,7 @@ export default function GameGeografiPage() {
                     {t("Termasuk Sfera Manakah Fenomena Ini?", "Which Geosphere Does This Phenomenon Belong To?")}
                   </p>
                   <h3 className="text-lg sm:text-2xl font-extrabold text-[#001F3F]">
-                    {deck[deckIndex].label}
+                    {lang === "en" ? deck[deckIndex].labelEn : deck[deckIndex].label}
                   </h3>
                   {sortFeedback && (
                     <p className="text-xs sm:text-sm font-bold text-[#005A8D] pt-1">
@@ -283,7 +296,7 @@ export default function GameGeografiPage() {
                       onClick={() => handleChooseBucket(bucket)}
                       className="p-4 rounded-2xl border border-[#7FB3D5]/60 bg-white hover:bg-[#001F3F] hover:text-white text-[#001F3F] font-bold text-sm transition-all cursor-pointer shadow-sm disabled:opacity-60"
                     >
-                      {bucket}
+                      {lang === "en" ? sphereLabelsEn[bucket] : bucket}
                     </button>
                   ))}
                 </div>
@@ -306,7 +319,7 @@ export default function GameGeografiPage() {
               </div>
               <div className="flex items-center gap-3">
                 <span className="text-xs font-bold px-3 py-1.5 rounded-full bg-[#EBF5FB] text-[#005A8D]">
-                  {matchedPairIds.length}/{memoryPairs.length} Pasang • {memoryMoves} Langkah
+                  {matchedPairIds.length}/{memoryPairs.length} {t("Pasang", "Pairs")} • {memoryMoves} {t("Langkah", "Moves")}
                 </span>
                 <button
                   type="button"
@@ -360,7 +373,7 @@ export default function GameGeografiPage() {
                       }`}
                     >
                       {isFlipped ? (
-                        <span className="text-xs font-bold leading-snug">{card.text}</span>
+                        <span className="text-xs font-bold leading-snug">{lang === "en" ? card.textEn : card.text}</span>
                       ) : (
                         <Compass className="w-7 h-7 text-[#7FB3D5]" />
                       )}

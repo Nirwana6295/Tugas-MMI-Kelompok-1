@@ -60,7 +60,7 @@ export default function CapaianPembelajaranPage() {
             {
               icon: Clock,
               label: t("Alokasi Waktu", "Time Allocation"),
-              value: "15 JP (3 JP × 45 Menit)",
+              value: t("15 JP (3 JP × 45 Menit)", "15 Learning Hours (3 × 45 Minutes)"),
             },
             {
               icon: Compass,

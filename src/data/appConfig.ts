@@ -56,7 +56,7 @@ export const appConfig: AppConfig = {
   ],
   contact: {
     email: "mmi.geografi@unesa.ac.id",
-    phone: "0856 0867 3357",
+    phone: "081235871278",
     address: "SMA Negeri 1 Mejayan, Jl. Panglima Sudirman No. 82, Caruban, Kab. Madiun / Gedung O6 FIP UNESA Lidah Wetan, Surabaya",
   },
 };

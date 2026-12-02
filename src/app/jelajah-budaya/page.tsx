@@ -6,17 +6,19 @@ import { AppNavbar } from "@/components/layout/AppNavbar";
 import { AppFooter } from "@/components/layout/AppFooter";
 import { Search, MapPin, Eye, Compass, Sparkles, Filter, ExternalLink } from "lucide-react";
 import { thematicMaps, ThematicMapItem } from "@/data/mediaGallery";
+import { useLanguage } from "@/context/LanguageContext";
 
 const spheres = [
-  "Semua Sfera",
-  "Litosfer",
-  "Atmosfer",
-  "Hidrosfer",
-  "Biosfer",
-  "Antroposfer",
+  { id: "Semua Sfera", en: "All Spheres" },
+  { id: "Litosfer", en: "Lithosphere" },
+  { id: "Atmosfer", en: "Atmosphere" },
+  { id: "Hidrosfer", en: "Hydrosphere" },
+  { id: "Biosfer", en: "Biosphere" },
+  { id: "Antroposfer", en: "Anthroposphere" },
 ];
 
 export default function JelajahBudayaPage() {
+  const { lang, t } = useLanguage();
   const [selectedSphere, setSelectedSphere] = useState("Semua Sfera");
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedMap, setSelectedMap] = useState<ThematicMapItem | null>(null);
@@ -24,10 +26,13 @@ export default function JelajahBudayaPage() {
   const filteredMaps = thematicMaps.filter((item) => {
     const matchSphere =
       selectedSphere === "Semua Sfera" || item.sphere === selectedSphere;
+    const title = lang === "en" ? item.titleEn : item.title;
+    const category = lang === "en" ? item.categoryEn : item.category;
+    const description = lang === "en" ? item.descriptionEn : item.description;
     const matchSearch =
-      item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      item.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      item.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      category.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      description.toLowerCase().includes(searchQuery.toLowerCase()) ||
       item.source.toLowerCase().includes(searchQuery.toLowerCase());
     return matchSphere && matchSearch;
   });
@@ -42,14 +47,17 @@ export default function JelajahBudayaPage() {
           <div className="w-full max-w-7xl mx-auto space-y-6 text-center">
             <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-[#EAE3D8] text-xs font-semibold text-[#5C4A3E]">
               <Compass className="w-3.5 h-3.5 text-[#B84A28]" />
-              Integrasi Peta Tematik &amp; Geospasial (FR-05)
+              {t("Integrasi Peta Tematik & Geospasial (FR-05)", "Thematic & Geospatial Map Integration (FR-05)")}
             </span>
             <h1 className="font-sans text-3xl sm:text-4xl lg:text-5xl tracking-tight leading-tight text-[#1F1713]">
-              <span className="font-normal text-[#5C4A3E]">Eksplorasi Peta Tematik </span>
-              <span className="font-bold text-[#1F1713]">Dinamika Geosfer</span>
+              <span className="font-normal text-[#5C4A3E]">{t("Eksplorasi Peta Tematik ", "Exploring Thematic Maps of ")}</span>
+              <span className="font-bold text-[#1F1713]">{t("Dinamika Geosfer", "Geosphere Dynamics")}</span>
             </h1>
             <p className="font-sans text-sm sm:text-base text-[#5C4A3E] max-w-2xl mx-auto">
-              Visualisasi geospasial skala makro, meso, hingga mikro: lempeng tektonik dunia, perairan maritim nusantara, DAS Madiun, serta observasi lingkungan SMA Negeri 1 Mejayan.
+              {t(
+                "Visualisasi geospasial skala makro, meso, hingga mikro: lempeng tektonik dunia, perairan maritim nusantara, DAS Madiun, serta observasi lingkungan SMA Negeri 1 Mejayan.",
+                "Macro, meso, and micro-scale geospatial visualizations: tectonic plates, Indonesian maritime waters, Madiun watershed, and SMA Negeri 1 Mejayan local environment observations."
+              )}
             </p>
 
             {/* Search Bar */}
@@ -58,7 +66,7 @@ export default function JelajahBudayaPage() {
                 <Search className="w-5 h-5 absolute left-4 text-[#5C4A3E]/60 pointer-events-none" />
                 <input
                   type="text"
-                  placeholder="Cari peta lempeng, angin muson, laut, DAS Madiun..."
+                  placeholder={t("Cari peta lempeng, angin muson, laut, DAS Madiun...", "Search plate, monsoon, maritime, or Madiun watershed maps...")}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   className="w-full pl-12 pr-4 py-3.5 rounded-full bg-white border border-[#EAE3D8] text-sm text-[#1F1713] placeholder:text-[#5C4A3E]/50 focus:outline-none focus:border-[#B84A28] focus:ring-1 focus:ring-[#B84A28] shadow-sm transition-all"
@@ -70,15 +78,15 @@ export default function JelajahBudayaPage() {
             <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
               {spheres.map((sfera) => (
                 <button
-                  key={sfera}
-                  onClick={() => setSelectedSphere(sfera)}
+                  key={sfera.id}
+                  onClick={() => setSelectedSphere(sfera.id)}
                   className={`px-4 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer ${
-                    selectedSphere === sfera
+                    selectedSphere === sfera.id
                       ? "bg-[#1F1713] text-white shadow-sm font-semibold"
                       : "bg-white border border-[#EAE3D8] text-[#5C4A3E] hover:bg-[#F2ECE1] hover:text-[#1F1713]"
                   }`}
                 >
-                  {sfera}
+                  {lang === "en" ? sfera.en : sfera.id}
                 </button>
               ))}
             </div>
@@ -89,9 +97,9 @@ export default function JelajahBudayaPage() {
         <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-16">
           <div className="flex items-center justify-between mb-8">
             <p className="text-xs sm:text-sm font-semibold text-[#5C4A3E]">
-              Menampilkan{" "}
+              {t("Menampilkan", "Showing")}{" "}
               <span className="text-[#1F1713] font-bold">
-                {filteredMaps.length} Katalog Peta Tematik
+                {filteredMaps.length} {t("Katalog Peta Tematik", "Thematic Map Catalog Items")}
               </span>
             </p>
           </div>
@@ -107,12 +115,12 @@ export default function JelajahBudayaPage() {
                 <div className="relative w-full aspect-[16/10] overflow-hidden bg-stone-900">
                   <img
                     src={item.imageUrl}
-                    alt={item.title}
+                    alt={lang === "en" ? item.titleEn : item.title}
                     className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                   />
                   <div className="absolute top-3 left-3 flex gap-1.5">
                     <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/90 backdrop-blur-sm text-[#1F1713] shadow-sm">
-                      {item.sphere}
+                      {lang === "en" ? item.sphereEn : item.sphere}
                     </span>
                     {item.scale && (
                       <span className="px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#1F1713]/85 text-white backdrop-blur-sm shadow-sm">
@@ -127,19 +135,19 @@ export default function JelajahBudayaPage() {
                   <div>
                     <div className="flex items-center gap-1.5 text-xs text-[#5C4A3E] font-medium mb-1">
                       <Compass className="w-3.5 h-3.5 text-[#B84A28]" />
-                      <span>{item.category}</span>
+                      <span>{lang === "en" ? item.categoryEn : item.category}</span>
                     </div>
                     <h3 className="font-sans text-base sm:text-lg font-bold text-[#1F1713] group-hover:text-[#B84A28] transition-colors leading-snug">
-                      {item.title}
+                      {lang === "en" ? item.titleEn : item.title}
                     </h3>
                     <p className="text-xs text-[#5C4A3E] line-clamp-2 mt-1.5 leading-relaxed">
-                      {item.description}
+                      {lang === "en" ? item.descriptionEn : item.description}
                     </p>
                   </div>
 
                   <div className="pt-2 border-t border-[#EAE3D8]/60 flex items-center justify-between">
                     <span className="text-xs font-semibold text-[#B84A28] group-hover:underline">
-                      Lihat Detail &amp; Lisensi →
+                      {t("Lihat Detail & Lisensi →", "View Details & License →")}
                     </span>
                     <span className="text-[10px] text-[#A89D93] truncate max-w-[140px]">
                       {item.source}
@@ -153,10 +161,10 @@ export default function JelajahBudayaPage() {
           {filteredMaps.length === 0 && (
             <div className="text-center py-20 space-y-3">
               <p className="text-base font-semibold text-[#1F1713]">
-                Tidak ada peta tematik ditemukan
+                {t("Tidak ada peta tematik ditemukan", "No thematic maps found")}
               </p>
               <p className="text-xs text-[#5C4A3E]">
-                Coba sesuaikan kata kunci pencarian atau pilih kategori sfera lainnya.
+                {t("Coba sesuaikan kata kunci pencarian atau pilih kategori sfera lainnya.", "Try adjusting your search keywords or selecting another sphere category.")}
               </p>
             </div>
           )}
@@ -175,7 +183,7 @@ export default function JelajahBudayaPage() {
               <div className="relative aspect-video w-full bg-stone-900">
                 <img
                   src={selectedMap.imageUrl}
-                  alt={selectedMap.title}
+                  alt={lang === "en" ? selectedMap.titleEn : selectedMap.title}
                   className="w-full h-full object-contain"
                 />
                 <button
@@ -188,31 +196,31 @@ export default function JelajahBudayaPage() {
               <div className="p-6 sm:p-7 space-y-4">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#FAF8F5] border border-[#EAE3D8] text-[#5C4A3E]">
-                    {selectedMap.sphere}
+                    {lang === "en" ? selectedMap.sphereEn : selectedMap.sphere}
                   </span>
                   <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#FAF8F5] border border-[#EAE3D8] text-[#B84A28]">
-                    {selectedMap.category}
+                    {lang === "en" ? selectedMap.categoryEn : selectedMap.category}
                   </span>
                   {selectedMap.scale && (
                     <span className="px-3 py-1 rounded-full text-xs font-medium bg-[#1F1713] text-white">
-                      Skala {selectedMap.scale}
+                      {t("Skala", "Scale")} {selectedMap.scale}
                     </span>
                   )}
                 </div>
                 <h3 className="font-sans text-xl sm:text-2xl font-bold text-[#1F1713]">
-                  {selectedMap.title}
+                  {lang === "en" ? selectedMap.titleEn : selectedMap.title}
                 </h3>
                 <p className="text-xs sm:text-sm text-[#5C4A3E] leading-relaxed">
-                  {selectedMap.description}
+                  {lang === "en" ? selectedMap.descriptionEn : selectedMap.description}
                 </p>
 
                 {/* Metadata Sumber & Lisensi (NFR-03) */}
                 <div className="p-4 rounded-2xl bg-[#FAF8F5] border border-[#EAE3D8] text-xs text-[#5C4A3E] space-y-1">
                   <p>
-                    <strong className="text-[#1F1713]">Sumber Data:</strong> {selectedMap.source}
+                    <strong className="text-[#1F1713]">{t("Sumber Data:", "Data Source:")}</strong> {selectedMap.source}
                   </p>
                   <p>
-                    <strong className="text-[#1F1713]">Lisensi Aset:</strong> {selectedMap.license}
+                    <strong className="text-[#1F1713]">{t("Lisensi Aset:", "Asset License:")}</strong> {lang === "en" ? selectedMap.licenseEn : selectedMap.license}
                   </p>
                 </div>
 
@@ -221,13 +229,13 @@ export default function JelajahBudayaPage() {
                     onClick={() => setSelectedMap(null)}
                     className="px-5 py-2 rounded-full border border-[#EAE3D8] text-xs font-semibold text-[#5C4A3E] hover:bg-[#FAF8F5]"
                   >
-                    Tutup
+                    {t("Tutup", "Close")}
                   </button>
                   <Link
                     href="/ruang-belajar"
                     className="px-5 py-2 rounded-full bg-[#1F1713] text-white text-xs font-semibold hover:bg-[#B84A28] transition-colors"
                   >
-                    Kaji dalam Materi 6 Sfera
+                    {t("Kaji dalam Materi 6 Sfera", "Study in 6-Sphere Materials")}
                   </Link>
                 </div>
               </div>

@@ -30,18 +30,24 @@ export function AppFooter() {
           <div className="lg:col-span-2 space-y-4">
             <Link className="inline-block group" href="/">
               <div className="font-sans text-xl sm:text-2xl tracking-wide">
-                <span className="font-normal text-[#7FB3D5]">MMI Geografi </span>
-                <span className="font-bold text-white">Kelas X SMA</span>
+                <span className="font-normal text-[#7FB3D5]">{t("MMI Geografi ", "MMI Geography ")}</span>
+                <span className="font-bold text-white">{t("Kelas X SMA", "Grade X High School")}</span>
               </div>
             </Link>
             <p className="font-sans text-xs sm:text-sm text-[#EAEDED]/85 leading-relaxed max-w-sm">
-              Multimedia Interaktif Berbasis Website bertema{" "}
-              <strong className="text-white">Dinamika Geosfer</strong> untuk peserta didik{" "}
-              <strong className="text-white">{appConfig.targetSchool.name}</strong>. Dikembangkan oleh tim{" "}
-              <strong className="text-white">{appConfig.institution}</strong>.
+              {t("Multimedia Interaktif Berbasis Website bertema", "Web-Based Interactive Multimedia themed")}{" "}
+              <strong className="text-white">{t("Dinamika Geosfer", "Geosphere Dynamics")}</strong>{" "}
+              {t("untuk peserta didik", "for students of")}{" "}
+              <strong className="text-white">{appConfig.targetSchool.name}</strong>.{" "}
+              {t("Dikembangkan oleh tim", "Developed by the team from")}{" "}
+              <strong className="text-white">
+                {t(appConfig.institution, "Bachelor of Educational Technology — State University of Surabaya (UNESA)")}
+              </strong>.
             </p>
             <div className="pt-2 text-[11px] text-[#7FB3D5] space-y-1">
-              <p className="font-semibold text-white">Tim Penyusun UNESA (2026):</p>
+              <p className="font-semibold text-white">
+                {t("Tim Penyusun UNESA (2026):", "UNESA Authoring Team (2026):")}
+              </p>
               <p>{appConfig.teamMembers.map((m) => m.name).join(" • ")}</p>
             </div>
           </div>
@@ -68,7 +74,7 @@ export function AppFooter() {
           {/* Fitur Utama */}
           <div className="space-y-4">
             <h4 className="font-sans text-sm font-bold tracking-wider uppercase text-white">
-              Fitur Utama
+              {t("Fitur Utama", "Main Features")}
             </h4>
             <ul className="space-y-2.5 text-xs sm:text-sm text-[#EAEDED]/80">
               <li>
@@ -76,7 +82,7 @@ export function AppFooter() {
                   className="hover:text-[#7FB3D5] transition-colors block py-0.5"
                   href="/ruang-belajar"
                 >
-                  Menu Materi (6 Sfera)
+                  {t("Menu Materi (6 Sfera)", "Materials Menu (6 Spheres)")}
                 </Link>
               </li>
               <li>
@@ -84,7 +90,7 @@ export function AppFooter() {
                   className="hover:text-[#7FB3D5] transition-colors block py-0.5"
                   href="/ruang-belajar"
                 >
-                  Kuis Evaluasi Kognitif C4
+                  {t("Kuis Evaluasi Kognitif C4", "C4 Cognitive Evaluation Quiz")}
                 </Link>
               </li>
               <li>
@@ -92,7 +98,7 @@ export function AppFooter() {
                   className="hover:text-[#7FB3D5] transition-colors block py-0.5"
                   href="/tentang"
                 >
-                  Profil Mitra &amp; Pengembang
+                  {t("Profil Mitra & Pengembang", "Partners & Developers")}
                 </Link>
               </li>
             </ul>
@@ -101,7 +107,7 @@ export function AppFooter() {
           {/* Kontak & Sekolah */}
           <div className="space-y-4">
             <h4 className="font-sans text-sm font-bold tracking-wider uppercase text-white">
-              Mitra &amp; Kontak
+              {t("Mitra & Kontak", "Partners & Contact")}
             </h4>
             <div className="space-y-3 text-xs sm:text-sm text-[#EAEDED]/85">
               <p className="leading-relaxed">
@@ -123,7 +129,7 @@ export function AppFooter() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#7FB3D5] text-[#001F3F] hover:bg-white transition-all duration-200 hover:scale-105 active:scale-95"
-                  aria-label="WhatsApp Bantuan MMI Geografi"
+                  aria-label={t("WhatsApp Bantuan MMI Geografi", "MMI Geography WhatsApp Helpdesk")}
                 >
                   <svg
                     viewBox="0 0 24 24"

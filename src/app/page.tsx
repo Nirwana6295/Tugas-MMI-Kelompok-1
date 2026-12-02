@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { AppNavbar } from "@/components/layout/AppNavbar";
 import { AppFooter } from "@/components/layout/AppFooter";
+import { GeosphereHeroVisual } from "@/components/hero/GeosphereHeroVisual";
 import { appConfig } from "@/data/appConfig";
 import { useLanguage } from "@/context/LanguageContext";
 
@@ -117,38 +118,23 @@ export default function HomePage() {
               transform: `translate3d(0, ${Math.min(scrollY * 0.14, 120)}px, 0) scale(${1 + Math.min(scrollY * 0.00015, 0.08)})`,
             }}
           >
-            {/* Subtle Horizon Atmospheric Light Ray (Matching Image 1) */}
-            <div className="absolute inset-x-0 bottom-[32%] h-[45%] bg-radial-[ellipse_at_68%_100%] from-[#7FB3D5]/25 via-[#005A8D]/10 to-transparent pointer-events-none" />
-            {/* Subtle Stars in Deep Navy Sky */}
-            <div className="absolute inset-x-0 top-0 h-[48%] pointer-events-none overflow-hidden">
-              <span className="absolute top-[16%] left-[15%] w-1 h-1 rounded-full bg-white/75 animate-pulse" />
-              <span className="absolute top-[26%] left-[27%] w-1 h-1 rounded-full bg-[#7FB3D5]/70 animate-pulse [animation-delay:0.7s]" />
-              <span className="absolute top-[14%] left-[48%] w-1 h-1 rounded-full bg-white/65 animate-pulse [animation-delay:1.3s]" />
-              <span className="absolute top-[20%] right-[32%] w-1 h-1 rounded-full bg-white/75 animate-pulse [animation-delay:0.4s]" />
-              <span className="absolute top-[18%] right-[14%] w-1.5 h-1.5 rounded-full bg-[#7FB3D5]/80 animate-pulse [animation-delay:0.9s]" />
-              <span className="absolute top-[34%] right-[8%] w-1 h-1 rounded-full bg-white/60 animate-pulse [animation-delay:1.5s]" />
-            </div>
-            {/* Geography-themed Curved Indonesian Archipelago */}
-            <img
-              alt="Ilustrasi 2D Kepulauan Geosfer Indonesia"
-              src="/images/hero-geosfer-2d-illustrasi.jpg"
-              className="absolute inset-x-0 bottom-0 w-full h-[320px] sm:h-[380px] md:h-[440px] lg:h-[490px] object-cover object-top contrast-[1.08] saturate-[1.15] select-none pointer-events-none [mask-image:linear-gradient(to_bottom,transparent_0%,black_14%,black_100%)]"
-            />
-            {/* Soft Bottom Transition towards White Sheet */}
-            <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white/75 via-white/15 to-transparent pointer-events-none" />
+            <GeosphereHeroVisual />
           </div>
 
           {/* Centered Typewriter Headline with Smooth Scroll Fade & Wider Line Spacing */}
           <div
-            className="relative z-20 w-full flex flex-col items-center justify-start text-center px-6 sm:px-10 lg:px-14 xl:px-16 pt-16 sm:pt-20 md:pt-24 lg:pt-28 pointer-events-none will-change-transform"
+            className="relative z-20 w-full flex flex-col items-center justify-start text-center px-6 sm:px-10 lg:px-14 xl:px-16 pt-20 sm:pt-24 md:pt-28 lg:pt-32 pb-12 sm:pb-16 md:pb-20 pointer-events-none will-change-transform"
             style={{
               transform: `translate3d(0, ${-scrollY * 0.28}px, 0)`,
               opacity: Math.max(0, 1 - scrollY / 340),
             }}
           >
-            <div className="w-full max-w-4xl mx-auto flex flex-col items-center justify-center min-h-[110px] sm:min-h-[130px] md:min-h-[150px] text-center pointer-events-auto">
-              <h1 className="font-sans text-2xl sm:text-3xl md:text-4xl lg:text-[44px] xl:text-[48px] font-medium tracking-[-0.015em] text-white leading-[1.52] w-full text-center break-words [text-shadow:0_4px_24px_rgba(0,31,63,0.9)]">
-                <span translate="no" className="notranslate whitespace-pre-line">
+            <div className="w-full max-w-4xl mx-auto flex flex-col items-center justify-center min-h-[150px] sm:min-h-[180px] md:min-h-[210px] py-4 sm:py-6 text-center pointer-events-auto">
+              <h1
+                className="font-sans text-2xl sm:text-3xl md:text-4xl lg:text-[44px] xl:text-[48px] font-medium tracking-[-0.015em] text-white leading-[1.68] sm:leading-[1.68] md:leading-[1.68] lg:leading-[1.68] xl:leading-[1.68] w-full text-center break-words [text-shadow:0_4px_24px_rgba(0,31,63,0.9)]"
+                style={{ lineHeight: 1.68 }}
+              >
+                <span translate="no" className="notranslate whitespace-pre-line inline-block py-1">
                   {displayText}
                   <span
                     className="inline-block w-[3px] h-[0.9em] ml-1.5 bg-[#7FB3D5] align-middle animate-pulse"
@@ -271,10 +257,10 @@ export default function HomePage() {
                       </div>
                       <div className="space-y-1">
                         <p className="text-sm sm:text-base font-semibold text-white tracking-wide drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
-                          Sub-Materi &amp; Media Terpadu
+                          {t("Sub-Materi & Media Terpadu", "Integrated Sub-Materials & Media")}
                         </p>
                         <span className="text-xs sm:text-sm text-white/85 block drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
-                          Video YouTube, Audio Narasi, Diagram &amp; Peta Tematik
+                          {t("Video YouTube, Audio Narasi, Diagram & Peta Tematik", "YouTube Videos, Audio Narration, Diagrams & Thematic Maps")}
                         </span>
                       </div>
                     </div>
@@ -295,10 +281,10 @@ export default function HomePage() {
                       </div>
                       <div className="space-y-1">
                         <p className="text-sm sm:text-base font-semibold text-white tracking-wide drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
-                          Asesmen Kognitif Level C4
+                          {t("Asesmen Kognitif Level C4", "Level C4 Cognitive Assessment")}
                         </p>
                         <span className="text-xs sm:text-sm text-white/85 block drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
-                          Soal HOTS Berbasis Stimulus Peta &amp; Studi Kasus
+                          {t("Soal HOTS Berbasis Stimulus Peta & Studi Kasus", "Map & Case Study Stimulus-Based HOTS Questions")}
                         </span>
                       </div>
                     </div>
@@ -314,8 +300,8 @@ export default function HomePage() {
               {/* Heading */}
               <div className="text-center max-w-3xl mx-auto">
                 <h2 className="font-sans text-3xl sm:text-4xl lg:text-[42px] tracking-tight leading-tight text-black">
-                  <span className="font-normal text-black/80">Fitur Unggulan </span>
-                  <span className="font-bold text-black">MMI Geografi Kelas X</span>
+                  <span className="font-normal text-black/80">{t("Fitur Unggulan ", "Key Features of ")}</span>
+                  <span className="font-bold text-black">{t("MMI Geografi Kelas X", "MMI Geography Grade X")}</span>
                 </h2>
               </div>
 
@@ -355,7 +341,7 @@ export default function HomePage() {
                           }}
                           aria-hidden="true"
                         />
-                        <span>Peta Jalur Ring of Fire &amp; Seismisitas</span>
+                        <span>{t("Peta Jalur Ring of Fire & Seismisitas", "Ring of Fire & Seismicity Map")}</span>
                       </li>
                       <li className="flex items-center gap-2.5 sm:gap-3 text-xs sm:text-sm md:text-[15px] font-medium text-black leading-snug">
                         <span
@@ -372,7 +358,7 @@ export default function HomePage() {
                           }}
                           aria-hidden="true"
                         />
-                        <span>Peta Angin Muson &amp; Iklim Indonesia</span>
+                        <span>{t("Peta Angin Muson & Iklim Indonesia", "Indonesian Monsoon & Climate Map")}</span>
                       </li>
                       <li className="flex items-center gap-2.5 sm:gap-3 text-xs sm:text-sm md:text-[15px] font-medium text-black leading-snug">
                         <span
@@ -389,7 +375,7 @@ export default function HomePage() {
                           }}
                           aria-hidden="true"
                         />
-                        <span>Wilayah Ruang Laut &amp; Batas ZEE</span>
+                        <span>{t("Wilayah Ruang Laut & Batas ZEE", "Maritime Territory & EEZ Boundaries")}</span>
                       </li>
                       <li className="flex items-center gap-2.5 sm:gap-3 text-xs sm:text-sm md:text-[15px] font-medium text-black leading-snug">
                         <span
@@ -406,7 +392,7 @@ export default function HomePage() {
                           }}
                           aria-hidden="true"
                         />
-                        <span>Biogeografi Garis Wallace &amp; Weber</span>
+                        <span>{t("Biogeografi Garis Wallace & Weber", "Wallace & Weber Line Biogeography")}</span>
                       </li>
                       <li className="flex items-center gap-2.5 sm:gap-3 text-xs sm:text-sm md:text-[15px] font-medium text-black leading-snug">
                         <span
@@ -423,7 +409,7 @@ export default function HomePage() {
                           }}
                           aria-hidden="true"
                         />
-                        <span>Studi Kasus SMAN 1 Mejayan &amp; DAS Madiun</span>
+                        <span>{t("Studi Kasus SMAN 1 Mejayan & DAS Madiun", "SMAN 1 Mejayan & Madiun Watershed Case Study")}</span>
                       </li>
                     </ul>
                   </div>
@@ -441,10 +427,10 @@ export default function HomePage() {
                   <div className="flex-1 min-w-0 space-y-3 sm:space-y-4">
                     <div>
                       <h3 className="font-sans text-xl sm:text-2xl lg:text-[23px] xl:text-[26px] font-bold text-black tracking-tight leading-tight whitespace-nowrap">
-                        Ruang Belajar 6 Sfera
+                        {t("Ruang Belajar 6 Sfera", "6-Sphere Learning Space")}
                       </h3>
                       <p className="font-sans text-xs sm:text-sm md:text-[14px] text-black/80 mt-1 leading-snug">
-                        Modul Multimedia Terpadu &amp; Asesmen Kuis C4
+                        {t("Modul Multimedia Terpadu & Asesmen Kuis C4", "Integrated Multimedia Modules & C4 Quiz Assessment")}
                       </p>
                     </div>
                     <ul className="space-y-2.5 sm:space-y-3 pt-1">
@@ -463,7 +449,7 @@ export default function HomePage() {
                           }}
                           aria-hidden="true"
                         />
-                        <span>Video YouTube Tersemat 6 Bab Acuan</span>
+                        <span>{t("Video YouTube Tersemat 6 Bab Acuan", "Embedded YouTube Videos for 6 Chapters")}</span>
                       </li>
                       <li className="flex items-center gap-2.5 sm:gap-3 text-xs sm:text-sm md:text-[15px] font-medium text-black leading-snug">
                         <span
@@ -480,7 +466,7 @@ export default function HomePage() {
                           }}
                           aria-hidden="true"
                         />
-                        <span>Audio Narasi Laporan Cuaca &amp; Alam</span>
+                        <span>{t("Audio Narasi Laporan Cuaca & Alam", "Weather & Nature Audio Narration")}</span>
                       </li>
                       <li className="flex items-center gap-2.5 sm:gap-3 text-xs sm:text-sm md:text-[15px] font-medium text-black leading-snug">
                         <span
@@ -497,7 +483,7 @@ export default function HomePage() {
                           }}
                           aria-hidden="true"
                         />
-                        <span>Diagram Irisan Melintang Geosfer</span>
+                        <span>{t("Diagram Irisan Melintang Geosfer", "Geosphere Cross-Section Diagrams")}</span>
                       </li>
                       <li className="flex items-center gap-2.5 sm:gap-3 text-xs sm:text-sm md:text-[15px] font-medium text-black leading-snug">
                         <span
@@ -514,7 +500,7 @@ export default function HomePage() {
                           }}
                           aria-hidden="true"
                         />
-                        <span>Bank Soal Kontekstual Level C4 (HOTS)</span>
+                        <span>{t("Bank Soal Kontekstual Level C4 (HOTS)", "Contextual Level C4 (HOTS) Question Bank")}</span>
                       </li>
                       <li className="flex items-center gap-2.5 sm:gap-3 text-xs sm:text-sm md:text-[15px] font-medium text-black leading-snug">
                         <span
@@ -531,7 +517,7 @@ export default function HomePage() {
                           }}
                           aria-hidden="true"
                         />
-                        <span>Alur Gating &amp; Pembahasan Analitis</span>
+                        <span>{t("Alur Gating & Pembahasan Analitis", "Gating Flow & Analytical Explanations")}</span>
                       </li>
                     </ul>
                   </div>
@@ -561,7 +547,9 @@ export default function HomePage() {
 
                 <div className="relative z-10 w-full flex flex-col lg:flex-row lg:items-center justify-between gap-6 lg:gap-8">
                   <h3 className="font-sans text-2xl sm:text-3xl lg:text-[36px] font-bold text-white tracking-tight leading-tight max-w-xl drop-shadow-[0_3px_14px_rgba(0,31,63,0.9)]">
-                    <span className="font-normal text-[#7FB3D5]">Mari Jelajahi Dinamika Geosfer Bersama </span>
+                    <span className="font-normal text-[#7FB3D5]">
+                      {t("Mari Jelajahi Dinamika Geosfer Bersama ", "Explore Geosphere Dynamics Together With ")}
+                    </span>
                     <span className="block sm:inline">{appConfig.targetSchool.name} &amp; UNESA</span>
                   </h3>
                   <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 shrink-0">
@@ -603,7 +591,7 @@ export default function HomePage() {
                         }}
                         aria-hidden="true"
                       />
-                      <span>Akses Ruang Belajar</span>
+                      <span>{t("Akses Ruang Belajar", "Access Learning Space")}</span>
                     </Link>
                   </div>
                 </div>

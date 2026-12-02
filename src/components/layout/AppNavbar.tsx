@@ -45,7 +45,7 @@ export function AppNavbar({ onSectionClick, activeSection }: AppNavbarProps) {
             className="group inline-flex flex-col font-sans tracking-wide transition-opacity hover:opacity-85"
           >
             <span className="font-bold text-black text-base sm:text-lg leading-tight">
-              MMI Geografi <span className="font-normal text-black">Kelas X</span>
+              {t("MMI Geografi", "MMI Geography")} <span className="font-normal text-black">{t("Kelas X", "Grade X")}</span>
             </span>
             <span className="text-[11px] text-black/80 font-medium leading-none mt-0.5">
               {appConfig.targetSchool.name}
@@ -107,11 +107,11 @@ export function AppNavbar({ onSectionClick, activeSection }: AppNavbarProps) {
                 onClick={() => setLangMenuOpen(!langMenuOpen)}
                 className="group w-9 h-9 sm:w-10 sm:h-10 rounded-full border flex items-center justify-center transition-all duration-200 cursor-pointer shadow-sm select-none hover:scale-105 active:scale-95 bg-[#EAEDED]/60 hover:bg-[#EAEDED] border-black/15"
                 aria-expanded={langMenuOpen}
-                aria-label="Pilih Bahasa"
-                title="Pilih Bahasa"
+                aria-label={t("Pilih Bahasa", "Select Language")}
+                title={t("Pilih Bahasa", "Select Language")}
               >
                 <img
-                  alt="Pilih Bahasa"
+                  alt={t("Pilih Bahasa", "Select Language")}
                   width="20"
                   height="20"
                   className="w-5 h-5 object-contain transition-transform duration-200 brightness-0"
