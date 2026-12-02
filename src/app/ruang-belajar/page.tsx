@@ -1750,8 +1750,8 @@ export default function RuangBelajarPage() {
                   <X className="w-4 h-4" />
                 </button>
 
-                {/* Kop Surat Resmi SMA Negeri 1 Mejayan (Rapat & Terpusat di Tengah) */}
-                <div className="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-8 border-b-2 border-[#0B2347] pb-3 px-6">
+                {/* Kop Surat Resmi SMA Negeri 1 Mejayan (Rata Kiri Rapat) */}
+                <div className="flex flex-col md:flex-row items-start md:items-center justify-start gap-4 md:gap-8 border-b-2 border-[#0B2347] pb-3 px-2">
                   <div className="flex items-center gap-3.5">
                     <img
                       src="/images/logo-sman1-mejayan.jpg"
