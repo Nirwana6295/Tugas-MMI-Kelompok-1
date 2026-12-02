@@ -1711,8 +1711,11 @@ export default function RuangBelajarPage() {
         const allSixDone = completedScores.length === geosferChapters.length;
 
         return (
-          <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-            <div className="bg-[#FDFBF5] rounded-xl max-w-5xl w-full p-4 sm:p-6 shadow-2xl relative my-4 overflow-hidden">
+          <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto print:p-0 print:bg-white">
+            <div
+              id="printable-certificate"
+              className="bg-[#FDFBF5] rounded-xl max-w-5xl w-full p-4 sm:p-6 shadow-2xl relative my-4 overflow-hidden print:my-0 print:rounded-none"
+            >
               {/* Hologram / Watermark Transparan Logo SMAN 1 Mejayan di Tengah Belakang */}
               <img
                 src="/images/logo-sman1-mejayan.jpg"
@@ -1783,7 +1786,7 @@ export default function RuangBelajarPage() {
                   </div>
                 </div>
 
-                {/* Judul Sertifikat & Segel Medali Emas */}
+                {/* Judul Sertifikat (Bersih Tanpa Segel Medali) */}
                 <div className="relative flex items-center justify-center pt-1">
                   <div className="text-center space-y-1.5">
                     <h2 className="font-serif text-2xl sm:text-3xl font-bold tracking-[0.12em] text-[#0B2347] uppercase">
@@ -1791,27 +1794,6 @@ export default function RuangBelajarPage() {
                     </h2>
                     <div className="inline-block border-2 border-[#0B2347] px-5 py-0.5 text-[11px] font-bold tracking-[0.18em] text-[#0B2347] uppercase bg-[#FDFBF5]">
                       EVALUASI DINAMIKA GEOSFER • LEVEL KOGNITIF C4
-                    </div>
-                  </div>
-
-                  {/* Gold Scalloped Seal + Navy Ribbons (Kanan Atas) */}
-                  <div className="hidden sm:flex flex-col items-center absolute right-2 top-0">
-                    <div className="relative flex flex-col items-center">
-                      <div className="w-14 h-14 rounded-full bg-gradient-to-br from-[#F6DF83] via-[#D4AF37] to-[#9E7B16] p-1 shadow-md flex items-center justify-center relative z-10">
-                        <div className="w-full h-full rounded-full bg-[#0B2347] border-2 border-[#F6DF83] flex flex-col items-center justify-center text-center">
-                          <span className="text-[7px] font-bold tracking-wider text-[#F6DF83] uppercase">
-                            NILAI
-                          </span>
-                          <span className="text-sm font-extrabold text-white leading-none">
-                            {avgScore}
-                          </span>
-                          <span className="text-[6px] text-[#F6DF83] uppercase">C4</span>
-                        </div>
-                      </div>
-                      <div className="flex gap-1.5 -mt-2 z-0">
-                        <div className="w-3 h-5 bg-[#0B2347] -rotate-12 rounded-b-sm" />
-                        <div className="w-3 h-5 bg-[#0B2347] rotate-12 rounded-b-sm" />
-                      </div>
                     </div>
                   </div>
                 </div>
@@ -1880,7 +1862,7 @@ export default function RuangBelajarPage() {
                     className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#0B2347] text-white text-xs font-bold hover:bg-[#005A8D] cursor-pointer shadow-md"
                   >
                     <Printer className="w-4 h-4" />
-                    <span>{t("Cetak / Simpan PDF Sertifikat (Landscape)", "Print / Save Landscape Certificate PDF")}</span>
+                    <span>{t("Cetak / Simpan PDF Sertifikat (F4 - 1 Halaman)", "Print / Save F4 Certificate PDF (1 Page)")}</span>
                   </button>
                 </div>
               </div>
