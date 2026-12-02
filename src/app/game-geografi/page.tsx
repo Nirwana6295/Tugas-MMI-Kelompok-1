@@ -7,244 +7,157 @@ import { useLanguage } from "@/context/LanguageContext";
 import {
   Gamepad2,
   Trophy,
-  Timer,
-  Flame,
   RotateCcw,
-  Sparkles,
   CheckCircle2,
   Compass,
-  Zap,
+  Layers,
+  Star,
 } from "lucide-react";
 
-interface BlitzQuestion {
-  prompt: string;
-  options: string[];
-  answer: string;
-  sphere: string;
+type SphereKey = "Litosfer" | "Pedosfer" | "Atmosfer" | "Hidrosfer" | "Biosfer" | "Antroposfer";
+
+interface SortItem {
+  id: string;
+  label: string;
+  sphere: SphereKey;
 }
 
-const blitzPool: BlitzQuestion[] = [
-  {
-    prompt: "Lempeng samudra (SiMa ±3,0 g/cm³) menunjam ke bawah lempeng benua membentuk palung di selatan Jawa. Proses ini disebut...",
-    options: ["Subduksi", "Divergen", "Transform", "Orogenesa"],
-    answer: "Subduksi",
-    sphere: "Litosfer",
-  },
-  {
-    prompt: "Patahan aktif yang membelah Pulau Sumatra dari Aceh hingga Teluk Semangko adalah...",
-    options: ["Sesar Semangko", "Sesar Lembang", "Sesar Palu-Koro", "Sesar Opak"],
-    answer: "Sesar Semangko",
-    sphere: "Litosfer",
-  },
-  {
-    prompt: "Gejala pascavulkanik berupa semburan air panas berkala di Sukabumi dikenal sebagai...",
-    options: ["Geiser Cisolok", "Solfatar Bromo", "Mofet Dieng", "Kaldera Toba"],
-    answer: "Geiser Cisolok",
-    sphere: "Litosfer",
-  },
-  {
-    prompt: "Horizon tanah yang paling kaya akan humus dan bahan organik permukaan adalah...",
-    options: ["Horizon O & A", "Horizon B", "Horizon C", "Horizon R"],
-    answer: "Horizon O & A",
-    sphere: "Pedosfer",
-  },
-  {
-    prompt: "Tanah subur di lereng Gunung Merapi yang terbentuk dari pelapukan abu vulkanik disebut...",
-    options: ["Andosol / Vulkanik", "Organosol / Gambut", "Podsolik", "Mediteran Karst"],
-    answer: "Andosol / Vulkanik",
-    sphere: "Pedosfer",
-  },
-  {
-    prompt: "Metode konservasi vegetatif di bibir terasering untuk mengikat agregat tanah menggunakan tanaman...",
-    options: ["Rumput Vetiver", "Eceng Gondok", "Teratai Rawa", "Lumut Kerak"],
-    answer: "Rumput Vetiver",
-    sphere: "Pedosfer",
-  },
-  {
-    prompt: "Lapisan atmosfer tempat terjadinya awan, hujan, dan badai petir adalah...",
-    options: ["Troposfer", "Stratosfer", "Mesosfer", "Termosfer"],
-    answer: "Troposfer",
-    sphere: "Atmosfer",
-  },
-  {
-    prompt: "Angin yang bertiup dari Benua Australia menuju Asia pada April–Oktober dan memicu musim kemarau di Jawa Timur adalah...",
-    options: ["Angin Muson Timur", "Angin Muson Barat", "Angin Fohn", "Angin Darat"],
-    answer: "Angin Muson Timur",
-    sphere: "Atmosfer",
-  },
-  {
-    prompt: "Pembangkit Listrik Tenaga Hibrid (PLTH) angin dan surya di pesisir DIY terletak di...",
-    options: ["Pantai Pandansimo", "Pantai Parangtritis", "Pantai Kuta", "Pantai Anyer"],
-    answer: "Pantai Pandansimo",
-    sphere: "Atmosfer",
-  },
-  {
-    prompt: "Batas Zona Ekonomi Eksklusif (ZEE) Indonesia menurut UNCLOS 1982 diukur sejauh...",
-    options: ["200 mil laut", "12 mil laut", "24 mil laut", "350 mil laut"],
-    answer: "200 mil laut",
-    sphere: "Hidrosfer",
-  },
-  {
-    prompt: "Danau kawah tiga warna di Pulau Flores yang termasuk tipe danau vulkanik adalah...",
-    options: ["Danau Kelimutu", "Danau Singkarak", "Danau Poso", "Rawa Pening"],
-    answer: "Danau Kelimutu",
-    sphere: "Hidrosfer",
-  },
-  {
-    prompt: "Pola aliran sungai yang menyebar menjauhi puncak kerucut gunung api disebut...",
-    options: ["Radial Sentrifugal", "Dendritik", "Trellis", "Rektangular"],
-    answer: "Radial Sentrifugal",
-    sphere: "Hidrosfer",
-  },
-  {
-    prompt: "Garis khayal yang memisahkan fauna tipe Asiatis (Paparan Sunda) dengan fauna Peralihan (Wallacea) adalah...",
-    options: ["Garis Wallace", "Garis Weber", "Garis Khatulistiwa", "Garis Lintang"],
-    answer: "Garis Wallace",
-    sphere: "Biosfer",
-  },
-  {
-    prompt: "Menurut Junghuhn, ketinggian 600–1.500 mdpl (kopi, teh, kina) termasuk dalam zona...",
-    options: ["Zona Sedang", "Zona Panas", "Zona Sejuk", "Zona Dingin"],
-    answer: "Zona Sedang",
-    sphere: "Biosfer",
-  },
-  {
-    prompt: "Studi kasus rehabilitasi hutan mangrove di Sulawesi Tengah dalam buku IPS Kelas X berlokasi di...",
-    options: ["Desa Lalombi, Donggala", "Desa Banaran, Ponorogo", "Rungkut, Surabaya", "Mejayan, Madiun"],
-    answer: "Desa Lalombi, Donggala",
-    sphere: "Biosfer",
-  },
-  {
-    prompt: "Menurut UU No. 26 Tahun 2007, proporsi minimal Ruang Terbuka Hijau (RTH) di wilayah kota adalah...",
-    options: ["30%", "10%", "20%", "50%"],
-    answer: "30%",
-    sphere: "Antroposfer",
-  },
-  {
-    prompt: "Kawasan aglomerasi industri manufaktur terkenal di Surabaya bagian tenggara adalah...",
-    options: ["Rungkut (SIER)", "Cikarang", "Cilegon", "Batamindo"],
-    answer: "Rungkut (SIER)",
-    sphere: "Antroposfer",
-  },
-  {
-    prompt: "Pekerja yang tinggal di Caruban/Mejayan dan pulang-pergi harian bekerja ke Kota Madiun disebut...",
-    options: ["Komuter (Penglaju)", "Transmigran", "Urbanisan Permanen", "Emigran"],
-    answer: "Komuter (Penglaju)",
-    sphere: "Antroposfer",
-  },
+const sortItemsData: SortItem[] = [
+  { id: "s1", label: "Subduksi Lempeng Indo-Australia & Palung Jawa", sphere: "Litosfer" },
+  { id: "s2", label: "Patahan Aktif Sesar Semangko & Sesar Lembang", sphere: "Litosfer" },
+  { id: "s3", label: "Tanah Vulkanik Andosol di Lereng Merapi", sphere: "Pedosfer" },
+  { id: "s4", label: "Konservasi Terasering & Rumput Vetiver", sphere: "Pedosfer" },
+  { id: "s5", label: "Angin Muson Timur Pemicu Kemarau Jawa Timur", sphere: "Atmosfer" },
+  { id: "s6", label: "Lapisan Ozon (O₃) Penyerap Sinar UV Stratosfer", sphere: "Atmosfer" },
+  { id: "s7", label: "Batas ZEE 200 Mil Laut Menurut UNCLOS 1982", sphere: "Hidrosfer" },
+  { id: "s8", label: "Danau Kawah Tiga Warna Kelimutu, Flores", sphere: "Hidrosfer" },
+  { id: "s9", label: "Garis Wallace & Weber Pembatas Fauna Nusantara", sphere: "Biosfer" },
+  { id: "s10", label: "Rehabilitasi Mangrove Desa Lalombi, Donggala", sphere: "Biosfer" },
+  { id: "s11", label: "Aglomerasi Kawasan Industri Rungkut (SIER)", sphere: "Antroposfer" },
+  { id: "s12", label: "Kewajiban Ruang Terbuka Hijau 30% (UU 26/2007)", sphere: "Antroposfer" },
 ];
 
-interface MatchPair {
-  id: string;
-  phenomenon: string;
-  concept: string;
+const sphereBuckets: SphereKey[] = [
+  "Litosfer",
+  "Pedosfer",
+  "Atmosfer",
+  "Hidrosfer",
+  "Biosfer",
+  "Antroposfer",
+];
+
+interface MemoryCard {
+  uid: string;
+  pairId: string;
+  text: string;
+  kind: "fenomena" | "konsep";
 }
 
-const matchPairsData: MatchPair[] = [
-  { id: "1", phenomenon: "Gumuk Pasir Parangtritis", concept: "Litosfer • Sedimentasi Aeolis" },
-  { id: "2", phenomenon: "Tanah Andosol Lereng Merapi", concept: "Pedosfer • Pelapukan Abu Vulkanik" },
-  { id: "3", phenomenon: "Angin Muson Timur (Agustus)", concept: "Atmosfer • Puncak Kemarau Jatim" },
-  { id: "4", phenomenon: "ZEE 200 Mil Laut (UNCLOS)", concept: "Hidrosfer • Hak Berdaulat Maritim" },
-  { id: "5", phenomenon: "Anoa & Maleo di Sulawesi", concept: "Biosfer • Zona Peralihan Wallacea" },
-  { id: "6", phenomenon: "Kawasan Industri Rungkut SIER", concept: "Antroposfer • Aglomerasi Industri" },
+const memoryPairs = [
+  { pairId: "m1", fenomena: "Gumuk Pasir Parangtritis", konsep: "Sedimentasi Aeolis (Litosfer)" },
+  { pairId: "m2", fenomena: "Horizon O & A Tanah", konsep: "Lapisan Humus Subur (Pedosfer)" },
+  { pairId: "m3", fenomena: "PLTH Pantai Pandansimo", konsep: "Energi Angin Pesisir (Atmosfer)" },
+  { pairId: "m4", fenomena: "Banjir Koridor Bogor–Jakarta", konsep: "Dinamika DAS Ciliwung (Hidrosfer)" },
+  { pairId: "m5", fenomena: "Zonasi Ketinggian Junghuhn", konsep: "Kopi–Teh 600–1.500 m (Biosfer)" },
+  { pairId: "m6", fenomena: "Penglaju Caruban–Madiun", konsep: "Mobilitas Komuter (Antroposfer)" },
 ];
 
 export default function GameGeografiPage() {
   const { t } = useLanguage();
-  const [gameMode, setGameMode] = useState<"blitz" | "match">("blitz");
+  const [gameMode, setGameMode] = useState<"sort" | "memory">("sort");
 
-  // Blitz State
-  const [blitzPlaying, setBlitzPlaying] = useState(false);
-  const [blitzTimeLeft, setBlitzTimeLeft] = useState(60);
-  const [blitzScore, setBlitzScore] = useState(0);
-  const [blitzStreak, setBlitzStreak] = useState(0);
-  const [blitzIndex, setBlitzIndex] = useState(0);
-  const [blitzQuestions, setBlitzQuestions] = useState<BlitzQuestion[]>(blitzPool);
-  const [blitzBestScore, setBlitzBestScore] = useState(0);
-  const [blitzFeedback, setBlitzFeedback] = useState<"correct" | "wrong" | null>(null);
+  // Mode 1: Klasifikasi 6 Sfera (Adil: 12 kartu, 10 poin per kartu benar, maks 120 poin)
+  const [deck, setDeck] = useState<SortItem[]>([]);
+  const [deckIndex, setDeckIndex] = useState(0);
+  const [sortScore, setSortScore] = useState(0);
+  const [sortCorrect, setSortCorrect] = useState(0);
+  const [sortFeedback, setSortFeedback] = useState<string | null>(null);
+  const [bestSortScore, setBestSortScore] = useState(0);
 
-  // Match State
-  const [selectedPhenomenon, setSelectedPhenomenon] = useState<string | null>(null);
-  const [matchedIds, setMatchedIds] = useState<string[]>([]);
-  const [matchMoves, setMatchMoves] = useState(0);
-  const [shuffledConcepts, setShuffledConcepts] = useState<MatchPair[]>([]);
+  // Mode 2: Kartu Memori Flip 6 Sfera
+  const [cards, setCards] = useState<MemoryCard[]>([]);
+  const [flippedUids, setFlippedUids] = useState<string[]>([]);
+  const [matchedPairIds, setMatchedPairIds] = useState<string[]>([]);
+  const [memoryMoves, setMemoryMoves] = useState(0);
+
+  const initSortGame = () => {
+    setDeck([...sortItemsData].sort(() => Math.random() - 0.5));
+    setDeckIndex(0);
+    setSortScore(0);
+    setSortCorrect(0);
+    setSortFeedback(null);
+  };
+
+  const initMemoryGame = () => {
+    const raw: MemoryCard[] = [];
+    memoryPairs.forEach((p) => {
+      raw.push({ uid: `${p.pairId}-a`, pairId: p.pairId, text: p.fenomena, kind: "fenomena" });
+      raw.push({ uid: `${p.pairId}-b`, pairId: p.pairId, text: p.konsep, kind: "konsep" });
+    });
+    setCards(raw.sort(() => Math.random() - 0.5));
+    setFlippedUids([]);
+    setMatchedPairIds([]);
+    setMemoryMoves(0);
+  };
 
   useEffect(() => {
     try {
-      const best = localStorage.getItem("mmi_geo_blitz_best");
-      if (best) setBlitzBestScore(Number(best) || 0);
+      const saved = localStorage.getItem("mmi_geo_sort_best");
+      if (saved) setBestSortScore(Number(saved) || 0);
     } catch {
       // ignore
     }
-    setShuffledConcepts([...matchPairsData].sort(() => Math.random() - 0.5));
+    initSortGame();
+    initMemoryGame();
   }, []);
 
-  useEffect(() => {
-    if (!blitzPlaying) return;
-    if (blitzTimeLeft <= 0) {
-      setBlitzPlaying(false);
-      if (blitzScore > blitzBestScore) {
-        setBlitzBestScore(blitzScore);
+  const handleChooseBucket = (bucket: SphereKey) => {
+    if (deckIndex >= deck.length || sortFeedback) return;
+    const current = deck[deckIndex];
+    const isRight = current.sphere === bucket;
+    const nextScore = isRight ? sortScore + 10 : sortScore;
+    if (isRight) {
+      setSortScore(nextScore);
+      setSortCorrect((prev) => prev + 1);
+      setSortFeedback(`Benar! "${current.label}" termasuk ${current.sphere}.`);
+    } else {
+      setSortFeedback(`Kurang tepat. "${current.label}" seharusnya masuk ${current.sphere}.`);
+    }
+
+    setTimeout(() => {
+      setSortFeedback(null);
+      const nextIdx = deckIndex + 1;
+      setDeckIndex(nextIdx);
+      if (nextIdx >= deck.length && nextScore > bestSortScore) {
+        setBestSortScore(nextScore);
         try {
-          localStorage.setItem("mmi_geo_blitz_best", String(blitzScore));
+          localStorage.setItem("mmi_geo_sort_best", String(nextScore));
         } catch {
           // ignore
         }
       }
+    }, 900);
+  };
+
+  const handleFlipCard = (card: MemoryCard) => {
+    if (flippedUids.length >= 2 || flippedUids.includes(card.uid) || matchedPairIds.includes(card.pairId)) {
       return;
     }
-    const timer = setInterval(() => {
-      setBlitzTimeLeft((prev) => prev - 1);
-    }, 1000);
-    return () => clearInterval(timer);
-  }, [blitzPlaying, blitzTimeLeft, blitzScore, blitzBestScore]);
+    const nextFlipped = [...flippedUids, card.uid];
+    setFlippedUids(nextFlipped);
 
-  const startBlitz = () => {
-    const shuffled = [...blitzPool].sort(() => Math.random() - 0.5).map((q) => ({
-      ...q,
-      options: [...q.options].sort(() => Math.random() - 0.5),
-    }));
-    setBlitzQuestions(shuffled);
-    setBlitzIndex(0);
-    setBlitzScore(0);
-    setBlitzStreak(0);
-    setBlitzTimeLeft(60);
-    setBlitzFeedback(null);
-    setBlitzPlaying(true);
-  };
-
-  const handleBlitzAnswer = (choice: string) => {
-    if (!blitzPlaying) return;
-    const current = blitzQuestions[blitzIndex % blitzQuestions.length];
-    if (choice === current.answer) {
-      const nextStreak = blitzStreak + 1;
-      setBlitzStreak(nextStreak);
-      setBlitzScore((prev) => prev + 10 + Math.min(nextStreak * 2, 10));
-      setBlitzFeedback("correct");
-    } else {
-      setBlitzStreak(0);
-      setBlitzFeedback("wrong");
+    if (nextFlipped.length === 2) {
+      setMemoryMoves((prev) => prev + 1);
+      const [firstUid, secondUid] = nextFlipped;
+      const firstCard = cards.find((c) => c.uid === firstUid);
+      const secondCard = cards.find((c) => c.uid === secondUid);
+      if (firstCard && secondCard && firstCard.pairId === secondCard.pairId) {
+        setMatchedPairIds((prev) => [...prev, firstCard.pairId]);
+        setFlippedUids([]);
+      } else {
+        setTimeout(() => setFlippedUids([]), 750);
+      }
     }
-    setTimeout(() => {
-      setBlitzFeedback(null);
-      setBlitzIndex((prev) => prev + 1);
-    }, 350);
-  };
-
-  const handleSelectConcept = (conceptId: string) => {
-    if (!selectedPhenomenon || matchedIds.includes(conceptId)) return;
-    setMatchMoves((prev) => prev + 1);
-    if (selectedPhenomenon === conceptId) {
-      setMatchedIds((prev) => [...prev, conceptId]);
-    }
-    setSelectedPhenomenon(null);
-  };
-
-  const resetMatch = () => {
-    setMatchedIds([]);
-    setSelectedPhenomenon(null);
-    setMatchMoves(0);
-    setShuffledConcepts([...matchPairsData].sort(() => Math.random() - 0.5));
   };
 
   return (
@@ -264,8 +177,8 @@ export default function GameGeografiPage() {
             </h1>
             <p className="text-xs sm:text-sm text-white/80 leading-relaxed">
               {t(
-                "Uji ketangkasan dan pemahaman konsep 6 Sfera Geosfer melalui tantangan kuis cepat 60 detik atau permainan mencocokkan fenomena geografis Indonesia.",
-                "Test your speed and mastery of the 6 Geospheres through a 60-second blitz challenge or Indonesian geographical concept matching."
+                "Belajar sambil bermain secara adil tanpa kejar-kejaran klik: klasifikasikan 12 fenomena geografis Indonesia ke 6 Sfera atau taklukkan papan Kartu Memori Geosfer.",
+                "Play and learn fairly without button-spamming: classify 12 Indonesian geographical phenomena into the 6 Geospheres or solve the Geosphere Memory Card board."
               )}
             </p>
           </div>
@@ -273,8 +186,8 @@ export default function GameGeografiPage() {
           <div className="flex items-center gap-3 bg-white/10 border border-white/20 rounded-2xl px-5 py-3.5 shrink-0">
             <Trophy className="w-8 h-8 text-amber-400" />
             <div>
-              <p className="text-[11px] text-[#7FB3D5] font-semibold uppercase">{t("Skor Terbaik Blitz", "Blitz High Score")}</p>
-              <p className="text-2xl font-extrabold">{blitzBestScore}</p>
+              <p className="text-[11px] text-[#7FB3D5] font-semibold uppercase">{t("Skor Terbaik Klasifikasi", "Best Classification Score")}</p>
+              <p className="text-2xl font-extrabold">{bestSortScore} / 120</p>
             </div>
           </div>
         </section>
@@ -284,224 +197,176 @@ export default function GameGeografiPage() {
           <div className="inline-flex p-1.5 rounded-full bg-white border border-[#7FB3D5]/50 shadow-sm">
             <button
               type="button"
-              onClick={() => setGameMode("blitz")}
+              onClick={() => setGameMode("sort")}
               className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer ${
-                gameMode === "blitz" ? "bg-[#001F3F] text-white shadow-sm" : "text-black/75 hover:text-black"
+                gameMode === "sort" ? "bg-[#001F3F] text-white shadow-sm" : "text-black/75 hover:text-black"
               }`}
             >
-              <Zap className="w-4 h-4" />
-              <span>{t("Tebak Cepat 60 Detik", "60-Second Blitz")}</span>
+              <Layers className="w-4 h-4" />
+              <span>{t("Klasifikasi 6 Sfera (Skor Adil 0–120)", "6-Sphere Classification (0–120)")}</span>
             </button>
             <button
               type="button"
-              onClick={() => setGameMode("match")}
+              onClick={() => setGameMode("memory")}
               className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer ${
-                gameMode === "match" ? "bg-[#001F3F] text-white shadow-sm" : "text-black/75 hover:text-black"
+                gameMode === "memory" ? "bg-[#001F3F] text-white shadow-sm" : "text-black/75 hover:text-black"
               }`}
             >
               <Compass className="w-4 h-4" />
-              <span>{t("Cocokkan Fenomena Geosfer", "Match Geosphere Concepts")}</span>
+              <span>{t("Kartu Memori Geosfer", "Geosphere Memory Cards")}</span>
             </button>
           </div>
         </div>
 
-        {/* MODE 1: BLITZ */}
-        {gameMode === "blitz" && (
-          <section className="rounded-3xl bg-white border border-[#7FB3D5]/50 p-6 sm:p-10 shadow-sm">
-            {!blitzPlaying ? (
-              <div className="text-center space-y-5 max-w-lg mx-auto py-4">
-                <div className="w-16 h-16 rounded-2xl bg-[#EBF5FB] text-[#005A8D] flex items-center justify-center mx-auto">
-                  <Sparkles className="w-8 h-8" />
+        {/* MODE 1: KLASIFIKASI 6 SFERA */}
+        {gameMode === "sort" && (
+          <section className="rounded-3xl bg-white border border-[#7FB3D5]/50 p-6 sm:p-10 shadow-sm space-y-6">
+            {deckIndex >= deck.length && deck.length > 0 ? (
+              <div className="text-center space-y-4 py-6 max-w-md mx-auto">
+                <CheckCircle2 className="w-16 h-16 text-emerald-600 mx-auto" />
+                <h2 className="text-2xl font-extrabold text-[#001F3F]">
+                  {t("Permainan Selesai!", "Game Completed!")}
+                </h2>
+                <p className="text-sm text-black/80">
+                  {t(
+                    `Anda mengklasifikasikan ${sortCorrect} dari ${deck.length} fenomena dengan benar.`,
+                    `You classified ${sortCorrect} out of ${deck.length} phenomena correctly.`
+                  )}
+                </p>
+                <div className="inline-block px-6 py-3 rounded-2xl bg-[#001F3F] text-white text-2xl font-extrabold">
+                  Skor Akhir: {sortScore} / 120
                 </div>
-                {blitzTimeLeft === 0 ? (
-                  <>
-                    <h2 className="text-2xl font-extrabold text-[#001F3F]">
-                      {t("Waktu Habis! Skor Akhir Anda:", "Time's Up! Your Final Score:")} {blitzScore}
-                    </h2>
-                    <p className="text-sm text-black/75">
-                      {blitzScore >= 100
-                        ? t("Hebat! Penguasaan konsep 6 Sfera Geosfer Anda sangat cepat dan akurat.", "Awesome! Your 6-Geosphere mastery is fast and accurate.")
-                        : t("Bagus! Coba mainkan lagi untuk mencetak rekor baru.", "Nice try! Play again to set a new high score.")}
-                    </p>
-                  </>
-                ) : (
-                  <>
-                    <h2 className="text-2xl font-extrabold text-[#001F3F]">
-                      {t("Siap Tantangan Geosfer 60 Detik?", "Ready for the 60-Second Geosphere Blitz?")}
-                    </h2>
-                    <p className="text-sm text-black/75">
-                      {t(
-                        "Jawab sebanyak mungkin soal cepat seputar Litosfer, Pedosfer, Atmosfer, Hidrosfer, Biosfer, dan Antroposfer dalam 60 detik. Jawaban beruntun memberi bonus kombo!",
-                        "Answer as many rapid-fire questions across all 6 Geospheres in 60 seconds. Consecutive streaks earn combo bonuses!"
-                      )}
-                    </p>
-                  </>
-                )}
-                <button
-                  type="button"
-                  onClick={startBlitz}
-                  className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-[#001F3F] hover:bg-[#005A8D] text-white text-sm font-bold shadow-md transition-all cursor-pointer"
-                >
-                  <Zap className="w-4 h-4" />
-                  <span>{blitzTimeLeft === 0 ? t("Main Lagi", "Play Again") : t("Mulai Permainan", "Start Game")}</span>
-                </button>
+                <div>
+                  <button
+                    type="button"
+                    onClick={initSortGame}
+                    className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#005A8D] hover:bg-[#003B5C] text-white text-xs sm:text-sm font-bold cursor-pointer shadow-md"
+                  >
+                    <RotateCcw className="w-4 h-4" />
+                    <span>{t("Mainkan Ulang", "Play Again")}</span>
+                  </button>
+                </div>
               </div>
-            ) : (
+            ) : deck.length > 0 ? (
               <div className="space-y-6">
-                {/* HUD */}
-                <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#7FB3D5]/40">
-                  <div className="flex items-center gap-2">
-                    <span className="px-3 py-1 rounded-full bg-[#EBF5FB] text-[#005A8D] text-xs font-bold uppercase">
-                      {blitzQuestions[blitzIndex % blitzQuestions.length].sphere}
-                    </span>
-                    {blitzStreak >= 2 && (
-                      <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">
-                        <Flame className="w-3.5 h-3.5" />
-                        <span>Kombo ×{blitzStreak}</span>
-                      </span>
-                    )}
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <span className="px-4 py-1.5 rounded-full bg-[#F4F9FC] border border-[#7FB3D5]/50 text-xs font-bold text-[#001F3F]">
-                      Skor: {blitzScore}
-                    </span>
-                    <span
-                      className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full font-mono text-xs font-bold ${
-                        blitzTimeLeft <= 10 ? "bg-rose-600 text-white animate-pulse" : "bg-[#001F3F] text-white"
-                      }`}
-                    >
-                      <Timer className="w-3.5 h-3.5" />
-                      <span>{blitzTimeLeft}s</span>
-                    </span>
-                  </div>
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#7FB3D5]/40 text-xs font-bold">
+                  <span className="text-[#005A8D]">
+                    {t("Kartu", "Card")} {deckIndex + 1} / {deck.length}
+                  </span>
+                  <span className="px-3.5 py-1 rounded-full bg-[#001F3F] text-white">
+                    Skor: {sortScore} / 120
+                  </span>
                 </div>
 
-                {/* Question */}
-                <h3 className="text-lg sm:text-xl font-bold text-[#001F3F] leading-snug">
-                  {blitzQuestions[blitzIndex % blitzQuestions.length].prompt}
-                </h3>
+                {/* Active Phenomenon Card */}
+                <div className="rounded-2xl bg-[#F4F9FC] border-2 border-[#7FB3D5]/60 p-6 text-center space-y-2">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#005A8D]">
+                    {t("Termasuk Sfera Manakah Fenomena Ini?", "Which Geosphere Does This Phenomenon Belong To?")}
+                  </p>
+                  <h3 className="text-lg sm:text-2xl font-extrabold text-[#001F3F]">
+                    {deck[deckIndex].label}
+                  </h3>
+                  {sortFeedback && (
+                    <p className="text-xs sm:text-sm font-bold text-[#005A8D] pt-1">
+                      {sortFeedback}
+                    </p>
+                  )}
+                </div>
 
-                {/* Options */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {blitzQuestions[blitzIndex % blitzQuestions.length].options.map((opt) => (
+                {/* 6 Sphere Buckets */}
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                  {sphereBuckets.map((bucket) => (
                     <button
-                      key={opt}
+                      key={bucket}
                       type="button"
-                      onClick={() => handleBlitzAnswer(opt)}
-                      className={`p-4 rounded-2xl border text-left text-sm font-semibold transition-all cursor-pointer ${
-                        blitzFeedback === "correct" && opt === blitzQuestions[blitzIndex % blitzQuestions.length].answer
-                          ? "bg-emerald-100 border-emerald-500 text-emerald-900"
-                          : "bg-[#F8FBFD] hover:bg-[#EBF5FB] border-[#7FB3D5]/60 text-[#001F3F]"
-                      }`}
+                      disabled={Boolean(sortFeedback)}
+                      onClick={() => handleChooseBucket(bucket)}
+                      className="p-4 rounded-2xl border border-[#7FB3D5]/60 bg-white hover:bg-[#001F3F] hover:text-white text-[#001F3F] font-bold text-sm transition-all cursor-pointer shadow-sm disabled:opacity-60"
                     >
-                      {opt}
+                      {bucket}
                     </button>
                   ))}
                 </div>
               </div>
-            )}
+            ) : null}
           </section>
         )}
 
-        {/* MODE 2: MATCH */}
-        {gameMode === "match" && (
+        {/* MODE 2: KARTU MEMORI FLIP */}
+        {gameMode === "memory" && (
           <section className="rounded-3xl bg-white border border-[#7FB3D5]/50 p-6 sm:p-8 shadow-sm space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#7FB3D5]/40">
               <div>
                 <h2 className="text-lg font-bold text-[#001F3F]">
-                  {t("Pasangkan Fenomena Nusantara dengan Sfera & Konsepnya", "Match Indonesian Phenomena to Their Geosphere Concepts")}
+                  {t("Kartu Memori Fenomena & Konsep 6 Sfera", "6-Sphere Memory Card Board")}
                 </h2>
                 <p className="text-xs text-black/70">
-                  {t("Klik satu kartu fenomena di kiri, lalu klik pasangan konsepnya di kanan.", "Click a phenomenon card on the left, then click its matching concept on the right.")}
+                  {t("Buka 2 kartu yang saling berpasangan antara fenomena Nusantara dan konsep geosfernya.", "Flip 2 matching cards pairing Indonesian phenomena with their geosphere concepts.")}
                 </p>
               </div>
               <div className="flex items-center gap-3">
                 <span className="text-xs font-bold px-3 py-1.5 rounded-full bg-[#EBF5FB] text-[#005A8D]">
-                  {matchedIds.length}/{matchPairsData.length} Cocok • {matchMoves} Langkah
+                  {matchedPairIds.length}/{memoryPairs.length} Pasang • {memoryMoves} Langkah
                 </span>
                 <button
                   type="button"
-                  onClick={resetMatch}
+                  onClick={initMemoryGame}
                   className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#001F3F] text-white text-xs font-semibold hover:bg-[#005A8D] cursor-pointer"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
-                  <span>{t("Ulang", "Reset")}</span>
+                  <span>{t("Acak Ulang", "Shuffle")}</span>
                 </button>
               </div>
             </div>
 
-            {matchedIds.length === matchPairsData.length ? (
-              <div className="text-center py-8 space-y-4">
-                <CheckCircle2 className="w-14 h-14 text-emerald-600 mx-auto" />
+            {matchedPairIds.length === memoryPairs.length ? (
+              <div className="text-center py-8 space-y-3">
+                <div className="flex items-center justify-center gap-1 text-amber-400">
+                  <Star className="w-8 h-8 fill-amber-400" />
+                  <Star className={`w-8 h-8 ${memoryMoves <= 12 ? "fill-amber-400" : "text-slate-300"}`} />
+                  <Star className={`w-8 h-8 ${memoryMoves <= 8 ? "fill-amber-400" : "text-slate-300"}`} />
+                </div>
                 <h3 className="text-2xl font-extrabold text-[#001F3F]">
-                  {t("Sempurna! Semua Pasangan Geosfer Terhubung", "Perfect! All Geosphere Pairs Matched")}
+                  {t("Luar Biasa! Semua 6 Pasangan Ditemukan", "Awesome! All 6 Pairs Matched")}
                 </h3>
                 <p className="text-sm text-black/75">
-                  {t(`Diselesaikan dalam ${matchMoves} langkah.`, `Completed in ${matchMoves} moves.`)}
+                  {t(`Selesai dalam ${memoryMoves} langkah.`, `Completed in ${memoryMoves} moves.`)}
                 </p>
                 <button
                   type="button"
-                  onClick={resetMatch}
+                  onClick={initMemoryGame}
                   className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#001F3F] text-white text-xs font-bold hover:bg-[#005A8D] cursor-pointer"
                 >
                   <RotateCcw className="w-4 h-4" />
-                  <span>{t("Mainkan Lagi", "Play Again")}</span>
+                  <span>{t("Main Lagi", "Play Again")}</span>
                 </button>
               </div>
             ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="space-y-2.5">
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#005A8D]">
-                    {t("1. Fenomena Geografis", "1. Geographical Phenomenon")}
-                  </p>
-                  {matchPairsData.map((p) => {
-                    const isMatched = matchedIds.includes(p.id);
-                    const isSelected = selectedPhenomenon === p.id;
-                    return (
-                      <button
-                        key={p.id}
-                        type="button"
-                        disabled={isMatched}
-                        onClick={() => setSelectedPhenomenon(p.id)}
-                        className={`w-full p-3.5 rounded-2xl border text-left text-xs sm:text-sm font-bold transition-all ${
-                          isMatched
-                            ? "bg-emerald-50 border-emerald-400 text-emerald-800 opacity-75 cursor-default"
-                            : isSelected
-                            ? "bg-[#001F3F] border-[#001F3F] text-white shadow-md cursor-pointer"
-                            : "bg-[#F8FBFD] border-[#7FB3D5]/50 text-[#001F3F] hover:bg-[#EBF5FB] cursor-pointer"
-                        }`}
-                      >
-                        {p.phenomenon}
-                      </button>
-                    );
-                  })}
-                </div>
-
-                <div className="space-y-2.5">
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#005A8D]">
-                    {t("2. Sfera & Konsep Utama", "2. Sphere & Core Concept")}
-                  </p>
-                  {shuffledConcepts.map((c) => {
-                    const isMatched = matchedIds.includes(c.id);
-                    return (
-                      <button
-                        key={c.id}
-                        type="button"
-                        disabled={isMatched || !selectedPhenomenon}
-                        onClick={() => handleSelectConcept(c.id)}
-                        className={`w-full p-3.5 rounded-2xl border text-left text-xs sm:text-sm font-semibold transition-all ${
-                          isMatched
-                            ? "bg-emerald-50 border-emerald-400 text-emerald-800 opacity-75 cursor-default"
-                            : selectedPhenomenon
-                            ? "bg-white border-[#005A8D]/60 text-[#001F3F] hover:bg-[#EBF5FB] cursor-pointer"
-                            : "bg-[#F4F9FC] border-[#7FB3D5]/40 text-black/60 cursor-not-allowed"
-                        }`}
-                      >
-                        {c.concept}
-                      </button>
-                    );
-                  })}
-                </div>
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+                {cards.map((card) => {
+                  const isFlipped = flippedUids.includes(card.uid) || matchedPairIds.includes(card.pairId);
+                  const isMatched = matchedPairIds.includes(card.pairId);
+                  return (
+                    <button
+                      key={card.uid}
+                      type="button"
+                      onClick={() => handleFlipCard(card)}
+                      className={`min-h-[110px] p-3.5 rounded-2xl border-2 text-center flex items-center justify-center transition-all cursor-pointer ${
+                        isMatched
+                          ? "bg-emerald-50 border-emerald-400 text-emerald-900"
+                          : isFlipped
+                          ? "bg-white border-[#005A8D] text-[#001F3F] shadow-md"
+                          : "bg-[#001F3F] border-[#001F3F] text-white hover:bg-[#003B5C]"
+                      }`}
+                    >
+                      {isFlipped ? (
+                        <span className="text-xs font-bold leading-snug">{card.text}</span>
+                      ) : (
+                        <Compass className="w-7 h-7 text-[#7FB3D5]" />
+                      )}
+                    </button>
+                  );
+                })}
               </div>
             )}
           </section>

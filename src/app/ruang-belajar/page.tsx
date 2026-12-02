@@ -1711,107 +1711,130 @@ export default function RuangBelajarPage() {
         const allSixDone = completedScores.length === geosferChapters.length;
 
         return (
-          <div className="fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-            <div className="bg-white rounded-2xl max-w-5xl w-full p-5 sm:p-8 border-[6px] border-[#001F3F] shadow-2xl relative my-4">
-              {/* Inner Ornamental Gold Frame */}
-              <div className="border-2 border-[#C9A227]/70 rounded-xl p-5 sm:p-7 space-y-5 relative">
+          <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+            <div className="bg-[#FDFBF5] rounded-xl max-w-5xl w-full p-4 sm:p-6 shadow-2xl relative my-4 overflow-hidden">
+              {/* Geometric Navy & Gold Corner Accent (Bottom-Left ala Gambar 3) */}
+              <svg
+                viewBox="0 0 260 220"
+                className="pointer-events-none absolute bottom-0 left-0 w-40 sm:w-56 h-auto z-0"
+                aria-hidden="true"
+              >
+                <polygon points="0,40 180,220 0,220" fill="#0B2347" />
+                <polyline points="0,62 158,220" fill="none" stroke="#D4AF37" strokeWidth="3" />
+                <polyline points="0,84 136,220" fill="none" stroke="#D4AF37" strokeWidth="2" />
+                <polygon points="0,120 100,220 0,220" fill="#13386C" />
+              </svg>
+
+              {/* Inner Crisp Gold Frame */}
+              <div className="relative z-10 border-[2px] border-[#C9A227] p-5 sm:p-8 space-y-5">
                 <button
                   type="button"
                   onClick={() => setShowCertificateModal(false)}
-                  className="absolute top-3 right-3 w-8 h-8 rounded-full bg-[#EAEDED] hover:bg-slate-200 flex items-center justify-center text-black cursor-pointer print:hidden"
+                  className="absolute top-3 right-3 w-8 h-8 rounded-full bg-[#001F3F]/10 hover:bg-[#001F3F]/20 flex items-center justify-center text-[#001F3F] cursor-pointer print:hidden"
                   aria-label="Tutup sertifikat"
                 >
                   <X className="w-4 h-4" />
                 </button>
 
-                {/* Kop Surat Resmi SMA Negeri 1 Mejayan */}
-                <div className="flex flex-col sm:flex-row items-center gap-4 border-b-4 border-double border-[#001F3F] pb-4">
+                {/* Kop Surat Resmi SMA Negeri 1 Mejayan + Gold Award Seal */}
+                <div className="flex flex-col sm:flex-row items-center justify-between gap-4 border-b-2 border-[#C9A227]/70 pb-4">
                   <img
                     src="/images/logo-sman1-mejayan.jpg"
                     alt="Logo SMA Negeri 1 Mejayan"
                     className="w-16 h-16 sm:w-20 sm:h-20 object-contain shrink-0"
                   />
                   <div className="text-center flex-1 space-y-0.5">
-                    <p className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-black/80">
+                    <p className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.18em] text-[#0B2347]/80">
                       PEMERINTAH PROVINSI JAWA TIMUR • DINAS PENDIDIKAN
                     </p>
-                    <h3 className="text-lg sm:text-2xl font-extrabold uppercase tracking-wide text-[#001F3F]">
+                    <h3 className="text-lg sm:text-2xl font-extrabold uppercase tracking-wider text-[#0B2347]">
                       SMA NEGERI 1 MEJAYAN
                     </h3>
-                    <p className="text-[10px] sm:text-xs text-black/75">
+                    <p className="text-[10px] sm:text-xs text-[#0B2347]/75">
                       Jl. Panglima Sudirman No. 82, Caruban, Kec. Mejayan, Kab. Madiun, Jawa Timur 63153
                     </p>
                   </div>
-                  <div className="hidden sm:block w-16 shrink-0" aria-hidden="true" />
+
+                  {/* Gold Achievement Seal */}
+                  <div className="hidden sm:flex flex-col items-center justify-center shrink-0">
+                    <div className="w-16 h-16 rounded-full bg-gradient-to-br from-[#F3D979] via-[#D4AF37] to-[#9E7B16] p-1 shadow-md flex items-center justify-center">
+                      <div className="w-full h-full rounded-full bg-[#0B2347] border border-[#F3D979] flex flex-col items-center justify-center text-center px-1">
+                        <span className="text-[8px] font-bold tracking-wider text-[#F3D979] uppercase leading-tight">
+                          TUNTAS
+                        </span>
+                        <span className="text-sm font-extrabold text-white leading-none">
+                          {avgScore}
+                        </span>
+                        <span className="text-[7px] text-[#F3D979] uppercase">GEOSFER</span>
+                      </div>
+                    </div>
+                  </div>
                 </div>
 
-                {/* Judul & Identitas Peserta Didik */}
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-[#F4F9FC] border border-[#7FB3D5]/50 rounded-xl px-5 py-3.5">
-                  <div>
-                    <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#005A8D]">
-                      SERTIFIKAT HASIL EVALUASI DINAMIKA GEOSFER (LEVEL C4)
-                    </p>
-                    <h2 className="text-xl sm:text-2xl font-extrabold text-[#001F3F] mt-0.5">
-                      {studentName}
-                    </h2>
-                    <p className="text-xs text-black/70">
-                      {currentUser?.email || "-"} • Mata Pelajaran Geografi Kelas X (Fase E)
-                    </p>
+                {/* Judul & Penerima Sertifikat */}
+                <div className="text-center space-y-2 pt-1">
+                  <h2 className="font-serif text-2xl sm:text-3xl font-bold tracking-[0.12em] text-[#0B2347] uppercase">
+                    SERTIFIKAT PENCAPAIAN
+                  </h2>
+                  <div className="inline-block border border-[#0B2347] px-5 py-0.5 text-[11px] font-bold tracking-[0.2em] text-[#0B2347] uppercase">
+                    EVALUASI DINAMIKA GEOSFER • LEVEL KOGNITIF C4
                   </div>
-                  <div className="flex items-center gap-3 bg-[#001F3F] text-white px-5 py-2.5 rounded-xl shrink-0">
-                    <div className="text-right">
-                      <p className="text-[10px] text-[#7FB3D5] font-semibold uppercase">
-                        Rata-Rata ({completedScores.length}/6 Sfera)
-                      </p>
-                      <p className="text-xs font-bold">
-                        {allSixDone
-                          ? avgScore >= 75
-                            ? "Sangat Baik (Tuntas C4)"
-                            : "Baik (Selesai)"
-                          : "Proses Evaluasi"}
-                      </p>
-                    </div>
-                    <div className="text-2xl sm:text-3xl font-extrabold px-3.5 py-1 rounded-lg bg-white text-[#001F3F]">
-                      {avgScore}
-                    </div>
-                  </div>
+                  <p className="text-xs text-[#0B2347]/75 pt-1 uppercase tracking-wider">
+                    Diberikan dengan bangga kepada peserta didik:
+                  </p>
+                  <p className="font-serif italic text-2xl sm:text-4xl font-bold text-[#0B2347] border-b-2 border-[#0B2347]/60 inline-block px-8 pb-1">
+                    {studentName}
+                  </p>
+                  <p className="text-xs text-[#0B2347]/75">
+                    {currentUser?.email || "-"} • Kelas X Fase E ({completedScores.length}/6 Sfera Selesai • Predikat:{" "}
+                    <strong>
+                      {allSixDone
+                        ? avgScore >= 75
+                          ? "Sangat Baik"
+                          : "Baik"
+                        : "Dalam Proses"}
+                    </strong>
+                    )
+                  </p>
                 </div>
 
                 {/* Rincian Nilai 6 Sfera (Landscape 6 Kolom) */}
-                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 pt-1">
                   {sphereScores.map((s) => (
                     <div
                       key={s.id}
-                      className="rounded-xl border border-[#7FB3D5]/50 bg-white p-3 text-center shadow-sm"
+                      className="rounded-lg border border-[#C9A227]/60 bg-white/90 p-2.5 text-center shadow-sm"
                     >
                       <p className="text-[10px] font-bold text-[#005A8D] uppercase truncate">{s.name}</p>
-                      <p className="text-2xl font-extrabold text-[#001F3F] mt-1">
+                      <p className="text-xl font-extrabold text-[#0B2347] mt-0.5">
                         {s.score !== null ? s.score : "-"}
                       </p>
-                      <p className="text-[10px] text-black/60 mt-0.5">
-                        {s.score !== null ? `Waktu ${formatDuration(s.duration)}` : "Belum Selesai"}
+                      <p className="text-[10px] text-black/60">
+                        {s.score !== null ? `${formatDuration(s.duration)}` : "Belum"}
                       </p>
                     </div>
                   ))}
                 </div>
 
                 {/* Pengesahan (TTD Dikosongkan untuk Tanda Tangan Langsung Guru) */}
-                <div className="flex flex-col sm:flex-row items-end justify-between gap-6 pt-2">
-                  <div className="text-xs text-black/75 space-y-1 text-center sm:text-left">
-                    <p>
+                <div className="flex flex-col sm:flex-row items-end justify-between gap-6 pt-3">
+                  <div className="text-xs text-[#0B2347]/80 space-y-1 text-center sm:text-left sm:pl-24">
+                    <p className="font-semibold">
                       Madiun, {new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })}
                     </p>
-                    <p className="text-[11px] text-black/60">
-                      Cetak sertifikat ini dan serahkan kepada Guru Pengampu untuk pengesahan tanda tangan langsung.
+                    <p className="text-[11px] text-[#0B2347]/65">
+                      Serahkan cetak sertifikat ini kepada Guru Pengampu untuk tanda tangan langsung.
                     </p>
                   </div>
                   <div className="text-center min-w-[230px]">
-                    <p className="text-xs font-semibold text-black">Mengetahui,</p>
-                    <p className="text-xs font-semibold text-black">Guru Pengampu Geografi Kelas X</p>
+                    <p className="text-xs font-semibold text-[#0B2347]">Mengetahui,</p>
+                    <p className="text-xs font-semibold text-[#0B2347]">Guru Pengampu Geografi Kelas X</p>
                     {/* Ruang Kosong TTD Basah */}
                     <div className="h-16" aria-label="Ruang kosong tanda tangan guru" />
-                    <p className="text-xs font-bold text-[#001F3F] underline">Yasinta Mujiariskasari, S.Pd</p>
-                    <p className="text-[11px] text-black/75">NIP. 19930125 202521 2 099</p>
+                    <p className="text-xs font-bold text-[#0B2347] border-t border-[#0B2347] pt-1">
+                      Yasinta Mujiariskasari, S.Pd
+                    </p>
+                    <p className="text-[11px] text-[#0B2347]/75">NIP. 19930125 202521 2 099</p>
                   </div>
                 </div>
 
@@ -1819,7 +1842,7 @@ export default function RuangBelajarPage() {
                   <button
                     type="button"
                     onClick={() => window.print()}
-                    className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#001F3F] text-white text-xs font-bold hover:bg-[#005A8D] cursor-pointer shadow-md"
+                    className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#0B2347] text-white text-xs font-bold hover:bg-[#005A8D] cursor-pointer shadow-md"
                   >
                     <Printer className="w-4 h-4" />
                     <span>{t("Cetak / Simpan PDF Sertifikat (Landscape)", "Print / Save Landscape Certificate PDF")}</span>
