@@ -1750,8 +1750,8 @@ export default function RuangBelajarPage() {
                   <X className="w-4 h-4" />
                 </button>
 
-                {/* Kop Surat Resmi 3-Kolom SMA Negeri 1 Mejayan (disesuaikan Geografi Kelas X) */}
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b-2 border-[#0B2347] pb-3 pr-8">
+                {/* Kop Surat Resmi SMA Negeri 1 Mejayan (Rapat & Terpusat di Tengah) */}
+                <div className="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-8 border-b-2 border-[#0B2347] pb-3 px-6">
                   <div className="flex items-center gap-3.5">
                     <img
                       src="/images/logo-sman1-mejayan.jpg"
@@ -1774,7 +1774,9 @@ export default function RuangBelajarPage() {
                     </div>
                   </div>
 
-                  <div className="font-serif text-left md:text-right text-[10px] sm:text-[11px] text-[#0B2347]/85 leading-tight space-y-0.5 shrink-0">
+                  <div className="hidden md:block w-px h-14 bg-[#0B2347]/25 shrink-0" aria-hidden="true" />
+
+                  <div className="font-serif text-center md:text-left text-[10px] sm:text-[11px] text-[#0B2347]/85 leading-tight space-y-0.5 shrink-0">
                     <p className="font-bold text-[#0B2347]">SMA Negeri 1 Mejayan</p>
                     <p>Jl. P. Sudirman Kecamatan Mejayan</p>
                     <p>NPSN 20507733</p>
