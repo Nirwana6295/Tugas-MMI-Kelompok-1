@@ -1743,7 +1743,7 @@ export default function RuangBelajarPage() {
               </svg>
 
               {/* Inner Crisp Gold Frame */}
-              <div className="relative z-10 border-[2px] border-[#C9A227] p-5 sm:p-8 space-y-4">
+              <div className="relative z-10 border-[2px] border-[#C9A227] p-5 sm:p-8 print:p-5 space-y-4 print:space-y-3 print:h-full print:flex print:flex-col print:justify-between">
                 <button
                   type="button"
                   onClick={() => setShowCertificateModal(false)}
@@ -1753,8 +1753,8 @@ export default function RuangBelajarPage() {
                   <X className="w-4 h-4" />
                 </button>
 
-                {/* Kop Surat Resmi SMA Negeri 1 Mejayan (Terpusat) + Segel Emas */}
-                <div className="relative flex flex-col md:flex-row items-center justify-center gap-4 md:gap-8 border-b-2 border-[#0B2347] pb-3 px-6">
+                {/* Kop Surat Resmi SMA Negeri 1 Mejayan (Terpusat) */}
+                <div className="relative flex flex-col md:flex-row print:flex-row items-center justify-center gap-4 md:gap-8 print:gap-8 border-b-2 border-[#0B2347] pb-3 px-6">
                   <div className="flex items-center gap-3.5">
                     <img
                       src="/images/logo-sman1-mejayan.jpg"
@@ -1816,7 +1816,7 @@ export default function RuangBelajarPage() {
                 </div>
 
                 {/* Rincian Nilai 6 Sfera (Landscape 6 Kolom) */}
-                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 pt-1">
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 print:grid-cols-6 gap-2.5 print:gap-2 pt-1">
                   {sphereScores.map((s) => (
                     <div
                       key={s.id}
@@ -1834,8 +1834,8 @@ export default function RuangBelajarPage() {
                 </div>
 
                 {/* Pengesahan (TTD Dikosongkan untuk Tanda Tangan Langsung Guru) */}
-                <div className="flex flex-col sm:flex-row items-end justify-between gap-6 pt-3">
-                  <div className="text-xs text-[#0B2347]/80 space-y-1 text-center sm:text-left sm:pl-24">
+                <div className="flex flex-col sm:flex-row print:flex-row items-end justify-between gap-6 pt-3 print:pt-1">
+                  <div className="text-xs text-[#0B2347]/80 space-y-1 text-center sm:text-left print:text-left sm:pl-24 print:pl-24">
                     <p className="font-semibold">
                       Madiun, {new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })}
                     </p>
@@ -1847,7 +1847,7 @@ export default function RuangBelajarPage() {
                     <p className="text-xs font-semibold text-[#0B2347]">Mengetahui,</p>
                     <p className="text-xs font-semibold text-[#0B2347]">Guru Pengampu Geografi Kelas X</p>
                     {/* Ruang Kosong TTD Basah */}
-                    <div className="h-16" aria-label="Ruang kosong tanda tangan guru" />
+                    <div className="h-16 print:h-12" aria-label="Ruang kosong tanda tangan guru" />
                     <p className="text-xs font-bold text-[#0B2347] border-t border-[#0B2347] pt-1">
                       Yasinta Mujiariskasari, S.Pd
                     </p>

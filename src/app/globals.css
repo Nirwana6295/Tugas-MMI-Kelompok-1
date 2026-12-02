@@ -93,13 +93,18 @@ html.dark .no-dark-invert {
     position: fixed !important;
     left: 0 !important;
     top: 0 !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    height: auto !important;
+    width: 318mm !important;
+    max-width: 318mm !important;
+    height: 202mm !important;
     margin: 0 !important;
+    padding: 8mm !important;
     box-shadow: none !important;
+    overflow: hidden !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
     break-inside: avoid !important;
     page-break-inside: avoid !important;
+    page-break-after: avoid !important;
   }
 }
 
