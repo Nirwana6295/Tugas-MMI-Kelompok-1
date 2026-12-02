@@ -1,0 +1,10 @@
+.git
+.env
+.env.local
+.next
+node_modules
+Panduan Sistem
+Dockerfile
+nixpacks.toml
+railway.json
+start.sh

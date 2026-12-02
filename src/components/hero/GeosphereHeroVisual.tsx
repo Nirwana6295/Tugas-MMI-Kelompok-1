@@ -3,31 +3,32 @@
 import React from "react";
 
 /**
- * Full-bleed HD photorealistic aerial background showcasing a tropical
- * Indonesian volcanic island archipelago, coral reefs, rainforest, and ocean
- * with a balanced top scrim for crisp white headline contrast.
+ * Full-bleed HD 2D remastered geography illustration featuring the Indonesian
+ * archipelago (volcanoes, rice terraces, waterfall, snow peaks, coral reef,
+ * mangroves, lighthouse, and sailboat) seamlessly extended into a deep navy starry sky.
  */
 export function GeosphereHeroVisual() {
   return (
-    <div className="absolute inset-0 pointer-events-none select-none overflow-hidden bg-[#002244]">
-      {/* High-Definition Photorealistic Aerial Geography Photography */}
+    <div className="absolute inset-0 pointer-events-none select-none overflow-hidden bg-[#001429]">
+      {/* High-Resolution 2D Remastered Indonesian Archipelago Illustration */}
       <img
-        src="/images/hero-geosfer-realistic-hd.jpg"
-        alt="Foto Udara Realistis Kepulauan Vulkanik Nusantara"
-        className="w-full h-full object-cover object-center brightness-[0.98] contrast-[1.04] saturate-[1.06] select-none pointer-events-none"
+        src="/images/hero-geosfer-2d-remaster-hd.jpg"
+        alt="Ilustrasi 2D Kepulauan Geosfer Indonesia HD"
+        className="w-full h-full object-cover object-bottom brightness-[1.02] contrast-[1.04] saturate-[1.06] select-none pointer-events-none"
       />
 
-      {/* Smooth Upper Contrast Scrim so White Headline Text Stays Sharp Over Sky & Clouds */}
-      <div
-        className="absolute inset-x-0 top-0 h-[60%] pointer-events-none"
-        style={{
-          background:
-            "linear-gradient(180deg, rgba(0, 18, 42, 0.72) 0%, rgba(0, 26, 56, 0.42) 48%, rgba(0, 31, 63, 0) 100%)",
-        }}
-      />
+      {/* Subtle Twinkling Stars in Upper Deep Navy Sky */}
+      <div className="absolute inset-x-0 top-0 h-[40%] pointer-events-none overflow-hidden">
+        <span className="absolute top-[14%] left-[12%] w-1 h-1 rounded-full bg-white/75 animate-pulse" />
+        <span className="absolute top-[24%] left-[25%] w-1 h-1 rounded-full bg-[#7FB3D5]/75 animate-pulse [animation-delay:0.6s]" />
+        <span className="absolute top-[12%] left-[44%] w-1 h-1 rounded-full bg-white/65 animate-pulse [animation-delay:1.2s]" />
+        <span className="absolute top-[20%] right-[30%] w-1 h-1 rounded-full bg-white/75 animate-pulse [animation-delay:0.4s]" />
+        <span className="absolute top-[16%] right-[14%] w-1.5 h-1.5 rounded-full bg-[#7FB3D5]/80 animate-pulse [animation-delay:0.9s]" />
+        <span className="absolute top-[30%] right-[8%] w-1 h-1 rounded-full bg-white/60 animate-pulse [animation-delay:1.5s]" />
+      </div>
 
       {/* Soft Bottom Transition towards Overlapping White Content Sheet */}
-      <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-white/75 via-white/15 to-transparent pointer-events-none" />
+      <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white/70 via-white/15 to-transparent pointer-events-none" />
     </div>
   );
 }

@@ -121,20 +121,20 @@ export default function HomePage() {
             <GeosphereHeroVisual />
           </div>
 
-          {/* Centered Typewriter Headline with Smooth Scroll Fade & Wider Line Spacing */}
+          {/* Centered Typewriter Headline with Smooth Scroll Fade & Balanced Spacing */}
           <div
-            className="relative z-20 w-full flex flex-col items-center justify-start text-center px-6 sm:px-10 lg:px-14 xl:px-16 pt-20 sm:pt-24 md:pt-28 lg:pt-32 pb-12 sm:pb-16 md:pb-20 pointer-events-none will-change-transform"
+            className="relative z-20 w-full flex flex-col items-center justify-start text-center px-6 sm:px-10 lg:px-14 xl:px-16 pt-16 sm:pt-20 md:pt-24 lg:pt-28 pb-10 sm:pb-14 md:pb-16 pointer-events-none will-change-transform"
             style={{
               transform: `translate3d(0, ${-scrollY * 0.28}px, 0)`,
               opacity: Math.max(0, 1 - scrollY / 340),
             }}
           >
-            <div className="w-full max-w-4xl mx-auto flex flex-col items-center justify-center min-h-[150px] sm:min-h-[180px] md:min-h-[210px] py-4 sm:py-6 text-center pointer-events-auto">
+            <div className="w-full max-w-4xl mx-auto flex flex-col items-center justify-center min-h-[120px] sm:min-h-[145px] md:min-h-[170px] py-2 sm:py-3 text-center pointer-events-auto">
               <h1
-                className="font-sans text-2xl sm:text-3xl md:text-4xl lg:text-[44px] xl:text-[48px] font-medium tracking-[-0.015em] text-white leading-[1.68] sm:leading-[1.68] md:leading-[1.68] lg:leading-[1.68] xl:leading-[1.68] w-full text-center break-words [text-shadow:0_4px_24px_rgba(0,31,63,0.9)]"
-                style={{ lineHeight: 1.68 }}
+                className="font-sans text-2xl sm:text-3xl md:text-4xl lg:text-[44px] xl:text-[48px] font-medium tracking-[-0.02em] [word-spacing:-0.02em] text-white leading-[1.3] sm:leading-[1.3] md:leading-[1.3] lg:leading-[1.3] xl:leading-[1.3] w-full text-center break-words [text-shadow:0_4px_24px_rgba(0,31,63,0.9)]"
+                style={{ lineHeight: 1.3 }}
               >
-                <span translate="no" className="notranslate whitespace-pre-line inline-block py-1">
+                <span translate="no" className="notranslate whitespace-pre-line inline-block">
                   {displayText}
                   <span
                     className="inline-block w-[3px] h-[0.9em] ml-1.5 bg-[#7FB3D5] align-middle animate-pulse"

@@ -31,3 +31,6 @@ yarn-error.log*
 # Vercel & Railway local caches
 .vercel
 .railway
+
+.vercel
+.env*
