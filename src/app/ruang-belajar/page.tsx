@@ -86,9 +86,10 @@ export default function RuangBelajarPage() {
   const [quizStarted, setQuizStarted] = useState(false);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [userAnswers, setUserAnswers] = useState<Record<string, "A" | "B" | "C" | "D">>({});
+  const QUIZ_DURATION_SECONDS = 15 * 60; // 15 menit hitungan mundur
   const [quizSubmitted, setQuizSubmitted] = useState(false);
   const [quizAttempts, setQuizAttempts] = useState<Record<string, QuizAttemptRecord>>({});
-  const [quizElapsedSeconds, setQuizElapsedSeconds] = useState(0);
+  const [quizRemainingSeconds, setQuizRemainingSeconds] = useState(QUIZ_DURATION_SECONDS);
 
   const currentChapter = geosferChapters[selectedChapterIndex];
   const currentSub = currentChapter.subMaterials[selectedSubIndex];
@@ -97,14 +98,28 @@ export default function RuangBelajarPage() {
   const isTeacher = currentUser?.role === "Guru Geografi";
   const isQuizLocked = activeTab === "kuis" && quizStarted && !quizSubmitted && !existingAttempt;
 
-  // Count-up timer while student is actively taking a quiz
+  // Countdown timer (15 minutes) while student is actively taking a quiz
   useEffect(() => {
     if (!isQuizLocked) return;
     const interval = setInterval(() => {
-      setQuizElapsedSeconds((prev) => prev + 1);
+      setQuizRemainingSeconds((prev) => {
+        if (prev <= 1) {
+          clearInterval(interval);
+          return 0;
+        }
+        return prev - 1;
+      });
     }, 1000);
     return () => clearInterval(interval);
   }, [isQuizLocked]);
+
+  // Auto-submit when 15-minute countdown reaches 00:00
+  useEffect(() => {
+    if (isQuizLocked && quizRemainingSeconds === 0) {
+      handleQuizSubmit();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isQuizLocked, quizRemainingSeconds]);
 
   // Load user auth, registered users list, quiz attempts & progress from localStorage
   useEffect(() => {
@@ -314,7 +329,7 @@ export default function RuangBelajarPage() {
       score: finalScore,
       answers: { ...userAnswers },
       submittedAt: new Date().toISOString(),
-      durationSeconds: quizElapsedSeconds,
+      durationSeconds: QUIZ_DURATION_SECONDS - quizRemainingSeconds,
       studentName: currentUser?.name || studentName,
       studentEmail: currentUser?.email || "-",
       chapterId: currentChapter.id,
@@ -1214,7 +1229,7 @@ export default function RuangBelajarPage() {
                     <div>
                       <button
                         onClick={() => {
-                          setQuizElapsedSeconds(0);
+                          setQuizRemainingSeconds(QUIZ_DURATION_SECONDS);
                           setQuizStarted(true);
                           setCurrentQuestionIndex(0);
                         }}
@@ -1230,15 +1245,22 @@ export default function RuangBelajarPage() {
                 {/* Quiz Active Player (FR-07) */}
                 {quizStarted && !quizSubmitted && !existingAttempt && chapterQuestions.length > 0 && (
                   <div className="rounded-3xl border border-[#7FB3D5]/50 bg-white p-6 sm:p-8 space-y-6 shadow-sm">
-                    {/* Progress bar question + Count-Up Timer */}
+                    {/* Progress bar question + 15-Min Countdown Timer */}
                     <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-[#003B5C] pb-2 border-b border-[#7FB3D5]/40">
                       <span>
                         {t("Soal", "Question")} {currentQuestionIndex + 1} {t("dari", "of")} {chapterQuestions.length}
                       </span>
                       <div className="flex items-center gap-2">
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#001F3F] text-white font-mono text-xs">
+                        <span
+                          className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-mono text-xs ${
+                            quizRemainingSeconds <= 120
+                              ? "bg-rose-600 text-white animate-pulse"
+                              : "bg-[#001F3F] text-white"
+                          }`}
+                          title={t("Sisa Waktu Pengerjaan (15 Menit)", "Remaining Time (15 Minutes)")}
+                        >
                           <Clock className="w-3.5 h-3.5 text-[#7FB3D5]" />
-                          <span>{formatDuration(quizElapsedSeconds)}</span>
+                          <span>{formatDuration(quizRemainingSeconds)}</span>
                         </span>
                         <span className="px-2.5 py-1 rounded-full bg-[#EAEDED] border border-[#7FB3D5]/60 text-[#005A8D]">
                           {t("Level Kognitif C4 (Menganalisis)", "Cognitive Level C4 (Analyzing)")}
@@ -1388,7 +1410,7 @@ export default function RuangBelajarPage() {
                             <Clock className="w-3.5 h-3.5 text-[#005A8D]" />
                             <span>
                               {t("Waktu Pengerjaan:", "Duration:")}{" "}
-                              {formatDuration(existingAttempt?.durationSeconds ?? quizElapsedSeconds)}
+                              {formatDuration(existingAttempt?.durationSeconds ?? (QUIZ_DURATION_SECONDS - quizRemainingSeconds))}
                             </span>
                           </div>
                           <button
@@ -1689,103 +1711,120 @@ export default function RuangBelajarPage() {
         const allSixDone = completedScores.length === geosferChapters.length;
 
         return (
-          <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-            <div className="bg-white rounded-3xl max-w-3xl w-full p-6 sm:p-10 border-4 border-[#001F3F] shadow-2xl space-y-6 relative my-8">
-              <button
-                type="button"
-                onClick={() => setShowCertificateModal(false)}
-                className="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#EAEDED] hover:bg-slate-200 flex items-center justify-center text-black cursor-pointer print:hidden"
-                aria-label="Tutup sertifikat"
-              >
-                <X className="w-4 h-4" />
-              </button>
-
-              <div className="text-center space-y-1.5 border-b-2 border-[#7FB3D5]/40 pb-5">
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#005A8D]">
-                  SMA NEGERI 1 MEJAYAN • GEOGRAFI FASE E (KELAS X)
-                </p>
-                <h2 className="text-2xl sm:text-3xl font-extrabold text-[#001F3F]">
-                  SERTIFIKAT HASIL EVALUASI DINAMIKA GEOSFER
-                </h2>
-                <p className="text-xs text-black/70">
-                  Diberikan kepada peserta didik yang telah menyelesaikan asesmen kognitif level C4
-                </p>
-              </div>
-
-              <div className="text-center space-y-1">
-                <p className="text-xs uppercase tracking-wider text-black/60 font-semibold">Nama Peserta Didik</p>
-                <p className="text-xl sm:text-2xl font-extrabold text-[#001F3F]">{studentName}</p>
-                <p className="text-xs text-black/70">{currentUser?.email || "-"}</p>
-              </div>
-
-              {/* Rincian Nilai 6 Sfera */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                {sphereScores.map((s) => (
-                  <div
-                    key={s.id}
-                    className="rounded-2xl border border-[#7FB3D5]/50 bg-[#F4F9FC] p-3 text-center"
-                  >
-                    <p className="text-[11px] font-bold text-[#005A8D] uppercase">{s.name}</p>
-                    <p className="text-xl font-extrabold text-[#001F3F] mt-0.5">
-                      {s.score !== null ? s.score : "-"}
-                    </p>
-                    <p className="text-[10px] text-black/60">
-                      {s.score !== null ? `Waktu ${formatDuration(s.duration)}` : "Belum Dikerjakan"}
-                    </p>
-                  </div>
-                ))}
-              </div>
-
-              {/* Rata-rata & Status */}
-              <div className="rounded-2xl bg-[#001F3F] text-white p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-                <div>
-                  <p className="text-xs text-[#7FB3D5] font-semibold">
-                    Nilai Rata-Rata Keseluruhan ({completedScores.length}/6 Sfera Selesai)
-                  </p>
-                  <p className="text-sm font-bold">
-                    {allSixDone
-                      ? avgScore >= 75
-                        ? "Predikat: Sangat Baik (Tuntas C4)"
-                        : "Predikat: Baik (Selesai)"
-                      : "Selesaikan seluruh 6 sfera untuk nilai akhir penuh"}
-                  </p>
-                </div>
-                <div className="text-3xl font-extrabold px-5 py-2 rounded-xl bg-white text-[#001F3F]">
-                  {avgScore}
-                </div>
-              </div>
-
-              {/* Tanda Tangan Resmi Guru Pengampu */}
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-6 pt-3">
-                <div className="text-xs text-black/70 text-center sm:text-left">
-                  <p>Madiun, {new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })}</p>
-                  <p className="mt-1">Validasi Digital MMI Geografi UNESA × SMAN 1 Mejayan</p>
-                </div>
-                <div className="text-center space-y-1">
-                  <p className="text-xs font-semibold text-black">Guru Pengampu Geografi Kelas X</p>
-                  <svg viewBox="0 0 180 50" className="w-40 h-12 mx-auto" aria-label="Tanda Tangan Guru Pengampu">
-                    <path
-                      d="M 15 38 Q 35 10 48 34 T 78 24 Q 95 14 105 32 Q 120 42 145 20 Q 158 14 168 28"
-                      fill="none"
-                      stroke="#001F3F"
-                      strokeWidth="2.2"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                  <p className="text-xs font-bold text-[#001F3F] underline">Yasinta Mujiariskasari, S.Pd</p>
-                  <p className="text-[11px] text-black/75">NIP. 19930125 202521 2 099</p>
-                </div>
-              </div>
-
-              <div className="flex justify-center gap-3 pt-2 print:hidden">
+          <div className="fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+            <div className="bg-white rounded-2xl max-w-5xl w-full p-5 sm:p-8 border-[6px] border-[#001F3F] shadow-2xl relative my-4">
+              {/* Inner Ornamental Gold Frame */}
+              <div className="border-2 border-[#C9A227]/70 rounded-xl p-5 sm:p-7 space-y-5 relative">
                 <button
                   type="button"
-                  onClick={() => window.print()}
-                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#001F3F] text-white text-xs font-bold hover:bg-[#005A8D] cursor-pointer"
+                  onClick={() => setShowCertificateModal(false)}
+                  className="absolute top-3 right-3 w-8 h-8 rounded-full bg-[#EAEDED] hover:bg-slate-200 flex items-center justify-center text-black cursor-pointer print:hidden"
+                  aria-label="Tutup sertifikat"
                 >
-                  <Printer className="w-4 h-4" />
-                  <span>{t("Cetak / Simpan PDF Sertifikat", "Print / Save Certificate PDF")}</span>
+                  <X className="w-4 h-4" />
                 </button>
+
+                {/* Kop Surat Resmi SMA Negeri 1 Mejayan */}
+                <div className="flex flex-col sm:flex-row items-center gap-4 border-b-4 border-double border-[#001F3F] pb-4">
+                  <img
+                    src="/images/logo-sman1-mejayan.jpg"
+                    alt="Logo SMA Negeri 1 Mejayan"
+                    className="w-16 h-16 sm:w-20 sm:h-20 object-contain shrink-0"
+                  />
+                  <div className="text-center flex-1 space-y-0.5">
+                    <p className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-black/80">
+                      PEMERINTAH PROVINSI JAWA TIMUR • DINAS PENDIDIKAN
+                    </p>
+                    <h3 className="text-lg sm:text-2xl font-extrabold uppercase tracking-wide text-[#001F3F]">
+                      SMA NEGERI 1 MEJAYAN
+                    </h3>
+                    <p className="text-[10px] sm:text-xs text-black/75">
+                      Jl. Panglima Sudirman No. 82, Caruban, Kec. Mejayan, Kab. Madiun, Jawa Timur 63153
+                    </p>
+                  </div>
+                  <div className="hidden sm:block w-16 shrink-0" aria-hidden="true" />
+                </div>
+
+                {/* Judul & Identitas Peserta Didik */}
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-[#F4F9FC] border border-[#7FB3D5]/50 rounded-xl px-5 py-3.5">
+                  <div>
+                    <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#005A8D]">
+                      SERTIFIKAT HASIL EVALUASI DINAMIKA GEOSFER (LEVEL C4)
+                    </p>
+                    <h2 className="text-xl sm:text-2xl font-extrabold text-[#001F3F] mt-0.5">
+                      {studentName}
+                    </h2>
+                    <p className="text-xs text-black/70">
+                      {currentUser?.email || "-"} • Mata Pelajaran Geografi Kelas X (Fase E)
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-3 bg-[#001F3F] text-white px-5 py-2.5 rounded-xl shrink-0">
+                    <div className="text-right">
+                      <p className="text-[10px] text-[#7FB3D5] font-semibold uppercase">
+                        Rata-Rata ({completedScores.length}/6 Sfera)
+                      </p>
+                      <p className="text-xs font-bold">
+                        {allSixDone
+                          ? avgScore >= 75
+                            ? "Sangat Baik (Tuntas C4)"
+                            : "Baik (Selesai)"
+                          : "Proses Evaluasi"}
+                      </p>
+                    </div>
+                    <div className="text-2xl sm:text-3xl font-extrabold px-3.5 py-1 rounded-lg bg-white text-[#001F3F]">
+                      {avgScore}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Rincian Nilai 6 Sfera (Landscape 6 Kolom) */}
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+                  {sphereScores.map((s) => (
+                    <div
+                      key={s.id}
+                      className="rounded-xl border border-[#7FB3D5]/50 bg-white p-3 text-center shadow-sm"
+                    >
+                      <p className="text-[10px] font-bold text-[#005A8D] uppercase truncate">{s.name}</p>
+                      <p className="text-2xl font-extrabold text-[#001F3F] mt-1">
+                        {s.score !== null ? s.score : "-"}
+                      </p>
+                      <p className="text-[10px] text-black/60 mt-0.5">
+                        {s.score !== null ? `Waktu ${formatDuration(s.duration)}` : "Belum Selesai"}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Pengesahan (TTD Dikosongkan untuk Tanda Tangan Langsung Guru) */}
+                <div className="flex flex-col sm:flex-row items-end justify-between gap-6 pt-2">
+                  <div className="text-xs text-black/75 space-y-1 text-center sm:text-left">
+                    <p>
+                      Madiun, {new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })}
+                    </p>
+                    <p className="text-[11px] text-black/60">
+                      Cetak sertifikat ini dan serahkan kepada Guru Pengampu untuk pengesahan tanda tangan langsung.
+                    </p>
+                  </div>
+                  <div className="text-center min-w-[230px]">
+                    <p className="text-xs font-semibold text-black">Mengetahui,</p>
+                    <p className="text-xs font-semibold text-black">Guru Pengampu Geografi Kelas X</p>
+                    {/* Ruang Kosong TTD Basah */}
+                    <div className="h-16" aria-label="Ruang kosong tanda tangan guru" />
+                    <p className="text-xs font-bold text-[#001F3F] underline">Yasinta Mujiariskasari, S.Pd</p>
+                    <p className="text-[11px] text-black/75">NIP. 19930125 202521 2 099</p>
+                  </div>
+                </div>
+
+                <div className="flex justify-center pt-1 print:hidden">
+                  <button
+                    type="button"
+                    onClick={() => window.print()}
+                    className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#001F3F] text-white text-xs font-bold hover:bg-[#005A8D] cursor-pointer shadow-md"
+                  >
+                    <Printer className="w-4 h-4" />
+                    <span>{t("Cetak / Simpan PDF Sertifikat (Landscape)", "Print / Save Landscape Certificate PDF")}</span>
+                  </button>
+                </div>
               </div>
             </div>
           </div>

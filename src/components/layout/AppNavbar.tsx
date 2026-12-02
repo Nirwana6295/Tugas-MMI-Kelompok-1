@@ -30,6 +30,7 @@ export function AppNavbar({ onSectionClick, activeSection }: AppNavbarProps) {
   const navLinks = [
     { label: t("Beranda", "Home"), href: "/" },
     { label: t("Materi 6 Sfera", "6 Spheres"), href: "/ruang-belajar" },
+    { label: t("Game Geografi", "Geo Game"), href: "/game-geografi" },
     { label: t("Profil & Mitra", "About & Partners"), href: "/tentang" },
     { label: t("Kontak", "Contact"), href: "/kontak" },
   ];

@@ -74,6 +74,13 @@ html.dark .no-dark-invert {
   filter: invert(1) hue-rotate(180deg);
 }
 
+@media print {
+  @page {
+    size: landscape;
+    margin: 10mm;
+  }
+}
+
 .thin-scrollbar::-webkit-scrollbar-thumb:hover {
   background: #A89D93;
 }
