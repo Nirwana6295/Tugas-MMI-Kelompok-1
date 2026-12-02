@@ -1774,9 +1774,7 @@ export default function RuangBelajarPage() {
                     </div>
                   </div>
 
-                  <div className="hidden md:block w-px h-14 bg-[#0B2347]/25 shrink-0" aria-hidden="true" />
-
-                  <div className="font-serif text-center md:text-left text-[10px] sm:text-[11px] text-[#0B2347]/85 leading-tight space-y-0.5 shrink-0">
+                  <div className="font-serif text-left text-[10px] sm:text-[11px] text-[#0B2347]/85 leading-tight space-y-0.5 shrink-0">
                     <p className="font-bold text-[#0B2347]">SMA Negeri 1 Mejayan</p>
                     <p>Jl. P. Sudirman Kecamatan Mejayan</p>
                     <p>NPSN 20507733</p>
