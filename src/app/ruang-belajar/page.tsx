@@ -1718,29 +1718,23 @@ export default function RuangBelajarPage() {
                 src="/images/logo-sman1-mejayan.jpg"
                 alt=""
                 aria-hidden="true"
-                className="pointer-events-none select-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-72 sm:w-96 h-72 sm:h-96 object-contain opacity-[0.12] z-0"
+                className="pointer-events-none select-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-72 sm:w-96 h-72 sm:h-96 object-contain opacity-[0.11] z-0"
               />
 
-              {/* Geometric Navy & Gold Corner Accent (Bottom-Left ala Gambar 3) */}
+              {/* Geometric Navy & Gold Corner Accent (Bottom-Left persis seperti contoh) */}
               <svg
                 viewBox="0 0 260 220"
-                className="pointer-events-none absolute bottom-0 left-0 w-36 sm:w-48 h-auto z-0"
+                className="pointer-events-none absolute bottom-0 left-0 w-40 sm:w-56 h-auto z-0"
                 aria-hidden="true"
               >
-                <polygon points="0,40 180,220 0,220" fill="#0B2347" />
-                <polyline points="0,62 158,220" fill="none" stroke="#D4AF37" strokeWidth="3" />
-                <polyline points="0,84 136,220" fill="none" stroke="#D4AF37" strokeWidth="2" />
+                <polygon points="0,35 185,220 0,220" fill="#0B2347" />
+                <polyline points="0,58 162,220" fill="none" stroke="#D4AF37" strokeWidth="3" />
+                <polyline points="0,80 140,220" fill="none" stroke="#D4AF37" strokeWidth="2" />
                 <polygon points="0,120 100,220 0,220" fill="#13386C" />
               </svg>
 
-              {/* Bottom Right Diagonal Navy Bar Accent (ala Surat SMAN 1 Mejayan) */}
-              <div
-                className="pointer-events-none absolute bottom-0 right-0 left-32 h-2.5 bg-gradient-to-r from-[#0B2347] via-[#13386C] to-[#0B2347] z-0"
-                aria-hidden="true"
-              />
-
               {/* Inner Crisp Gold Frame */}
-              <div className="relative z-10 border-[2px] border-[#C9A227] p-5 sm:p-7 space-y-4">
+              <div className="relative z-10 border-[2px] border-[#C9A227] p-6 sm:p-8 space-y-5">
                 <button
                   type="button"
                   onClick={() => setShowCertificateModal(false)}
@@ -1750,63 +1744,59 @@ export default function RuangBelajarPage() {
                   <X className="w-4 h-4" />
                 </button>
 
-                {/* Kop Surat Resmi SMA Negeri 1 Mejayan (Rapat & Terpusat di Tengah) */}
-                <div className="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-8 border-b-2 border-[#0B2347] pb-3 px-6">
-                  <div className="flex items-center gap-3.5">
-                    <img
-                      src="/images/logo-sman1-mejayan.jpg"
-                      alt="Logo SMA Negeri 1 Mejayan"
-                      className="w-16 h-16 sm:w-20 sm:h-20 object-contain shrink-0"
-                    />
-                    <div className="font-serif text-left leading-snug">
-                      <h3 className="text-base sm:text-xl font-extrabold uppercase tracking-wide text-[#0B2347]">
-                        SMA NEGERI 1 MEJAYAN
-                      </h3>
-                      <p className="text-[11px] sm:text-xs font-bold uppercase text-[#0B2347]">
-                        PEMBELAJARAN GEOGRAFI FASE E (KELAS X)
-                      </p>
-                      <p className="text-[10px] sm:text-[11px] font-bold uppercase text-[#0B2347]/85">
-                        MULTIMEDIA INTERAKTIF DINAMIKA GEOSFER
-                      </p>
-                      <p className="text-[10px] sm:text-[11px] font-semibold uppercase text-[#005A8D]">
-                        KEMITRAAN S-1 TEKNOLOGI PENDIDIKAN UNESA
-                      </p>
+                {/* Header: Logo SMAN 1 Mejayan (Kiri) + Judul Sertifikat (Tengah) + Medali Emas Pita (Kanan) */}
+                <div className="flex items-start justify-between gap-4">
+                  <img
+                    src="/images/logo-sman1-mejayan.jpg"
+                    alt="Logo SMA Negeri 1 Mejayan"
+                    className="w-16 h-16 sm:w-20 sm:h-20 object-contain shrink-0"
+                  />
+
+                  <div className="text-center flex-1 space-y-1.5 pt-1">
+                    <h2 className="font-serif text-2xl sm:text-4xl font-bold tracking-[0.1em] text-[#0B2347] uppercase">
+                      SERTIFIKAT
+                    </h2>
+                    <div className="inline-block border-2 border-[#0B2347] px-5 py-0.5 text-[11px] sm:text-xs font-bold tracking-[0.18em] text-[#0B2347] uppercase bg-[#FDFBF5]">
+                      EVALUASI DINAMIKA GEOSFER • SMAN 1 MEJAYAN
                     </div>
                   </div>
 
-                  <div className="font-serif text-left text-[10px] sm:text-[11px] text-[#0B2347]/85 leading-tight space-y-0.5 shrink-0">
-                    <p className="font-bold text-[#0B2347]">SMA Negeri 1 Mejayan</p>
-                    <p>Jl. P. Sudirman Kecamatan Mejayan</p>
-                    <p>NPSN 20507733</p>
-                    <p className="text-[#005A8D] underline">E sman1mjyn@gmail.com</p>
-                    <p>T. +62 85792788307</p>
+                  {/* Gold Scalloped Seal + Navy Ribbons (Kanan Atas persis seperti contoh) */}
+                  <div className="hidden sm:flex flex-col items-center shrink-0 pr-6">
+                    <div className="relative flex flex-col items-center">
+                      <div className="w-16 h-16 rounded-full bg-gradient-to-br from-[#F6DF83] via-[#D4AF37] to-[#9E7B16] p-1 shadow-md flex items-center justify-center relative z-10">
+                        <div className="w-full h-full rounded-full bg-[#0B2347] border-2 border-[#F6DF83] flex flex-col items-center justify-center text-center">
+                          <span className="text-[7px] font-bold tracking-wider text-[#F6DF83] uppercase">
+                            NILAI
+                          </span>
+                          <span className="text-base font-extrabold text-white leading-none">
+                            {avgScore}
+                          </span>
+                          <span className="text-[7px] text-[#F6DF83] uppercase">C4</span>
+                        </div>
+                      </div>
+                      <div className="flex gap-1.5 -mt-2 z-0">
+                        <div className="w-3.5 h-6 bg-[#0B2347] -rotate-12 rounded-b-sm" />
+                        <div className="w-3.5 h-6 bg-[#0B2347] rotate-12 rounded-b-sm" />
+                      </div>
+                    </div>
                   </div>
                 </div>
 
-                {/* Judul & Penerima Sertifikat */}
-                <div className="text-center space-y-2 pt-1">
-                  <h2 className="font-serif text-2xl sm:text-3xl font-bold tracking-[0.12em] text-[#0B2347] uppercase">
-                    SERTIFIKAT PENCAPAIAN
-                  </h2>
-                  <div className="inline-block border border-[#0B2347] px-5 py-0.5 text-[11px] font-bold tracking-[0.2em] text-[#0B2347] uppercase">
-                    EVALUASI DINAMIKA GEOSFER • LEVEL KOGNITIF C4
-                  </div>
-                  <p className="text-xs text-[#0B2347]/75 pt-1 uppercase tracking-wider">
-                    Diberikan dengan bangga kepada peserta didik:
+                {/* Penerima Sertifikat */}
+                <div className="text-center space-y-2">
+                  <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-[#0B2347]/75">
+                    SERTIFIKAT INI DIBERIKAN DENGAN BANGGA KEPADA
                   </p>
-                  <p className="font-serif italic text-2xl sm:text-4xl font-bold text-[#0B2347] border-b-2 border-[#0B2347]/60 inline-block px-8 pb-1">
+                  <p className="font-serif italic text-3xl sm:text-4xl font-bold text-[#0B2347] border-b-2 border-[#0B2347]/70 inline-block px-10 pb-1">
                     {studentName}
                   </p>
-                  <p className="text-xs text-[#0B2347]/75">
-                    {currentUser?.email || "-"} • Kelas X Fase E ({completedScores.length}/6 Sfera Selesai • Predikat:{" "}
+                  <p className="text-xs text-[#0B2347]/80 max-w-2xl mx-auto leading-relaxed">
+                    Peserta didik SMA Negeri 1 Mejayan ({currentUser?.email || "-"}) yang telah menyelesaikan{" "}
+                    <strong>{completedScores.length} dari 6 Sfera</strong> asesmen kognitif level C4 Geografi Fase E (Kelas X) dengan predikat{" "}
                     <strong>
-                      {allSixDone
-                        ? avgScore >= 75
-                          ? "Sangat Baik"
-                          : "Baik"
-                        : "Dalam Proses"}
-                    </strong>
-                    )
+                      {allSixDone ? (avgScore >= 75 ? "Sangat Baik" : "Baik") : "Dalam Proses"}
+                    </strong>.
                   </p>
                 </div>
 
