@@ -1713,10 +1713,18 @@ export default function RuangBelajarPage() {
         return (
           <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
             <div className="bg-[#FDFBF5] rounded-xl max-w-5xl w-full p-4 sm:p-6 shadow-2xl relative my-4 overflow-hidden">
+              {/* Hologram / Watermark Transparan Logo SMAN 1 Mejayan di Tengah Belakang */}
+              <img
+                src="/images/logo-sman1-mejayan.jpg"
+                alt=""
+                aria-hidden="true"
+                className="pointer-events-none select-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-72 sm:w-96 h-72 sm:h-96 object-contain opacity-[0.12] z-0"
+              />
+
               {/* Geometric Navy & Gold Corner Accent (Bottom-Left ala Gambar 3) */}
               <svg
                 viewBox="0 0 260 220"
-                className="pointer-events-none absolute bottom-0 left-0 w-40 sm:w-56 h-auto z-0"
+                className="pointer-events-none absolute bottom-0 left-0 w-36 sm:w-48 h-auto z-0"
                 aria-hidden="true"
               >
                 <polygon points="0,40 180,220 0,220" fill="#0B2347" />
@@ -1725,8 +1733,14 @@ export default function RuangBelajarPage() {
                 <polygon points="0,120 100,220 0,220" fill="#13386C" />
               </svg>
 
+              {/* Bottom Right Diagonal Navy Bar Accent (ala Surat SMAN 1 Mejayan) */}
+              <div
+                className="pointer-events-none absolute bottom-0 right-0 left-32 h-2.5 bg-gradient-to-r from-[#0B2347] via-[#13386C] to-[#0B2347] z-0"
+                aria-hidden="true"
+              />
+
               {/* Inner Crisp Gold Frame */}
-              <div className="relative z-10 border-[2px] border-[#C9A227] p-5 sm:p-8 space-y-5">
+              <div className="relative z-10 border-[2px] border-[#C9A227] p-5 sm:p-7 space-y-4">
                 <button
                   type="button"
                   onClick={() => setShowCertificateModal(false)}
@@ -1736,38 +1750,36 @@ export default function RuangBelajarPage() {
                   <X className="w-4 h-4" />
                 </button>
 
-                {/* Kop Surat Resmi SMA Negeri 1 Mejayan + Gold Award Seal */}
-                <div className="flex flex-col sm:flex-row items-center justify-between gap-4 border-b-2 border-[#C9A227]/70 pb-4">
-                  <img
-                    src="/images/logo-sman1-mejayan.jpg"
-                    alt="Logo SMA Negeri 1 Mejayan"
-                    className="w-16 h-16 sm:w-20 sm:h-20 object-contain shrink-0"
-                  />
-                  <div className="text-center flex-1 space-y-0.5">
-                    <p className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.18em] text-[#0B2347]/80">
-                      PEMERINTAH PROVINSI JAWA TIMUR • DINAS PENDIDIKAN
-                    </p>
-                    <h3 className="text-lg sm:text-2xl font-extrabold uppercase tracking-wider text-[#0B2347]">
-                      SMA NEGERI 1 MEJAYAN
-                    </h3>
-                    <p className="text-[10px] sm:text-xs text-[#0B2347]/75">
-                      Jl. Panglima Sudirman No. 82, Caruban, Kec. Mejayan, Kab. Madiun, Jawa Timur 63153
-                    </p>
+                {/* Kop Surat Resmi 3-Kolom SMA Negeri 1 Mejayan (disesuaikan Geografi Kelas X) */}
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b-2 border-[#0B2347] pb-3 pr-8">
+                  <div className="flex items-center gap-3.5">
+                    <img
+                      src="/images/logo-sman1-mejayan.jpg"
+                      alt="Logo SMA Negeri 1 Mejayan"
+                      className="w-16 h-16 sm:w-20 sm:h-20 object-contain shrink-0"
+                    />
+                    <div className="font-serif text-left leading-snug">
+                      <h3 className="text-base sm:text-xl font-extrabold uppercase tracking-wide text-[#0B2347]">
+                        SMA NEGERI 1 MEJAYAN
+                      </h3>
+                      <p className="text-[11px] sm:text-xs font-bold uppercase text-[#0B2347]">
+                        PEMBELAJARAN GEOGRAFI FASE E (KELAS X)
+                      </p>
+                      <p className="text-[10px] sm:text-[11px] font-bold uppercase text-[#0B2347]/85">
+                        MULTIMEDIA INTERAKTIF DINAMIKA GEOSFER
+                      </p>
+                      <p className="text-[10px] sm:text-[11px] font-semibold uppercase text-[#005A8D]">
+                        KEMITRAAN S-1 TEKNOLOGI PENDIDIKAN UNESA
+                      </p>
+                    </div>
                   </div>
 
-                  {/* Gold Achievement Seal */}
-                  <div className="hidden sm:flex flex-col items-center justify-center shrink-0">
-                    <div className="w-16 h-16 rounded-full bg-gradient-to-br from-[#F3D979] via-[#D4AF37] to-[#9E7B16] p-1 shadow-md flex items-center justify-center">
-                      <div className="w-full h-full rounded-full bg-[#0B2347] border border-[#F3D979] flex flex-col items-center justify-center text-center px-1">
-                        <span className="text-[8px] font-bold tracking-wider text-[#F3D979] uppercase leading-tight">
-                          TUNTAS
-                        </span>
-                        <span className="text-sm font-extrabold text-white leading-none">
-                          {avgScore}
-                        </span>
-                        <span className="text-[7px] text-[#F3D979] uppercase">GEOSFER</span>
-                      </div>
-                    </div>
+                  <div className="font-serif text-left md:text-right text-[10px] sm:text-[11px] text-[#0B2347]/85 leading-tight space-y-0.5 shrink-0">
+                    <p className="font-bold text-[#0B2347]">SMA Negeri 1 Mejayan</p>
+                    <p>Jl. P. Sudirman Kecamatan Mejayan</p>
+                    <p>NPSN 20507733</p>
+                    <p className="text-[#005A8D] underline">E sman1mjyn@gmail.com</p>
+                    <p>T. +62 85792788307</p>
                   </div>
                 </div>
 
